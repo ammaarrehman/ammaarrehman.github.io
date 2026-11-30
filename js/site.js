@@ -50,12 +50,10 @@
     document.startViewTransition(function () { setTheme(next); });
   });
 
-  /* ── the terminal: a real "last login" time and a greeting for the hour ── */
+  /* ── the terminal: a real "last login" time ── */
   var now = new Date();
   var nowEl = document.querySelector(".t-now");
   if (nowEl) nowEl.textContent = now.toDateString().slice(0, 10) + " " + now.toTimeString().slice(0, 5);
-  var greet = document.querySelector(".t-greeting");
-  if (greet) { var hr = now.getHours(); greet.textContent = hr < 5 ? "Up late" : hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening"; }
 
   /* ── copy email ── */
   var copy = document.querySelector(".copy-btn");
@@ -166,9 +164,9 @@
       if (island) return;
       island = 1;
       var failed = function () { island = 0; orbBtn.removeAttribute("aria-busy"); if (hint) hint.textContent = "[ the island didn't load. try again ]"; };
-      script("js/audio.js?v=20261102", function () {
-        script("js/maps/home.js?v=20261102", function () {
-          script("js/world.js?v=20261102", function () {
+      script("js/audio.js?v=20261129", function () {
+        script("js/maps/home.js?v=20261129", function () {
+          script("js/world.js?v=20261129", function () {
             if (!window.islandEnter) { failed(); return; }           // it loaded but couldn't build (say, a broken map)
             island = 2; orbBtn.removeAttribute("aria-busy"); if (hint) hint.textContent = hint0;
             if (go) window.islandEnter();

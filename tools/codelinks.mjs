@@ -25,9 +25,9 @@ const check = (what, ok, detail) => { console.log(`${ok ? "ok  " : "FAIL"} ${wha
 // what head.js ships: the switches, read the same way the page does
 const REPOS = JSON.parse(head.match(SWITCHES)[0].replace(/^\s*REPOS: /, "").replace(/([{,]\s*)"?([\w.-]*)"?:/g, '$1"$2":'));
 check("head.js ships the GitHub host", /CODE_HOST: \{ name: "GitHub", base: "https:\/\/github\.com\/ammaarrehman" \}/.test(head));
-check("verified personal public repositories and profile are switched on", Object.keys(REPOS).filter((k) => REPOS[k] === true).sort().join() === ",ammaarrehman.github.io,claude-intake-triage,hammerhead,homelab,trading-lab", JSON.stringify(REPOS));
+check("verified personal public repositories and profile are switched on", Object.keys(REPOS).filter((k) => REPOS[k] === true).sort().join() === ",ammaarrehman.github.io,asset-security-dashboard,claude-intake-triage,hammerhead,homelab,trading-lab", JSON.stringify(REPOS));
 const hostOff = head.replace(/CODE_HOST: \{[^}]*\}/, "CODE_HOST: null");
-const allOn = head.replace(SWITCHES, "  REPOS: { \"trading-lab\": true, \"claude-intake-triage\": true, \"homelab\": true, \"ammaarrehman.github.io\": true, \"hammerhead\": true, \"\": true }");
+const allOn = head.replace(SWITCHES, "  REPOS: { \"asset-security-dashboard\": true, \"trading-lab\": true, \"claude-intake-triage\": true, \"homelab\": true, \"ammaarrehman.github.io\": true, \"hammerhead\": true, \"\": true }");
 const isPublic = (path, repos) => repos[path.split("/")[0]] === true;
 const github = (path) => BASE + (path ? "/" + path : "");
 
@@ -50,7 +50,7 @@ const look = () => {
 let browser;
 try { browser = await chromium.launch(); } catch (e) { fails.push("chromium: could not launch (" + e.message.split("\n")[0] + ")"); }
 if (browser) {
-  const allRepos = { "trading-lab": true, "claude-intake-triage": true, "homelab": true, "ammaarrehman.github.io": true, "hammerhead": true, "": true };
+  const allRepos = { "asset-security-dashboard": true, "trading-lab": true, "claude-intake-triage": true, "homelab": true, "ammaarrehman.github.io": true, "hammerhead": true, "": true };
   for (const [name, js, body, repos] of [["js off", false, null, {}], ["js on, host off", true, hostOff, {}], ["js on, as shipped", true, null, REPOS], ["js on, all public", true, allOn, allRepos]]) {
     const context = await browser.newContext({ javaScriptEnabled: js, viewport: { width: 1366, height: 900 } });
     if (body) await context.route("**/js/head.js*", (r) => r.fulfill({ contentType: "application/javascript", body }));

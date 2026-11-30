@@ -64,7 +64,7 @@ doc = SimpleDocTemplate(out, pagesize=letter,
 e = []
 e.append(Paragraph("AMMAAR REHMAN", S["name"]))
 e.append(Paragraph(
-    "Ellicott City, Maryland &nbsp;|&nbsp; (301) 768-5445 &nbsp;|&nbsp; ammaarrehmanf@gmail.com &nbsp;|&nbsp; "
+    "Ellicott City, Maryland &nbsp;|&nbsp; ammaarrehmanf@gmail.com &nbsp;|&nbsp; "
     "linkedin.com/in/ammaarrehman &nbsp;|&nbsp; ammaarrehman.github.io", S["contact"]))
 
 e.append(Paragraph("CERTIFICATIONS", S["h"])); e.append(rule())

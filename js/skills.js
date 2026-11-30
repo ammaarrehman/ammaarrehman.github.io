@@ -3,12 +3,12 @@
   var root = document.getElementById("skills-app");
   if (!root) return;
   var groups = {
-    cloud_infra: ["::certified", "AWS Cloud Practitioner (CLF-C02)", "::services", "S3", "CloudFront", "Route 53", "IAM", "EC2", "::as code", "Terraform", "Docker", "Infrastructure as code"],
-    security_grc: ["::frameworks", "NIST Cybersecurity Framework", "CIS Controls (CIS 18)", "Ready5 / Discover5", "::practice", "Cyber readiness assessment support", "Capability gap analysis", "Findings documentation", "::controls", "EDR / MDR", "MFA & Conditional Access", "SPF / DKIM / DMARC", "DNS filtering", "Backup & restore testing"],
-    systems_networking: ["::certified", "CompTIA Tech+", "::stack", "Linux", "DNS / DNSSEC", "Unbound", "AdGuard Home", "keepalived / VRRP", "Tailscale", "Networking fundamentals"],
-    monitoring: ["Prometheus", "Grafana", "Uptime Kuma", "node-exporter", "cAdvisor"],
-    programming: ["Python (evals, tooling)", "JavaScript (this site)", "HTML / CSS (in production)", "Java (basics)", "Git / GitHub", "VS Code"],
-    ai_automation: ["Claude & the Anthropic API", "AWS Kiro", "AI-assisted development", "Prompt design", "Evaluating & refining AI outputs", "Technical documentation"]
+    cloud_infra: ["AWS Certified Cloud Practitioner", "S3", "CloudFront", "Terraform", "Docker"],
+    security_grc: ["::assessment exposure", "NIST Cybersecurity Framework", "CIS Controls", "Discover5", "Ready5", "::application controls", "Role-based access", "PostgreSQL row-level security"],
+    systems_networking: ["CompTIA Tech+", "Linux", "DNS / DNSSEC", "Unbound", "AdGuard Home", "keepalived / VRRP", "Tailscale"],
+    monitoring: ["Prometheus", "Grafana", "NVMe SMART", "DNS probes"],
+    programming: ["React", "TypeScript", "Python", "SQL", "Supabase", "GitHub Actions", "Automated testing"],
+    ai_automation: ["Claude API", "Google Apps Script", "Prompt evaluation"]
   };
   var tabs = root.querySelector(".stack-tabs");
   var chips = root.querySelector(".stack-chips");

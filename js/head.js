@@ -8,7 +8,7 @@
    at a repo either. CODE_HOST: null turns every repo link off at once. */
 window.SITE = {
   CODE_HOST: { name: "GitHub", base: "https://github.com/ammaarrehman" },
-  REPOS: { "trading-lab": true, "claude-intake-triage": true, "homelab": true, "ammaarrehman.github.io": true, "hammerhead": true, "": true }
+  REPOS: { "asset-security-dashboard": true, "trading-lab": true, "claude-intake-triage": true, "homelab": true, "ammaarrehman.github.io": true, "hammerhead": true, "": true }
 };
 // a repo path ("homelab/tree/main/ha-dns", "" for the profile) or a github.com/ammaarrehman/... url:
 // its address on the code host, or null while the host is off or that repo isn't public
