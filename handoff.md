@@ -190,6 +190,9 @@ ship them, never commit them, and never name their sources anywhere in the site 
 
 ## 7. What's done
 
+**2026-12-01 résumé update:** The local review worktree adds the Columbia Engineering Executive Education course completion and replaces the portfolio PDF at the same path with the December public copy. The matching profile README update is in the profile review worktree. The PDF was checked for one-page rendering, extraction order, hyperlinks, and absence of private contact data. Publication awaits Ammaar's review of the December résumé and explicit approval. The November release and active island work are separate.
+
+
 ### Personal GitHub identity refresh, 2026-11-02 (since pushed: `origin/main` at `8127427`, checked 2026-11-03; merged into B3f locally as `04c146d`)
 
 - Final publication handoff: Ammaar manually opened and reviewed the local portfolio in Chrome, said it looks good, and explicitly approved publishing the prepared refresh subject to final safety checks. This is user-reported visual approval, not an automated browser pass or confirmation of every checklist item. No site source or visual changes were made in this final session.
