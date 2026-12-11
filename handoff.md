@@ -190,6 +190,13 @@ ship them, never commit them, and never name their sources anywhere in the site 
 
 ## 7. What's done
 
+### Cyber Ready Clinic capstone recognition, 2026-12-10
+
+- The `review/crc-oathx-award` worktree starts at the published December PTK release, `a8a8f159a58d9351a759cbc0a46ef765094ad2eb`. Honors now lists Most Innovative Use of AI for OathX and the OathX project card links to the [official capstone profile](https://www.cyberreadyclinic.com/practitioner1/capstones/oathx). The [CRC capstones index](https://www.cyberreadyclinic.com/practitioner1/capstones) also lists the recognition.
+- The editable résumé is `career-portfolio/resume/Ammaar_Rehman_Resume_2026-12-10.docx`, based on the December 8 source. The public PDF uses the December 8 print layout and adds the award once on the OathX project line. The one-page layout, reading order, links, contact redactions and PTK entry were verified.
+- HTML validation, deploy argument and map guards, deploy dry run and the Chromium and WebKit audit passed. The two engines also passed desktop and mobile checks of the changed cards and downloaded the byte-identical public PDF. Browser evidence is in `tools/out/`.
+- The final wording credits Cyber Ready Clinic, Fall 2026 directly and describes device accountability, findings based on recorded controls, and remediation tracking. The separate application PDF and editable DOCX are in `career-portfolio/resume/` under the December 10 filenames. The private PDF preserves the application contact details and the public PDF remains redacted.
+
 **2026-12-01 résumé update:** The local review worktree adds the Columbia Engineering Executive Education course completion and replaces the portfolio PDF at the same path with the December public copy. The matching profile README update is in the profile review worktree. The PDF was checked for one-page rendering, extraction order, hyperlinks, and absence of private contact data. Publication awaits Ammaar's review of the December résumé and explicit approval. The November release and active island work are separate.
 
 
@@ -644,6 +651,8 @@ The following historical implementation entries describe previously committed/pu
 
 ## 8. Waiting on Ammaar
 
+Ammaar approved the OathX recognition release with the final wording update. The separate public documentation update is tracked in [OathX PR #6](https://github.com/ammaarrehman/asset-security-dashboard/pull/6).
+
 Identity refresh: Ammaar has manually reviewed the local portfolio in Chrome and approved publishing the prepared refresh subject to final safety checks. Publication now waits on a fresh remote fetch and comparison, blocked here by GitHub DNS/network access. See `../../REPORT.md` and `../../PORTFOLIO-VERIFICATION.md` for the pinned Terminal handoff. Automated browser checks remain blocked, not passed. Authentication must not be changed to address the network restriction.
 
 0. **MAP-A, B0 and core approach fix deploys: done 2026-10-03** (MAP-A: Cloudflare `b62884f1`, cache `20261023`; B0: Cloudflare `0e9f176d`, cache `20261024`; core approach fix: Cloudflare `b5fe7d52`, cache `20261025`; section 7). A manual look at the live island by Ammaar is still welcome; nothing should look different. On 2026-10-08 B2d code was deployed by accident (`e1d40cdd`) and rolled back to `b5fe7d52` about 6.5 minutes later (section 7); production is that approved release again.
@@ -666,6 +675,8 @@ Identity refresh: Ammaar has manually reviewed the local portfolio in Chrome and
 17. MAP-B B3f (content completion): approved 2026-11-02 with Ammaar's corrections (the nests, option D; the raptor occlusion measure) and committed as `535c082` (backup ref `backup/b3f-535c082`); **merged locally with the pushed identity refresh (`8127427`) as `04c146d` on 2026-11-03, not pushed** (Ammaar's choice: merge locally, push later) (section 7; nest shots `tools/out/mapb/b3f/*-nests-*`). On approval: one commit, "Map: complete MAP-B home content (B3f)", push only if Ammaar asks. Don't start B4 before Ammaar's go-ahead.
 
 ## 9. Next steps, in order
+
+For the capstone recognition after approval, confirm the portfolio branch still includes current `origin/main`, run the dry run and push the portfolio candidate to GitHub main as a fast-forward. Run the Cloudflare deploy and live check from the candidate worktree. The OathX documentation can go through a separate pull request.
 
 Identity refresh next: use the pinned Terminal handoff to fetch GitHub main and publish only if the candidate, clean worktree, reviewed remote base and ancestry all match. Stop for review on any unexpected commit; do not auto-merge, rebase, reset or force-push. Ammaar's manual Chrome approval is recorded; do not claim browser automation passed. Preserve the original checkout's active MAP-B work and published `d6b4c43`. Do not deploy separately to Cloudflare or another provider.
 
@@ -703,6 +714,8 @@ Follow handoff 3's build order. Where it stands:
 11. **Phases 15 to 19:** NPCs and quests (H); regions and species (Styracosaurus from ref-9, etc.) with the camera and Field Guide; the containment breach (handoff 2 E2); Server Key, the reef and live status (needs the lab on the Pi); the standalone game (handoff 2 Part F).
 
 ## 10. Known gaps and notes
+
+For the 2026-12-10 update, the browser audit skipped Firefox and its general external-link sweep. Both CRC sources were checked directly. CSpell reports the same 19 findings as the PTK release. The dated DOCX was reviewed in Quick Look.
 
 2026-11-02 final handoff: Ammaar reports manually reviewing the local portfolio in Chrome and approving its publication. The earlier loopback/browser automation blocks are retained; no automated browser pass, complete interaction coverage or screenshots are claimed. Fetch failed with `Could not resolve host: github.com`, so latest remote state and publication could not be verified. No push or hosting deployment occurred in this session.
 
