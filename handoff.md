@@ -190,6 +190,12 @@ ship them, never commit them, and never name their sources anywhere in the site 
 
 ## 7. What's done
 
+### UMD VIP and career chronology, 2026-12-14
+
+- Added the incoming UMD VIP research appointment and official team link to the portfolio and island copy. Updated the education dates, completed internship chronology, and Slingshot title. HCC degree conferral and final GPA are pending verification. PTK and the OathX award carry forward.
+- The editable résumé and private PDF are the December 14 versions in `career-portfolio/resume/`. The site's stable résumé path serves the separate redacted one-page PDF.
+- The earlier Columbia course link returns an access challenge to Chromium and scripted requests. The certification entry links to the official Columbia course overview, which Chromium loaded.
+
 ### Cyber Ready Clinic capstone recognition, 2026-12-10
 
 - The `review/crc-oathx-award` worktree starts at the published December PTK release, `a8a8f159a58d9351a759cbc0a46ef765094ad2eb`. Honors now lists Most Innovative Use of AI for OathX and the OathX project card links to the [official capstone profile](https://www.cyberreadyclinic.com/practitioner1/capstones/oathx). The [CRC capstones index](https://www.cyberreadyclinic.com/practitioner1/capstones) also lists the recognition.
@@ -651,6 +657,8 @@ The following historical implementation entries describe previously committed/pu
 
 ## 8. Waiting on Ammaar
 
+- The December 14 career update leaves HCC final GPA and degree conferral pending official verification. Platform field copy is in `career-portfolio/resume/Application_Profile_Updates_2026-12-14.md`.
+
 Ammaar approved the OathX recognition release with the final wording update. The separate public documentation update is tracked in [OathX PR #6](https://github.com/ammaarrehman/asset-security-dashboard/pull/6).
 
 Identity refresh: Ammaar has manually reviewed the local portfolio in Chrome and approved publishing the prepared refresh subject to final safety checks. Publication now waits on a fresh remote fetch and comparison, blocked here by GitHub DNS/network access. See `../../REPORT.md` and `../../PORTFOLIO-VERIFICATION.md` for the pinned Terminal handoff. Automated browser checks remain blocked, not passed. Authentication must not be changed to address the network restriction.
@@ -675,6 +683,8 @@ Identity refresh: Ammaar has manually reviewed the local portfolio in Chrome and
 17. MAP-B B3f (content completion): approved 2026-11-02 with Ammaar's corrections (the nests, option D; the raptor occlusion measure) and committed as `535c082` (backup ref `backup/b3f-535c082`); **merged locally with the pushed identity refresh (`8127427`) as `04c146d` on 2026-11-03, not pushed** (Ammaar's choice: merge locally, push later) (section 7; nest shots `tools/out/mapb/b3f/*-nests-*`). On approval: one commit, "Map: complete MAP-B home content (B3f)", push only if Ammaar asks. Don't start B4 before Ammaar's go-ahead.
 
 ## 9. Next steps, in order
+
+- Refer to the dated career release handoff in `career-portfolio/review/` for current GitHub and Cloudflare verification.
 
 For the capstone recognition after approval, confirm the portfolio branch still includes current `origin/main`, run the dry run and push the portfolio candidate to GitHub main as a fast-forward. Run the Cloudflare deploy and live check from the candidate worktree. The OathX documentation can go through a separate pull request.
 
@@ -714,6 +724,8 @@ Follow handoff 3's build order. Where it stands:
 11. **Phases 15 to 19:** NPCs and quests (H); regions and species (Styracosaurus from ref-9, etc.) with the camera and Field Guide; the containment breach (handoff 2 E2); Server Key, the reef and live status (needs the lab on the Pi); the standalone game (handoff 2 Part F).
 
 ## 10. Known gaps and notes
+
+- December 14 DOCX pagination was reviewed in Quick Look. Microsoft Word pagination was unavailable. LinkedIn refuses direct automated requests.
 
 For the 2026-12-10 update, the browser audit skipped Firefox and its general external-link sweep. Both CRC sources were checked directly. CSpell reports the same 19 findings as the PTK release. The dated DOCX was reviewed in Quick Look.
 

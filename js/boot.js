@@ -22,7 +22,7 @@
     ["Detecting DNS node A ....... <b>primary</b> (Raspberry Pi 5)", 110],
     ["Detecting DNS node B ....... <b>backup</b> (Raspberry Pi 5)", 110],
     ["Detecting cloud ............ AWS Certified Cloud Practitioner", 110],
-    ["Detecting security ......... Cyber Ready Clinic, analyst cohort", 160],
+    ["Detecting security ......... Cyber Ready Clinic, analyst internship completed", 160],
     ["", 0],
     ["Mounting /projects ......... <b>10</b> found", 120],
     ["Loading pi.sys ............. <i>OK</i>", 140],

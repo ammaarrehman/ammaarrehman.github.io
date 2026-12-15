@@ -1,8 +1,8 @@
 # ammaarrehman.github.io
 
-Personal ePortfolio of **Ammaar Rehman**, Howard Community College student and
-AWS Certified Cloud Practitioner. Admitted to the University of Maryland, College Park,
-Robert H. Smith School of Business for Information Systems, Spring 2027.
+Personal ePortfolio of **Ammaar Rehman**, AWS Certified Cloud Practitioner and incoming B.S. in Information Systems student at the
+University of Maryland, Robert H. Smith School of Business, January 2027 through expected graduation in December 2028.
+Incoming Undergraduate Researcher on UMD VIP's [Open-Source Optimization Algorithms team](https://our.umd.edu/vip-teams/open-source-optimization-algorithms), with an expected January 2027 start.
 
 Live at [ammaarrehman.com](https://ammaarrehman.com). Released security CLI:
 [Hammerhead v0.1.0](https://github.com/ammaarrehman/hammerhead/releases/tag/v0.1.0).
