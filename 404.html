@@ -3,35 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 · Ammaar Rehman</title>
-  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>404 · ammaar rehman</title>
+  <meta name="description" content="Nothing on this page." />
   <meta name="color-scheme" content="dark light" />
-  <script src="/js/theme.js"></script>
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="robots" content="noindex" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://ammaarrehman.com/404" />
+  <meta property="og:title" content="404 · ammaar rehman" />
+  <meta property="og:description" content="Nothing on this page." />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/env.css?v=2026122008" />
+  <script src="/js/head.js?v=20261129"></script>
+  <script src="/js/env/head.js?v=2026122008"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="me" href="https://www.linkedin.com/in/ammaarrehman/" />
+  <link rel="me" href="https://github.com/ammaarrehman" />
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 </head>
-<body>
-  <main class="lost">
-    <div class="container">
-      <p class="label"><span class="wp lost-red">&#9650;</span> error 404</p>
-<pre aria-hidden="true">
-<span class="lost-hot">█</span>█<i>╗</i>  ██<i>╗</i> ██████<i>╗</i> ██<i>╗</i>  ██<i>╗</i>
-██<i>║</i>  ██<i>║</i>██<i>╔</i><i>═</i>████<i>╗</i>██<i>║</i>  ██<i>║</i>
-███████<i>║</i>██<i>║</i>██<i>╔</i>██<i>║</i>███████<i>║</i>
-<i>╚</i><i>═</i><i>═</i><i>═</i><i>═</i>██<i>║</i>████<i>╔</i><i>╝</i>██<i>║</i><i>╚</i><i>═</i><i>═</i><i>═</i><i>═</i>██<i>║</i>
-     ██<i>║</i><i>╚</i>██████<i>╔</i><i>╝</i>     ██<i>║</i>
-     <i>╚</i><i>═</i><i>╝</i> <i>╚</i><i>═</i><i>═</i><i>═</i><i>═</i><i>═</i><i>╝</i>      <i>╚</i><i>═</i><i>╝</i>
-</pre>
-      <h1 class="section-heading">Nothing on this <em>page.</em></h1>
-      <p>pi looked everywhere on the island. The link may be old, or the page moved.</p>
-      <div class="hero-links">
-        <a class="primary" href="/">ammaar:~$ cd /</a>
-        <a href="/#projects">projects</a>
-        <a href="/#contact">contact</a>
+<body class="case lost">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="env" id="env" aria-hidden="true"><div class="still"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="mbar">
+    <a href="/" class="nm">ammaar rehman</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">Menu</button>
+  </header>
+  <aside class="rail" id="rail" aria-label="Site">
+    <p class="id"><a href="/" class="nm">ammaar rehman</a><span class="rl">Cybersecurity and information systems.</span></p>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="/#projects" data-spy="projects work" data-work>Work</a></li>
+        <li><a href="/#about" data-spy="about skills">About</a></li>
+        <li><a href="/#experience" data-spy="experience education">Experience</a></li>
+        <li><a href="/assets/resume/Ammaar_Rehman_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <span class="ext">PDF</span></a></li>
+        <li><a href="/#contact" data-spy="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="rfoot">
+      <p class="rdoors"><a href="/#island" class="door" data-door="island">pi's island <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/terminal" class="door" data-door="terminal">The terminal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      <p class="rlinks"><a data-gh="hide" data-repo="">GitHub</a><a href="https://www.linkedin.com/in/ammaarrehman/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <div class="settings" hidden>
+        <button class="set-btn" type="button" aria-expanded="false" aria-controls="room-sets"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h7M13 5h1M2 11h1M7 11h7"/><circle cx="11" cy="5" r="2"/><circle cx="5" cy="11" r="2"/></svg><span class="k">Room</span><span class="set-now"></span></button>
+        <div class="sets-pop" id="room-sets" role="group" aria-label="Room settings" hidden><div class="sets">
+          <div role="group" aria-label="Time"><span aria-hidden="true">Time</span><button type="button" data-set="time" data-val="night" aria-pressed="false">Night</button><button type="button" data-set="time" data-val="day" aria-pressed="false">Day</button></div>
+          <div role="group" aria-label="Rain"><span aria-hidden="true">Rain</span><button type="button" data-set="rain" data-val="on" aria-pressed="false">On</button><button type="button" data-set="rain" data-val="off" aria-pressed="false">Off</button></div>
+          <div role="group" aria-label="View"><span aria-hidden="true">View</span><button type="button" data-set="scene" data-val="live" aria-pressed="false" title="The room in 3D">3D</button><button type="button" data-set="scene" data-val="still" aria-pressed="false" title="A still picture of the room, no 3D">Still</button></div>
+        </div></div>
       </div>
     </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <article class="panel case-page lost-page" aria-labelledby="lost-h">
+      <header class="case-head">
+        <p class="kicker"><span class="n">404</span>Not found</p>
+        <h1 id="lost-h">Nothing on this page.</h1>
+        <p class="lede">pi looked everywhere on the island. The link may be old, or the page moved.</p>
+        <p class="case-links"><a href="/">Home <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/#projects">Work <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/#contact">Contact <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/terminal">The terminal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      </header>
+    </article>
   </main>
+  <script src="/js/env/shell.js?v=2026122008"></script>
+
 </body>
 </html>

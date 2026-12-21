@@ -21,7 +21,7 @@
        or carry a staged map ("staged": true)
      node tools/deploy.mjs --guard-self-test   proves that guard stops a synthetic staged map, and passes the real one
    The deploy itself needs `npx wrangler login` once (see docs/hosting.md). No token is stored. */
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { execSync } from "node:child_process";
 import vm from "node:vm";
@@ -39,16 +39,11 @@ const SITE = "https://ammaarrehman.com";
 const DRY = ARGS.mode === "dry-run";
 const CHECK = ARGS.mode === "check";
 
-// what ships: paths relative to the repo root (a folder ships whole)
-const ALLOW = [
-  "index.html", "404.html", "_headers", "robots.txt", "sitemap.xml", "site.webmanifest",
-  "css", "js", "fonts", ".well-known",
-  "assets/favicon.svg", "assets/favicon.png", "assets/favicon-32.png", "assets/apple-touch-icon.png", "assets/icon-512.png",
-  "assets/og.png", "assets/headshot.jpg", "assets/hands.json", "assets/island", "assets/work",
-  "assets/resume/Ammaar_Rehman_Resume.pdf",
-  "img", "audio"                                       // not present yet; shipped if they appear
-];
-const NEVER = [/\.md$/i, /(^|\/)tools\//, /(^|\/)\.git(\/|$)/, /\.env$/i, /(^|\/)\.dev\.vars$/, /(^|\/)wrangler\./, /(^|\/)node_modules\//];
+import { publicFiles, publicFile } from "./public-files.mjs";
+const NEVER = [
+  /^(docs|collection|concepts|art|exploration|resume)\//i,
+  /^(js\/env\/(collection|data)\.js|img\/env\/island-map\.webp|js\/vendor\/three\/RoomEnvironment\.js)$/i,
+  /\.md$/i, /(^|\/)tools\//, /(^|\/)\.git(\/|$)/, /\.env$/i, /(^|\/)\.dev\.vars$/, /(^|\/)wrangler\./, /(^|\/)node_modules\//];
 const KEYISH = [/ghp_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /-----BEGIN [A-Z ]*(PRIVATE )?KEY-----/];
 const TEXT = new Set([".html", ".css", ".js", ".json", ".txt", ".xml", ".webmanifest", ".svg", ""]);
 
@@ -99,10 +94,10 @@ function walk(dir) {
 // 1. build
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
-for (const a of ALLOW) {
-  const src = join(ROOT, a);
-  if (!existsSync(src)) continue;
-  cpSync(src, join(OUT, a), { recursive: true });
+for (const a of publicFiles()) {
+  const src = publicFile(a);
+  if (!src) throw new Error("missing or unsafe required file: " + a);
+  cpSync(src, join(OUT, a));
 }
 const files = walk(OUT).map((p) => relative(OUT, p).split("\\").join("/"));
 console.log(`built .deploy/ with ${files.length} files`);
@@ -112,6 +107,10 @@ for (const f of files) {
   if (NEVER.some((re) => re.test(f))) fail.push(`must not ship: ${f}`);
   if (TEXT.has(extname(f).toLowerCase())) {
     const body = readFileSync(join(OUT, f), "utf8");
+    if (/Private development preview|Placeholder ·|DESCRIBE THE PHOTO/i.test(body) ||
+        (f === "js/env/photos.js" && (!body.includes("/img/photos/") || /src\s*:\s*null/.test(body)))) {
+      fail.push("development photography content in " + f);
+    }
     for (const re of KEYISH) if (re.test(body)) fail.push(`key-shaped string in ${f} (${re})`);
   }
 }
@@ -123,13 +122,15 @@ for (const p of stagedMapProblems(readFileSync(join(OUT, "js/maps/home.js"), "ut
 const have = new Set(files);
 const refs = new Map();
 function ref(from, raw) {
+  if (raw.startsWith(SITE + "/")) raw = raw.slice(SITE.length);
   let u = raw.trim().replace(/[?#].*$/, "");
   if (!u || /^(https?:|mailto:|tel:|data:|blob:|javascript:|#|\/\/)/i.test(raw.trim())) return;
   const base = u.startsWith("/") ? "" : dirname(from);
   const dirRef = u.endsWith("/");
   u = join(base, u.replace(/^\//, "")).split("\\").join("/");
   if (u === "." || u === "") u = "index.html";
-  else if (dirRef) u += "/index.html";
+  else if (dirRef) u = u.replace(/\/+$/, "") + "/index.html";
+  else if (!extname(u) && have.has(u + ".html")) u += ".html";    // html_handling auto-trailing-slash serves terminal.html at /terminal
   if (!refs.has(u)) refs.set(u, from);
 }
 for (const f of files) {
@@ -137,13 +138,26 @@ for (const f of files) {
   if (ext !== ".html" && ext !== ".css" && ext !== ".js" && ext !== ".webmanifest") continue;
   const body = readFileSync(join(OUT, f), "utf8");
   if (ext === ".html") {
-    for (const m of body.matchAll(/\s(?:src|href)="([^"]+)"/g)) ref(f, m[1]);
-    for (const m of body.matchAll(/\ssrcset="([^"]+)"/g)) m[1].split(",").forEach((c) => ref(f, c.trim().split(/\s+/)[0]));
+    for (const m of body.matchAll(/\s(src|href|poster|srcset|imagesrcset|content)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
+      const key = m[1].toLowerCase(), value = m[2] ?? m[3] ?? m[4];
+      if (key === "content" && !value.startsWith(SITE + "/")) continue;
+      if (key.endsWith("srcset")) value.split(",").forEach(c => ref(f, c.trim().split(/\s+/)[0]));
+      else ref(f, value);
+    }
+    for (const [video] of body.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/gi)) {
+      if (!/\sposter\s*=\s*["']?[^"'\s>]/i.test(video)) fail.push("missing poster in " + f);
+      for (const type of ["webm", "mp4"]) {
+        const sources = [...video.matchAll(/<source\b[^>]*\ssrc\s*=\s*["']?([^"'\s>]+)/gi)];
+        if (!sources.some(m => m[1].split(/[?#]/)[0].endsWith("." + type))) fail.push("missing " + type + " source in " + f);
+      }
+    }
   }
-  if (ext === ".css") for (const m of body.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) ref(f, m[1]);
+  if (ext === ".css") for (const m of body.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^'")]+))\s*\)/g)) ref(f, m[1] ?? m[2] ?? m[3]);
   if (ext === ".webmanifest") for (const m of body.matchAll(/"src":\s*"([^"]+)"/g)) ref("index.html", m[1]);
-  // scripts load files by path relative to the page, not to themselves
-  if (ext === ".js") for (const m of body.matchAll(/["'`]((?:js|css|assets|fonts|img|audio)\/[A-Za-z0-9_./-]+\.[a-z0-9]+)/g)) ref("index.html", m[1]);
+  // Module specifiers resolve at the importer. Document asset paths resolve at the page.
+  // Include lazy import("...js?v=" + version) and re-exports as well as side-effect imports.
+  if (ext === ".js") for (const m of body.matchAll(/\b(?:from\s*|import\s*(?:\(\s*)?)["'`]((?:\.{0,2}\/)[^"'`?#\s]+)/g)) ref(f, m[1]);
+  if (ext === ".js") for (const m of body.matchAll(/["'`]((?:\/)?(?:js|css|assets|fonts|img|audio)\/[A-Za-z0-9_./-]+\.[a-z0-9]+)/g)) ref("index.html", m[1]);
 }
 for (const [u, from] of refs) if (!have.has(u)) fail.push(`missing: ${u} (referenced from ${from})`);
 console.log(`checked ${refs.size} references`);
@@ -151,7 +165,7 @@ console.log(`checked ${refs.size} references`);
 // 4. the meta CSP matches the header's
 const hdr = readFileSync(join(OUT, "_headers"), "utf8").match(/Content-Security-Policy:\s*(.+)/);
 const norm = (p) => p.split(";").map((d) => d.trim()).filter((d) => d && !/^(frame-ancestors|upgrade-insecure-requests)\b/.test(d)).sort().join("; ");
-for (const f of ["index.html", "404.html"]) {
+for (const f of files.filter((f) => extname(f) === ".html")) {
   const meta = readFileSync(join(OUT, f), "utf8").match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
   if (!hdr || !meta) fail.push(`CSP missing in ${!hdr ? "_headers" : f}`);
   else if (norm(meta[1]) !== norm(hdr[1])) fail.push(`CSP in ${f} differs from _headers:\n    meta:   ${norm(meta[1])}\n    header: ${norm(hdr[1])}`);

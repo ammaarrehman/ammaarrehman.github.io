@@ -57,7 +57,7 @@ const arg = (n) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || "").spl
 const ENGINES = (arg("engines") || "chromium,firefox,webkit").split(",");
 const PORT = 8200 + Math.floor(Math.random() * 190);
 const server = await serve(PORT);
-const BASE = `http://localhost:${PORT}/`;
+const BASE = `http://localhost:${PORT}/${process.env.ENTRY === "terminal" ? "terminal" : ""}`;
 const fails = [], blocked = [];
 
 function check(engine, what, ok, detail) {
@@ -84,7 +84,10 @@ async function island(ctx, query = "", opts = {}) {
     Storage.prototype.setItem = function (k, v) { if (k === "island-save") window.__writes++; return set.call(this, k, v); };
   });
   if (opts.init) await page.addInitScript(opts.init);
-  await page.goto(`${BASE}?debug=1&step=1&islandhour=11${query}#island`);
+  // 003d1e0 exits immediately without the legacy .orb-btn. A pre-CTF tab
+  // ran the terminal shell, which still shares this origin and its saves.
+  const entry = opts.old ? new URL("/terminal", BASE).href : BASE;
+  await page.goto(`${entry}?debug=1&step=1&islandhour=11${query}#island`);
   await page.waitForFunction(() => window.__island && window.__island.getState().open, null, { timeout: 30000 });
   return { page, errors };
 }

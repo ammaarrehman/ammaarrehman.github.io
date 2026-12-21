@@ -15,7 +15,7 @@ import { serve } from "./serve.mjs";
 
 const PORT = 8700 + Math.floor(Math.random() * 200);
 const server = await serve(PORT);
-const URL = `http://localhost:${PORT}/`;
+const URL = `http://localhost:${PORT}/terminal`;
 let failed = 0, blocked = 0;
 
 // a still, repeatable frame: pause the orb and redraw it at t = 4

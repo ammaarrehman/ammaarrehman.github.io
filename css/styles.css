@@ -784,7 +784,7 @@ dl.tree dt::before { color:var(--accent); opacity:.7; }
 
 /* ── FOOTER ── */
 .footer { padding:26px 0 44px; }
-.footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 20px; font-family:var(--mono); font-size:11.5px; color:var(--t3); }
+.footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 20px; font-family:var(--mono); font-size:11.5px; color:var(--t3); color:color-mix(in srgb, var(--t3) 94%, var(--t1)); }
 .footer-inner b { color:var(--t2); font-weight:600; }
 .footer-inner a { color:var(--t2); border-bottom:1px dashed var(--t4); }
 .footer-inner a:hover { color:var(--accent); border-color:var(--accent); }

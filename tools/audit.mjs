@@ -87,7 +87,7 @@ if (ONLY.includes("a7")) await section("a7", false, async () => {
     for (const [w, h] of SIZES) {
       const ctx = await context(name, { viewport: { width: w, height: h } });
       const page = await ctx.newPage(); const log = watch(page);
-      await page.goto(BASE + "/", { waitUntil: "load" }); await settle(page);
+      await page.goto(BASE + "/terminal", { waitUntil: "load" }); await settle(page);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       const seen = JSON.parse(JSON.stringify(log));   // before the screenshot: WebKit's injects a style tag the CSP refuses
       await page.screenshot({ path: join(OUT, `${name}-${w}x${h}.png`), fullPage: true });
@@ -140,7 +140,7 @@ if (ONLY.includes("a2")) await section("a2", true, async () => {
       const ctx = await context("chromium", { viewport: { width: w, height: h }, boot });
       const page = await ctx.newPage();
       const t0 = Date.now();
-      await page.goto(BASE + "/", { waitUntil: "commit" });
+      await page.goto(BASE + "/terminal", { waitUntil: "commit" });
       let all = null, last = null;
       for (let t = 0; t < 12000; t += 100) {
         last = await page.evaluate(probe).catch(() => null);
@@ -170,7 +170,7 @@ if (ONLY.includes("a3")) await section("a3", true, async () => {
   };
   // main page and 404
   let ctx = await context("chromium"); let page = await ctx.newPage();
-  await page.goto(BASE + "/"); await settle(page);
+  await page.goto(BASE + "/terminal"); await settle(page);
   report.a3.axeMain = await axe(page);
   await page.emulateMedia({ colorScheme: "dark" }); await page.waitForTimeout(300);
   report.a3.axeMainDark = await axe(page);
@@ -188,7 +188,7 @@ if (ONLY.includes("a3")) await section("a3", true, async () => {
   report.a3.vagueLinks = await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => ({ a, n: (a.getAttribute("aria-label") || a.textContent).trim() }))
     .filter(({ n }) => !n || /^(link|here|click( here)?|more|read more|↗)$/i.test(n)).map(({ a, n }) => `"${n}" -> ${a.getAttribute("href")}`));
   // keyboard pass
-  await page.goto(BASE + "/"); await settle(page);
+  await page.goto(BASE + "/terminal"); await settle(page);
   const stops = [];
   for (let i = 0; i < 140; i++) {
     await page.keyboard.press("Tab");
@@ -211,7 +211,7 @@ if (ONLY.includes("a3")) await section("a3", true, async () => {
 
   // reduced motion: what still runs
   ctx = await context("chromium", { reducedMotion: "reduce" }); page = await ctx.newPage();
-  await page.goto(BASE + "/"); await settle(page);
+  await page.goto(BASE + "/terminal"); await settle(page);
   report.a3.reducedMotion = await page.evaluate(async () => {
     const running = document.getAnimations().filter((a) => a.playState === "running").map((a) => `${a.animationName || a.transitionProperty || "animation"} on ${a.effect?.target?.className || a.effect?.target?.tagName}`);
     const c = document.querySelector("canvas.orb"); let orbMoves = null;
@@ -223,7 +223,7 @@ if (ONLY.includes("a3")) await section("a3", true, async () => {
   // the island's dialogs
   ctx = await context("chromium"); page = await ctx.newPage(); const log = watch(page);
   const island = {};
-  await page.goto(BASE + "/#island/dns");
+  await page.goto(BASE + "/terminal#island/dns");
   const opened = await page.waitForSelector("#world.show", { timeout: 15000 }).then(() => true, () => false);
   const carded = await page.waitForSelector(".w-dialog:not([hidden])", { timeout: 8000 }).then(() => true, () => false);
   island.card = await axe(page, "#world");
@@ -266,7 +266,7 @@ if (ONLY.includes("a3")) await section("a3", true, async () => {
 // ---------- A9: links ----------
 if (ONLY.includes("a9")) await section("a9", true, async () => {
   const ctx = await context("chromium"); const page = await ctx.newPage();
-  await page.goto(BASE + "/"); await settle(page, 800);
+  await page.goto(BASE + "/terminal"); await settle(page, 800);
   const links = await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => ({ href: a.getAttribute("href"), text: (a.getAttribute("aria-label") || a.textContent).trim().replace(/\s+/g, " ").slice(0, 50), hidden: !a.getClientRects().length })));
   const ids = await page.evaluate(() => [...document.querySelectorAll("[id]")].map((e) => e.id));
   const p404 = await ctx.newPage(); await p404.goto(BASE + "/nothing-here");
@@ -293,7 +293,7 @@ if (ONLY.includes("a9")) await section("a9", true, async () => {
         } catch (e) { status = "ERROR " + (e.cause?.code || e.name); }
       }
     } else {
-      const r = await fetch(new URL(href, BASE + "/")).catch(() => null);
+      const r = await fetch(new URL(href, BASE + "/terminal")).catch(() => null);
       status = r && r.status === 200 ? "ok (file)" : `MISSING FILE ${r?.status}`;
     }
     out.push({ status, href, text: l.text, page: l.page, note: l.hidden ? "hidden" : "" });

@@ -15,6 +15,7 @@
    Sound.restart()           tear the engine down and build it again (the settings panel's button)
    Sound.toggle() / .on()    mute switch (persists in localStorage) */
 (function () {
+  if (document.currentScript && document.currentScript.dataset.cancelled === "true") return;
   var AC = window.AudioContext || window.webkitAudioContext;
   var ctx = null, musicLP = null, musicDuck = null, live = 0, restarting = false, stateListeners = [], voices = [], curBus = null, curEnd = 0, master, sfxBus, musicBus, ambBus, noiseBuf, verb, verbIn, enabled = true, listeners = [], restartListeners = [];
   var BASE = { master: 0.85, music: 0.42, sfx: 0.9, amb: 0.9 };

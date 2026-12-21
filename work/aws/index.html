@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AWS Infrastructure Lab · ammaar rehman</title>
+  <meta name="description" content="Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control…" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="canonical" href="https://ammaarrehman.com/work/aws/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://ammaarrehman.com/work/aws/" />
+  <meta property="og:title" content="AWS Infrastructure Lab · ammaar rehman" />
+  <meta property="og:description" content="Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control…" />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/env.css?v=2026122008" />
+  <script src="/js/head.js?v=20261129"></script>
+  <script src="/js/env/head.js?v=2026122008"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="me" href="https://www.linkedin.com/in/ammaarrehman/" />
+  <link rel="me" href="https://github.com/ammaarrehman" />
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class="case">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="env" id="env" aria-hidden="true"><div class="still"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="mbar">
+    <a href="/" class="nm">ammaar rehman</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">Menu</button>
+  </header>
+  <aside class="rail" id="rail" aria-label="Site">
+    <p class="id"><a href="/" class="nm">ammaar rehman</a><span class="rl">Cybersecurity and information systems.</span></p>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="/#projects" data-spy="projects work" data-work>Work</a></li>
+        <li><a href="/#about" data-spy="about skills">About</a></li>
+        <li><a href="/#experience" data-spy="experience education">Experience</a></li>
+        <li><a href="/assets/resume/Ammaar_Rehman_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <span class="ext">PDF</span></a></li>
+        <li><a href="/#contact" data-spy="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="rfoot">
+      <p class="rdoors"><a href="/#island" class="door" data-door="island">pi's island <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/terminal" class="door" data-door="terminal">The terminal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      <p class="rlinks"><a data-gh="hide" data-repo="">GitHub</a><a href="https://www.linkedin.com/in/ammaarrehman/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <div class="settings" hidden>
+        <button class="set-btn" type="button" aria-expanded="false" aria-controls="room-sets"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h7M13 5h1M2 11h1M7 11h7"/><circle cx="11" cy="5" r="2"/><circle cx="5" cy="11" r="2"/></svg><span class="k">Room</span><span class="set-now"></span></button>
+        <div class="sets-pop" id="room-sets" role="group" aria-label="Room settings" hidden><div class="sets">
+          <div role="group" aria-label="Time"><span aria-hidden="true">Time</span><button type="button" data-set="time" data-val="night" aria-pressed="false">Night</button><button type="button" data-set="time" data-val="day" aria-pressed="false">Day</button></div>
+          <div role="group" aria-label="Rain"><span aria-hidden="true">Rain</span><button type="button" data-set="rain" data-val="on" aria-pressed="false">On</button><button type="button" data-set="rain" data-val="off" aria-pressed="false">Off</button></div>
+          <div role="group" aria-label="View"><span aria-hidden="true">View</span><button type="button" data-set="scene" data-val="live" aria-pressed="false" title="The room in 3D">3D</button><button type="button" data-set="scene" data-val="still" aria-pressed="false" title="A still picture of the room, no 3D">Still</button></div>
+        </div></div>
+      </div>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <article class="panel case-page" aria-labelledby="case-h">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/#projects"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Work</a><span class="path">homelab/terraform-aws-static-site</span></nav>
+      <header class="case-head">
+        <p class="kicker wmeta"><span>03</span><span>Cloud</span><span>2026</span></p>
+        <h1 id="case-h">AWS Infrastructure Lab</h1>
+        <p class="lede">Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control and a bucket policy. I tore down the lab after testing and documented how to recreate it.</p>
+        <p class="case-links"><a data-gh="hide" data-repo="homelab/tree/main/terraform-aws-static-site">repo <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></p>
+      </header>
+      <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/aws-lab.webp" width="1280" height="800" aria-label="An explanatory animation of the AWS Infrastructure Lab: HTTPS requests from a visitor go through CloudFront and Origin Access Control to a private S3 bucket; the lab is torn down after testing, then Terraform provisions it again."><source src="/assets/work/demos/aws-lab.webm" type="video/webm" /><source src="/assets/work/demos/aws-lab.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the AWS lab animation" hidden><span>Pause</span></button></figcaption></figure>
+      <div class="case-body">
+
+
+        <figure class="shot"><img src="/assets/work/terraform.webp" srcset="/assets/work/terraform-600.webp 600w, /assets/work/terraform.webp 1280w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1280" height="800" decoding="async" loading="lazy" alt="Historical deployed static site showing homelab projects and a footer noting it was served from a private S3 bucket through CloudFront and provisioned with Terraform. The repository link is redacted." /></figure>
+        <section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram"><svg class="dg dg-wide" viewBox="0 0 400 164" role="img" aria-labelledby="dg-tf-w-t" aria-describedby="dg-tf-w-d">
+                  <title id="dg-tf-w-t">AWS static site with Terraform: architecture</title>
+                  <desc id="dg-tf-w-d">Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control and a bucket policy. I tore down the lab after testing and documented how to recreate it.</desc>
+                  <defs><marker id="dg-tf-w-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
+                  <rect class="dg-box" x="324.5" y="0.5" width="75" height="34" rx="4" />
+                  <text x="362" y="22" text-anchor="middle">Terraform</text>
+                  <text class="dg-note" x="316" y="22" text-anchor="end">provisioned with Terraform</text>
+                  <path class="dg-line dg-dash" d="M362,35 V54" />
+                  <path class="dg-line dg-dash" d="M145.5,54 H362" />
+                  <path class="dg-line dg-dash" d="M145.5,54 V74" marker-end="url(#dg-tf-w-a)" />
+                  <path class="dg-line dg-dash" d="M254.5,54 V77" marker-end="url(#dg-tf-w-a)" />
+                  <path class="dg-line dg-dash" d="M362,54 V74" marker-end="url(#dg-tf-w-a)" />
+                  <rect class="dg-box" x="0.5" y="76" width="60" height="40" rx="4" />
+                  <text x="30.5" y="100" text-anchor="middle">visitor</text>
+                  <rect class="dg-box" x="104.5" y="76" width="82" height="40" rx="4" />
+                  <text x="145.5" y="100" text-anchor="middle">CloudFront</text>
+                  <rect class="dg-box" x="206.5" y="79" width="96" height="34" rx="17" />
+                  <text class="dg-note" x="254.5" y="93" text-anchor="middle">Origin Access</text>
+                  <text class="dg-note" x="254.5" y="106" text-anchor="middle">Control (OAC)</text>
+                  <rect class="dg-box" x="324.5" y="76" width="75" height="40" rx="4" />
+                  <text x="362" y="92" text-anchor="middle">private</text>
+                  <text x="362" y="107" text-anchor="middle">S3 bucket</text>
+                  <path class="dg-line" d="M61,96 H102" marker-end="url(#dg-tf-w-a)" />
+                  <text class="dg-note" x="82.5" y="89" text-anchor="middle">HTTPS</text>
+                  <path class="dg-line" d="M187,96 H206" />
+                  <path class="dg-line" d="M303,96 H322" marker-end="url(#dg-tf-w-a)" />
+                  <text class="dg-note" x="254.5" y="129" text-anchor="middle">access via OAC</text>
+                  <path class="dg-rule" d="M0,142.5 H400" />
+                  <text class="dg-note" x="0" y="159">deploy and teardown scripted and documented</text>
+                </svg>
+                <svg class="dg dg-narrow" viewBox="0 0 240 316" role="img" aria-labelledby="dg-tf-n-t" aria-describedby="dg-tf-n-d">
+                  <title id="dg-tf-n-t">AWS static site with Terraform: architecture</title>
+                  <desc id="dg-tf-n-d">Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control and a bucket policy. I tore down the lab after testing and documented how to recreate it.</desc>
+                  <defs><marker id="dg-tf-n-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
+                  <rect class="dg-box" x="143.5" y="0.5" width="96" height="34" rx="4" />
+                  <text x="191.5" y="22" text-anchor="middle">Terraform</text>
+                  <text class="dg-note" x="136" y="14" text-anchor="end">provisioned with</text>
+                  <text class="dg-note" x="136" y="29" text-anchor="end">Terraform</text>
+                  <path class="dg-line dg-dash" d="M228,35 V245" />
+                  <path class="dg-line dg-dash" d="M228,125 H153" marker-end="url(#dg-tf-n-a)" />
+                  <path class="dg-line dg-dash" d="M228,180 H143" marker-end="url(#dg-tf-n-a)" />
+                  <path class="dg-line dg-dash" d="M228,245 H153" marker-end="url(#dg-tf-n-a)" />
+                  <rect class="dg-box" x="0.5" y="50" width="150" height="30" rx="4" />
+                  <text x="75.5" y="70" text-anchor="middle">visitor</text>
+                  <path class="dg-line" d="M75.5,80 V108" marker-end="url(#dg-tf-n-a)" />
+                  <text class="dg-note" x="84" y="98">HTTPS</text>
+                  <rect class="dg-box" x="0.5" y="110" width="150" height="30" rx="4" />
+                  <text x="75.5" y="130" text-anchor="middle">CloudFront</text>
+                  <path class="dg-line" d="M75.5,140 V160" />
+                  <rect class="dg-box" x="10.5" y="160" width="130" height="40" rx="20" />
+                  <text class="dg-note" x="75.5" y="176" text-anchor="middle">Origin Access</text>
+                  <text class="dg-note" x="75.5" y="191" text-anchor="middle">Control (OAC)</text>
+                  <path class="dg-line" d="M75.5,200 V228" marker-end="url(#dg-tf-n-a)" />
+                  <text class="dg-note" x="84" y="218">access via OAC</text>
+                  <rect class="dg-box" x="0.5" y="230" width="150" height="30" rx="4" />
+                  <text x="75.5" y="250" text-anchor="middle">private S3 bucket</text>
+                  <path class="dg-rule" d="M0,276.5 H240" />
+                  <text class="dg-note" x="0" y="294">deploy and teardown</text>
+                  <text class="dg-note" x="0" y="309">scripted and documented</text>
+                </svg></div></section>
+        <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>Terraform</li><li>S3</li><li>CloudFront</li><li>OAC</li></ul></section>
+      </div>
+      <nav class="pn" aria-label="More work">
+        <a href="/work/homelab/" rel="prev"><span class="lbl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Previous</span><span class="t">Raspberry Pi Infrastructure Homelab</span></a>
+        <a href="/work/triage/" rel="next"><span class="lbl">Next <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="t">Claude Intake Triage Assistant</span></a>
+      </nav>
+    </article>
+    <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
+  </main>
+  <script src="/js/env/shell.js?v=2026122008"></script>
+
+</body>
+</html>

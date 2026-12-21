@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>trading-lab · ammaar rehman</title>
+  <meta name="description" content="Do popular trading strategies actually have an edge? Nine experiments: stock mean reversion, a crypto trend filter, Kalshi 15-minute markets, dual…" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="canonical" href="https://ammaarrehman.com/work/trading-lab/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://ammaarrehman.com/work/trading-lab/" />
+  <meta property="og:title" content="trading-lab · ammaar rehman" />
+  <meta property="og:description" content="Do popular trading strategies actually have an edge? Nine experiments: stock mean reversion, a crypto trend filter, Kalshi 15-minute markets, dual…" />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/env.css?v=2026122008" />
+  <script src="/js/head.js?v=20261129"></script>
+  <script src="/js/env/head.js?v=2026122008"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="me" href="https://www.linkedin.com/in/ammaarrehman/" />
+  <link rel="me" href="https://github.com/ammaarrehman" />
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class="case">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="env" id="env" aria-hidden="true"><div class="still"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="mbar">
+    <a href="/" class="nm">ammaar rehman</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">Menu</button>
+  </header>
+  <aside class="rail" id="rail" aria-label="Site">
+    <p class="id"><a href="/" class="nm">ammaar rehman</a><span class="rl">Cybersecurity and information systems.</span></p>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="/#projects" data-spy="projects work" data-work>Work</a></li>
+        <li><a href="/#about" data-spy="about skills">About</a></li>
+        <li><a href="/#experience" data-spy="experience education">Experience</a></li>
+        <li><a href="/assets/resume/Ammaar_Rehman_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <span class="ext">PDF</span></a></li>
+        <li><a href="/#contact" data-spy="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="rfoot">
+      <p class="rdoors"><a href="/#island" class="door" data-door="island">pi's island <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/terminal" class="door" data-door="terminal">The terminal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      <p class="rlinks"><a data-gh="hide" data-repo="">GitHub</a><a href="https://www.linkedin.com/in/ammaarrehman/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <div class="settings" hidden>
+        <button class="set-btn" type="button" aria-expanded="false" aria-controls="room-sets"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h7M13 5h1M2 11h1M7 11h7"/><circle cx="11" cy="5" r="2"/><circle cx="5" cy="11" r="2"/></svg><span class="k">Room</span><span class="set-now"></span></button>
+        <div class="sets-pop" id="room-sets" role="group" aria-label="Room settings" hidden><div class="sets">
+          <div role="group" aria-label="Time"><span aria-hidden="true">Time</span><button type="button" data-set="time" data-val="night" aria-pressed="false">Night</button><button type="button" data-set="time" data-val="day" aria-pressed="false">Day</button></div>
+          <div role="group" aria-label="Rain"><span aria-hidden="true">Rain</span><button type="button" data-set="rain" data-val="on" aria-pressed="false">On</button><button type="button" data-set="rain" data-val="off" aria-pressed="false">Off</button></div>
+          <div role="group" aria-label="View"><span aria-hidden="true">View</span><button type="button" data-set="scene" data-val="live" aria-pressed="false" title="The room in 3D">3D</button><button type="button" data-set="scene" data-val="still" aria-pressed="false" title="A still picture of the room, no 3D">Still</button></div>
+        </div></div>
+      </div>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <article class="panel case-page" aria-labelledby="case-h">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/#projects"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Work</a><span class="path">trading-lab</span></nav>
+      <header class="case-head">
+        <p class="kicker wmeta"><span>05</span><span>Research · Done, research, python</span><span>2026</span></p>
+        <h1 id="case-h">trading-lab</h1>
+        <p class="lede">Do popular trading strategies actually have an edge? Nine experiments: stock mean reversion, a crypto trend filter, Kalshi 15-minute markets, dual momentum, copying Congress, a holiday effect, a Kalshi model search, buying the close and selling the open, and a published trend-following allocation. Pass/fail rules committed to git before any data, backtests built to catch their own bugs, each judged on a single run. All nine were rejected before live trading.</p>
+        <p class="case-links"><a data-gh="hide" data-repo="trading-lab">repo <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></p>
+      </header>
+      <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/trading-method.webp" width="1280" height="800" aria-label="An explanatory animation of trading-lab's method: each of the nine experiments has pass/fail rules committed to git before any data, a backtest built to catch its own bugs, and a single run; all nine end rejected before live trading."><source src="/assets/work/demos/trading-method.webm" type="video/webm" /><source src="/assets/work/demos/trading-method.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the trading-lab animation" hidden><span>Pause</span></button></figcaption></figure>
+      <div class="case-body">
+
+
+        <figure class="shot"><img src="/assets/work/trading-lab.webp" srcset="/assets/work/trading-lab-600.webp 600w, /assets/work/trading-lab.webp 1280w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1280" height="800" decoding="async" loading="lazy" alt="trading-lab's saved result for experiment 9, a trend-following allocation: four pre-registered checks pass, the 50 bp cost check fails, verdict REJECT" /></figure>
+        <section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram"><svg class="dg dg-wide" viewBox="0 0 400 162" role="img" aria-labelledby="dg-tl-w-t" aria-describedby="dg-tl-w-d">
+                  <title id="dg-tl-w-t">trading-lab: how each experiment was tested</title>
+                  <desc id="dg-tl-w-d">Nine experiments. Pass/fail rules committed to git before any data, backtests built to catch their own bugs, each judged on a single run. All nine were rejected before live trading.</desc>
+                  <defs><marker id="dg-tl-w-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
+                  <text class="dg-note" x="0" y="11">nine experiments</text>
+                  <rect class="dg-box" x="0.5" y="24" width="117" height="72" rx="4" />
+                  <text x="59" y="42" text-anchor="middle">pass/fail rules</text>
+                  <text x="59" y="57" text-anchor="middle">committed to</text>
+                  <text x="59" y="72" text-anchor="middle">git before</text>
+                  <text x="59" y="87" text-anchor="middle">any data</text>
+                  <rect class="dg-box" x="141.5" y="24" width="117" height="72" rx="4" />
+                  <text x="200" y="50" text-anchor="middle">backtests built</text>
+                  <text x="200" y="65" text-anchor="middle">to catch their</text>
+                  <text x="200" y="80" text-anchor="middle">own bugs</text>
+                  <rect class="dg-box" x="282.5" y="24" width="117" height="72" rx="4" />
+                  <text x="341" y="57" text-anchor="middle">each judged on</text>
+                  <text x="341" y="72" text-anchor="middle">a single run</text>
+                  <path class="dg-line" d="M118,60 H139" marker-end="url(#dg-tl-w-a)" />
+                  <path class="dg-line" d="M259,60 H280" marker-end="url(#dg-tl-w-a)" />
+                  <path class="dg-line" d="M341,96 V124" marker-end="url(#dg-tl-w-a)" />
+                  <rect class="dg-box" x="0.5" y="126" width="399" height="34" rx="4" />
+                  <text x="200" y="147" text-anchor="middle">all nine rejected · $0 lost</text>
+                </svg>
+                <svg class="dg dg-narrow" viewBox="0 0 240 254" role="img" aria-labelledby="dg-tl-n-t" aria-describedby="dg-tl-n-d">
+                  <title id="dg-tl-n-t">trading-lab: how each experiment was tested</title>
+                  <desc id="dg-tl-n-d">Nine experiments. Pass/fail rules committed to git before any data, backtests built to catch their own bugs, each judged on a single run. All nine were rejected before live trading.</desc>
+                  <defs><marker id="dg-tl-n-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
+                  <text class="dg-note" x="0" y="12">nine experiments</text>
+                  <rect class="dg-box" x="0.5" y="24" width="239" height="44" rx="4" />
+                  <text x="120" y="42" text-anchor="middle">pass/fail rules committed</text>
+                  <text x="120" y="58" text-anchor="middle">to git before any data</text>
+                  <rect class="dg-box" x="0.5" y="92" width="239" height="44" rx="4" />
+                  <text x="120" y="110" text-anchor="middle">backtests built to catch</text>
+                  <text x="120" y="126" text-anchor="middle">their own bugs</text>
+                  <rect class="dg-box" x="0.5" y="160" width="239" height="34" rx="4" />
+                  <text x="120" y="181" text-anchor="middle">each judged on a single run</text>
+                  <path class="dg-line" d="M120,68 V90" marker-end="url(#dg-tl-n-a)" />
+                  <path class="dg-line" d="M120,136 V158" marker-end="url(#dg-tl-n-a)" />
+                  <path class="dg-line" d="M120,194 V216" marker-end="url(#dg-tl-n-a)" />
+                  <rect class="dg-box" x="0.5" y="218" width="239" height="34" rx="4" />
+                  <text x="120" y="239" text-anchor="middle">all nine rejected · $0 lost</text>
+                </svg></div></section>
+        <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>Python</li><li>pre-registration</li><li>backtesting</li><li>CI self-tests</li></ul></section>
+      </div>
+      <nav class="pn" aria-label="More work">
+        <a href="/work/triage/" rel="prev"><span class="lbl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Previous</span><span class="t">Claude Intake Triage Assistant</span></a>
+        <a href="/work/oathx/" rel="next"><span class="lbl">Next <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="t">OathX</span></a>
+      </nav>
+    </article>
+    <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
+  </main>
+  <script src="/js/env/shell.js?v=2026122008"></script>
+
+</body>
+</html>

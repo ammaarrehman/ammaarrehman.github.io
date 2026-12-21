@@ -8,6 +8,7 @@
    window.Orb(canvas, opts) → { boost(), calm(), center(), pause(bool), palette(name) }
    window.Orb(canvas, { offscreen: {w, h}, palette, layers }) → { canvas, frame(t), palette(name), energy(e) } */
 (function () {
+  if (document.currentScript && document.currentScript.dataset.cancelled === "true") return;
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // palettes: shadow → light stops, plus the glow behind the orb and its dust.
   // pick one with data-palette="…" on the canvas; "bone" is the default
@@ -171,6 +172,7 @@
     size();
     if (off) return { canvas: canvas, frame: draw, palette: palette, energy: function (e) { target = e; } };
     draw(4);
+    var life = new AbortController(), signal = life.signal, io;
     function redraw() { draw(REDUCED || paused ? 4 : (performance.now() - t0) / 1000); }
     function remeasure() { if (size()) redraw(); }
     if ("ResizeObserver" in window) {
@@ -183,30 +185,35 @@
     // and whenever a window finishes moving, the tab comes back, the page returns from the
     // back/forward cache, or the screen's pixel density changes (a window dragged to another display)
     ["transitionend", "animationend"].forEach(function (ev) {
-      document.addEventListener(ev, function (e) { if (e.target && e.target.contains && e.target.contains(canvas)) remeasure(); }, true);
+      document.addEventListener(ev, function (e) { if (e.target && e.target.contains && e.target.contains(canvas)) remeasure(); }, { capture: true, signal: signal });
     });
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) remeasure(); });
-    window.addEventListener("pageshow", remeasure);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) remeasure(); }, { signal: signal });
+    window.addEventListener("pageshow", remeasure, { signal: signal });
     (function watchDpr() {
       if (!window.matchMedia) return;
       var mq = window.matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)");
       var on = function () { remeasure(); if (mq.removeEventListener) mq.removeEventListener("change", on); watchDpr(); };
-      if (mq.addEventListener) mq.addEventListener("change", on);
+      if (mq.addEventListener) mq.addEventListener("change", on, { signal: signal });
     })();
     if ("IntersectionObserver" in window)
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; start(); }).observe(canvas);
+      (io = new IntersectionObserver(function (en) { visible = en[0].isIntersecting; start(); })).observe(canvas);
     if (!mini && !REDUCED && window.matchMedia("(pointer: fine)").matches) {
       window.addEventListener("pointermove", function (e) {
         var r = canvas.getBoundingClientRect();
         mx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / window.innerWidth)) * 12;
         my = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / window.innerHeight)) * 9;
-      }, { passive: true });
-      canvas.addEventListener("pointerenter", function () { target = 0.8; });
-      canvas.addEventListener("pointerleave", function () { target = 0; });
+      }, { passive: true, signal: signal });
+      canvas.addEventListener("pointerenter", function () { target = 0.8; }, { signal: signal });
+      canvas.addEventListener("pointerleave", function () { target = 0; }, { signal: signal });
     }
     start();
 
     return {
+      dispose: function () {
+        paused = true; cancelAnimationFrame(raf); life.abort();
+        if (ro) ro.disconnect();
+        if (io) io.disconnect();
+      },
       boost: function () { target = 1.4; if (REDUCED) draw(4); },
       calm: function () { target = 0; },
       center: function () { var r = canvas.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, R]; },

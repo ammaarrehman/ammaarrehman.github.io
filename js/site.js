@@ -151,40 +151,5 @@
     });
   });
 
-  /* ── pi's island is big, so it loads the first time someone reaches for the orb
-     (hover, focus or touch), or straight away if the URL asks for #island ── */
-  var orbBtn = document.querySelector(".orb-btn");
-  if (orbBtn) {
-    var island = 0, go = false;
-    // the island arrives in three parts, in order: its sound engine (the island looks for it), its map
-    // (js/maps/home.js, the data the island is built from), then the island
-    var hint = document.querySelector(".orb-hint"), hint0 = hint ? hint.textContent : "";
-    var script = function (src, done, fail) { var sc = document.createElement("script"); sc.src = src; sc.onload = done; sc.onerror = fail; document.body.appendChild(sc); };
-    var loadIsland = function () {
-      if (island) return;
-      island = 1;
-      var failed = function () { island = 0; orbBtn.removeAttribute("aria-busy"); if (hint) hint.textContent = "[ the island didn't load. try again ]"; };
-      script("js/audio.js?v=20261129", function () {
-        script("js/maps/home.js?v=20261129", function () {
-          script("js/world.js?v=20261214", function () {
-            if (!window.islandEnter) { failed(); return; }           // it loaded but couldn't build (say, a broken map)
-            island = 2; orbBtn.removeAttribute("aria-busy"); if (hint) hint.textContent = hint0;
-            if (go) window.islandEnter();
-          }, failed);
-        }, failed);
-      }, failed);
-    };
-    var waiting = function () { orbBtn.setAttribute("aria-busy", "true"); if (hint) hint.textContent = "[ loading pi's island… ]"; };
-    orbBtn.addEventListener("pointerenter", loadIsland);
-    orbBtn.addEventListener("focus", loadIsland);
-    orbBtn.addEventListener("touchstart", loadIsland, { passive: true });
-    orbBtn.addEventListener("click", function () { if (island !== 2) { go = true; waiting(); loadIsland(); } });
-    window.addEventListener("hashchange", function () { if (island !== 2 && location.hash.indexOf("#island") === 0) { go = true; loadIsland(); } });
-    // an #island link: wait for the rest of the page's scripts (the sound engine, the orbs) first
-    if (location.hash.indexOf("#island") === 0) {
-      go = true;
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadIsland); else loadIsland();
-    }
-  }
-
+  // js/env/island.js handles the orb and deep links on both entries.
 })();

@@ -41,7 +41,7 @@ for (const [name, type] of [["chromium", chromium], ["webkit", webkit], ["firefo
     page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]));
     let release; const held = new Promise((r) => (release = r));
     await page.route(/assets\/hands\.json/, async (route) => { await held; await route.continue(); });
-    await page.goto(`http://localhost:${PORT}/`, { waitUntil: "domcontentloaded" });
+    await page.goto(`http://localhost:${PORT}/terminal`, { waitUntil: "domcontentloaded" });
     await fire(page); await page.waitForTimeout(100);
     release();
     const drawn = await page.waitForFunction(() => document.querySelector("canvas.hands")?.classList.contains("on"), null, { timeout: 15000 }).then(() => true, () => false);

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>OathX · ammaar rehman</title>
+  <meta name="description" content="A React and TypeScript app that helps small nonprofits record who is responsible for each device, identify gaps in recorded security controls, and track…" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="canonical" href="https://ammaarrehman.com/work/oathx/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://ammaarrehman.com/work/oathx/" />
+  <meta property="og:title" content="OathX · ammaar rehman" />
+  <meta property="og:description" content="A React and TypeScript app that helps small nonprofits record who is responsible for each device, identify gaps in recorded security controls, and track…" />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/env.css?v=2026122008" />
+  <script src="/js/head.js?v=20261129"></script>
+  <script src="/js/env/head.js?v=2026122008"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="me" href="https://www.linkedin.com/in/ammaarrehman/" />
+  <link rel="me" href="https://github.com/ammaarrehman" />
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class="case">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="env" id="env" aria-hidden="true"><div class="still"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="mbar">
+    <a href="/" class="nm">ammaar rehman</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">Menu</button>
+  </header>
+  <aside class="rail" id="rail" aria-label="Site">
+    <p class="id"><a href="/" class="nm">ammaar rehman</a><span class="rl">Cybersecurity and information systems.</span></p>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="/#projects" data-spy="projects work" data-work>Work</a></li>
+        <li><a href="/#about" data-spy="about skills">About</a></li>
+        <li><a href="/#experience" data-spy="experience education">Experience</a></li>
+        <li><a href="/assets/resume/Ammaar_Rehman_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <span class="ext">PDF</span></a></li>
+        <li><a href="/#contact" data-spy="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="rfoot">
+      <p class="rdoors"><a href="/#island" class="door" data-door="island">pi's island <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/terminal" class="door" data-door="terminal">The terminal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      <p class="rlinks"><a data-gh="hide" data-repo="">GitHub</a><a href="https://www.linkedin.com/in/ammaarrehman/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <div class="settings" hidden>
+        <button class="set-btn" type="button" aria-expanded="false" aria-controls="room-sets"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h7M13 5h1M2 11h1M7 11h7"/><circle cx="11" cy="5" r="2"/><circle cx="5" cy="11" r="2"/></svg><span class="k">Room</span><span class="set-now"></span></button>
+        <div class="sets-pop" id="room-sets" role="group" aria-label="Room settings" hidden><div class="sets">
+          <div role="group" aria-label="Time"><span aria-hidden="true">Time</span><button type="button" data-set="time" data-val="night" aria-pressed="false">Night</button><button type="button" data-set="time" data-val="day" aria-pressed="false">Day</button></div>
+          <div role="group" aria-label="Rain"><span aria-hidden="true">Rain</span><button type="button" data-set="rain" data-val="on" aria-pressed="false">On</button><button type="button" data-set="rain" data-val="off" aria-pressed="false">Off</button></div>
+          <div role="group" aria-label="View"><span aria-hidden="true">View</span><button type="button" data-set="scene" data-val="live" aria-pressed="false" title="The room in 3D">3D</button><button type="button" data-set="scene" data-val="still" aria-pressed="false" title="A still picture of the room, no 3D">Still</button></div>
+        </div></div>
+      </div>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <article class="panel case-page" aria-labelledby="case-h">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/#projects"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Work</a><span class="path">asset-security-dashboard</span></nav>
+      <header class="case-head">
+        <p class="kicker wmeta"><span>01</span><span>Asset security</span><span>2026</span></p>
+        <h1 id="case-h">OathX</h1>
+        <p class="lede">A React and TypeScript app that helps small nonprofits record who is responsible for each device, identify gaps in recorded security controls, and track remediation. OathX grew out of the Asset Security Dashboard capstone I developed and presented at Cyber Ready Clinic.</p>
+        <p class="case-links"><a href="https://ammaarrehman.github.io/asset-security-dashboard/demo/" target="_blank" rel="noopener noreferrer">try v2 demo <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a data-gh="hide" data-repo="asset-security-dashboard">source &amp; README <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="https://ammaarrehman.github.io/asset-security-dashboard/" target="_blank" rel="noopener noreferrer">original capstone <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="https://www.cyberreadyclinic.com/practitioner1/capstones/oathx" target="_blank" rel="noopener noreferrer">Most Innovative Use of AI · Cyber Ready Clinic, Fall 2026 <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></p>
+      </header>
+      <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/oathx.webp" width="1280" height="800" aria-label="OathX: a screen recording of the public demo, with fictional data. A device with two recorded gaps is edited, and the Home count of devices with gaps drops from 6 to 5."><source src="/assets/work/demos/oathx.webm" type="video/webm" /><source src="/assets/work/demos/oathx.mp4" type="video/mp4" /></video></div><figcaption><span>Recorded in the public demo, fictional data</span><button class="wplay" type="button" aria-label="Pause the OathX demo" hidden><span>Pause</span></button></figcaption></figure>
+      <div class="case-body">
+        <section class="versions" aria-labelledby="v-h"><h2 class="label" id="v-h">Versions</h2><dl><div><dt>Public v2.0.0 demo</dt><dd>Browser-only inventory with fictional data and recorded security gaps.</dd></div><div><dt>Local authenticated workspace</dt><dd>Supabase Auth and PostgreSQL, with row-level security for organization isolation and Admin, Worker, and Viewer permissions. Tracks device custody, record keepers, and handoffs.</dd></div><div><dt>Unreleased v2.1 prototype</dt><dd>Imports snapshots of IPv4 neighbor observations in an isolated lab. An administrator reviews observations, links matches to existing records to prevent duplicates, or registers new devices.</dd></div></dl></section>
+        <p class="note">The broader local v2.1 application passed 146 unit tests, 160 database assertions, and focused browser checks.</p>
+        <figure class="shot"><img src="/assets/work/oathx-home.webp" width="1440" height="810" decoding="async" loading="lazy" alt="OathX Home screen showing recorded device coverage and follow-up actions for fictional Avery Literacy" /><figcaption>Local authenticated workspace with fictional data. <span class="case-links"><a href="/assets/work/oathx-home.webp" target="_blank" rel="noopener noreferrer">enlarge overview <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="/assets/work/oathx-devices.webp" target="_blank" rel="noopener noreferrer">device inventory screenshot <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></span></figcaption></figure>
+
+        <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>React</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li></ul></section>
+      </div>
+      <nav class="pn" aria-label="More work">
+        <a href="/work/trading-lab/" rel="prev"><span class="lbl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Previous</span><span class="t">trading-lab</span></a>
+        <a href="/work/homelab/" rel="next"><span class="lbl">Next <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="t">Raspberry Pi Infrastructure Homelab</span></a>
+      </nav>
+    </article>
+    <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
+  </main>
+  <script src="/js/env/shell.js?v=2026122008"></script>
+
+</body>
+</html>

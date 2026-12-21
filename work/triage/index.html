@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Claude Intake Triage Assistant · ammaar rehman</title>
+  <meta name="description" content="Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one…" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="canonical" href="https://ammaarrehman.com/work/triage/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://ammaarrehman.com/work/triage/" />
+  <meta property="og:title" content="Claude Intake Triage Assistant · ammaar rehman" />
+  <meta property="og:description" content="Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one…" />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/env.css?v=2026122008" />
+  <script src="/js/head.js?v=20261129"></script>
+  <script src="/js/env/head.js?v=2026122008"></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="me" href="https://www.linkedin.com/in/ammaarrehman/" />
+  <link rel="me" href="https://github.com/ammaarrehman" />
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class="case">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="env" id="env" aria-hidden="true"><div class="still"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="mbar">
+    <a href="/" class="nm">ammaar rehman</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">Menu</button>
+  </header>
+  <aside class="rail" id="rail" aria-label="Site">
+    <p class="id"><a href="/" class="nm">ammaar rehman</a><span class="rl">Cybersecurity and information systems.</span></p>
+    <nav aria-label="Site">
+      <ul class="nav">
+        <li><a href="/#projects" data-spy="projects work" data-work>Work</a></li>
+        <li><a href="/#about" data-spy="about skills">About</a></li>
+        <li><a href="/#experience" data-spy="experience education">Experience</a></li>
+        <li><a href="/assets/resume/Ammaar_Rehman_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <span class="ext">PDF</span></a></li>
+        <li><a href="/#contact" data-spy="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="rfoot">
+      <p class="rdoors"><a href="/#island" class="door" data-door="island">pi's island <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/terminal" class="door" data-door="terminal">The terminal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      <p class="rlinks"><a data-gh="hide" data-repo="">GitHub</a><a href="https://www.linkedin.com/in/ammaarrehman/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <div class="settings" hidden>
+        <button class="set-btn" type="button" aria-expanded="false" aria-controls="room-sets"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h7M13 5h1M2 11h1M7 11h7"/><circle cx="11" cy="5" r="2"/><circle cx="5" cy="11" r="2"/></svg><span class="k">Room</span><span class="set-now"></span></button>
+        <div class="sets-pop" id="room-sets" role="group" aria-label="Room settings" hidden><div class="sets">
+          <div role="group" aria-label="Time"><span aria-hidden="true">Time</span><button type="button" data-set="time" data-val="night" aria-pressed="false">Night</button><button type="button" data-set="time" data-val="day" aria-pressed="false">Day</button></div>
+          <div role="group" aria-label="Rain"><span aria-hidden="true">Rain</span><button type="button" data-set="rain" data-val="on" aria-pressed="false">On</button><button type="button" data-set="rain" data-val="off" aria-pressed="false">Off</button></div>
+          <div role="group" aria-label="View"><span aria-hidden="true">View</span><button type="button" data-set="scene" data-val="live" aria-pressed="false" title="The room in 3D">3D</button><button type="button" data-set="scene" data-val="still" aria-pressed="false" title="A still picture of the room, no 3D">Still</button></div>
+        </div></div>
+      </div>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <article class="panel case-page" aria-labelledby="case-h">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/#projects"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Work</a><span class="path">claude-intake-triage/evals</span></nav>
+      <header class="case-head">
+        <p class="kicker wmeta"><span>04</span><span>AI automation</span><span>2026</span></p>
+        <h1 id="case-h">Claude Intake Triage Assistant</h1>
+        <p class="lede">Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one 15-case evaluation run, it assigned the correct primary category in 15 of 15 cases and captured additional needs in 9 of 10 multi-need cases.</p>
+        <p class="case-links"><a data-gh="hide" data-repo="claude-intake-triage">repo <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="https://www.loom.com/share/c43efcd9c3314bcd9cda3002282d31a5" target="_blank" rel="noopener noreferrer">demo <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></p>
+      </header>
+      <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/triage-flow.webp" width="1280" height="800" aria-label="An explanatory animation of the Claude Intake Triage Assistant: a fictional request from the eval set goes from Google Forms through Google Sheets and Apps Script to the Claude API and becomes a structured record; then the tallies of one 15-case evaluation run, 15 of 15 and 9 of 10."><source src="/assets/work/demos/triage-flow.webm" type="video/webm" /><source src="/assets/work/demos/triage-flow.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the triage animation" hidden><span>Pause</span></button></figcaption></figure>
+      <div class="case-body">
+
+
+        <figure class="shot"><img src="/assets/work/triage.webp" srcset="/assets/work/triage-600.webp 600w, /assets/work/triage.webp 1000w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1000" height="500" decoding="async" loading="lazy" alt="One 15-case evaluation run with 15 correct primary categories and 9 of 10 multi-need cases covered" /></figure>
+        <section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram"><svg class="dg dg-wide" viewBox="0 0 400 314" role="img" aria-labelledby="dg-cit-w-t" aria-describedby="dg-cit-w-d">
+                  <title id="dg-cit-w-t">Claude intake triage assistant: how a request becomes a record</title>
+                  <desc id="dg-cit-w-d">Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one 15-case evaluation run, it assigned the correct primary category in 15 of 15 cases and captured additional needs in 9 of 10 multi-need cases.</desc>
+                  <defs><marker id="dg-cit-w-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
+                  <rect class="dg-box" x="0.5" y="24" width="70" height="40" rx="4" />
+                  <text x="35.5" y="40" text-anchor="middle">Google</text>
+                  <text x="35.5" y="55" text-anchor="middle">Forms</text>
+                  <text class="dg-sub" x="0" y="80">free-text</text>
+                  <text class="dg-sub" x="0" y="94">help request</text>
+                  <rect class="dg-box" x="110.5" y="24" width="70" height="40" rx="4" />
+                  <text x="145.5" y="40" text-anchor="middle">Google</text>
+                  <text x="145.5" y="55" text-anchor="middle">Sheets</text>
+                  <rect class="dg-box" x="219.5" y="24" width="70" height="40" rx="4" />
+                  <text x="254.5" y="40" text-anchor="middle">Apps</text>
+                  <text x="254.5" y="55" text-anchor="middle">Script</text>
+                  <rect class="dg-box" x="329.5" y="24" width="70" height="40" rx="4" />
+                  <text x="364.5" y="40" text-anchor="middle">Claude</text>
+                  <text x="364.5" y="55" text-anchor="middle">API</text>
+                  <path class="dg-line" d="M71,44 H108" marker-end="url(#dg-cit-w-a)" />
+                  <path class="dg-line" d="M181,44 H217" marker-end="url(#dg-cit-w-a)" />
+                  <path class="dg-line" d="M290,38 H327" marker-end="url(#dg-cit-w-a)" />
+                  <path class="dg-line" d="M329,50 H292" marker-end="url(#dg-cit-w-a)" />
+                  <path class="dg-line" d="M145.5,64 V104" />
+                  <path class="dg-line" d="M254.5,64 V102" marker-end="url(#dg-cit-w-a)" />
+                  <rect class="dg-box" x="110.5" y="104" width="230" height="88" rx="4" />
+                  <text x="122" y="124">structured, reviewable record</text>
+                  <path class="dg-rule" d="M111,133.5 H340" />
+                  <text class="dg-note" x="122" y="151">category</text>
+                  <text class="dg-note" x="122" y="166">urgency</text>
+                  <text class="dg-note" x="122" y="181">summary</text>
+                  <text class="dg-note" x="224" y="151">next step</text>
+                  <text class="dg-note" x="224" y="166">human-review flag</text>
+                  <text class="dg-note" x="110.5" y="210">every record carries a human-review flag</text>
+                  <path class="dg-rule" d="M0,226.5 H400" />
+                  <rect class="dg-box" x="0.5" y="255" width="100" height="40" rx="4" />
+                  <text x="50.5" y="279" text-anchor="middle">15 eval cases</text>
+                  <rect class="dg-box" x="128.5" y="255" width="96" height="40" rx="4" />
+                  <text x="176.5" y="279" text-anchor="middle">Python evals</text>
+                  <rect class="dg-box" x="250.5" y="240" width="149" height="70" rx="4" />
+                  <text class="dg-note" x="260" y="258">classification</text>
+                  <text class="dg-note" x="260" y="272">correct in 15 of 15</text>
+                  <text class="dg-note" x="260" y="290">multi-need coverage</text>
+                  <text class="dg-note" x="260" y="304">coverage in 9 of 10</text>
+                  <path class="dg-line" d="M101,275 H126" marker-end="url(#dg-cit-w-a)" />
+                  <path class="dg-line" d="M225,275 H248" marker-end="url(#dg-cit-w-a)" />
+                </svg>
+                <svg class="dg dg-narrow" viewBox="0 0 240 472" role="img" aria-labelledby="dg-cit-n-t" aria-describedby="dg-cit-n-d">
+                  <title id="dg-cit-n-t">Claude intake triage assistant: how a request becomes a record</title>
+                  <desc id="dg-cit-n-d">Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one 15-case evaluation run, it assigned the correct primary category in 15 of 15 cases and captured additional needs in 9 of 10 multi-need cases.</desc>
+                  <defs><marker id="dg-cit-n-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
+                  <rect class="dg-box" x="16.5" y="0.5" width="170" height="48" rx="4" />
+                  <text x="101.5" y="20" text-anchor="middle">Google Forms</text>
+                  <text class="dg-sub" x="101.5" y="38" text-anchor="middle">free-text help request</text>
+                  <rect class="dg-box" x="16.5" y="72" width="110" height="34" rx="4" />
+                  <text x="71.5" y="93" text-anchor="middle">Google Sheets</text>
+                  <rect class="dg-box" x="16.5" y="130" width="110" height="34" rx="4" />
+                  <text x="71.5" y="151" text-anchor="middle">Apps Script</text>
+                  <rect class="dg-box" x="158.5" y="130" width="81" height="34" rx="4" />
+                  <text x="199" y="151" text-anchor="middle">Claude API</text>
+                  <path class="dg-line" d="M71.5,49 V70" marker-end="url(#dg-cit-n-a)" />
+                  <path class="dg-line" d="M71.5,106 V128" marker-end="url(#dg-cit-n-a)" />
+                  <path class="dg-line" d="M127,141 H156" marker-end="url(#dg-cit-n-a)" />
+                  <path class="dg-line" d="M158,153 H129" marker-end="url(#dg-cit-n-a)" />
+                  <path class="dg-line" d="M16,89 H6.5 V190" />
+                  <path class="dg-line" d="M71.5,164 V188" marker-end="url(#dg-cit-n-a)" />
+                  <rect class="dg-box" x="0.5" y="190" width="239" height="114" rx="4" />
+                  <text x="10" y="210">structured, reviewable record</text>
+                  <path class="dg-rule" d="M1,219.5 H239" />
+                  <text class="dg-note" x="10" y="238">category</text>
+                  <text class="dg-note" x="10" y="253">urgency</text>
+                  <text class="dg-note" x="10" y="268">summary</text>
+                  <text class="dg-note" x="10" y="283">next step</text>
+                  <text class="dg-note" x="10" y="298">human-review flag</text>
+                  <text class="dg-note" x="0" y="324">every record carries a</text>
+                  <text class="dg-note" x="0" y="339">human-review flag</text>
+                  <path class="dg-rule" d="M0,352.5 H240" />
+                  <rect class="dg-box" x="0.5" y="368" width="110" height="34" rx="4" />
+                  <text x="55.5" y="389" text-anchor="middle">15 eval cases</text>
+                  <rect class="dg-box" x="129.5" y="368" width="110" height="34" rx="4" />
+                  <text x="184.5" y="389" text-anchor="middle">Python evals</text>
+                  <path class="dg-line" d="M111,385 H127" marker-end="url(#dg-cit-n-a)" />
+                  <path class="dg-line" d="M184.5,402 V424" marker-end="url(#dg-cit-n-a)" />
+                  <rect class="dg-box" x="0.5" y="426" width="239" height="44" rx="4" />
+                  <text class="dg-note" x="10" y="444">primary category: 15 of 15</text>
+                  <text class="dg-note" x="10" y="461">multi-need coverage coverage in 9 of 10</text>
+                </svg></div></section>
+        <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>Claude API</li><li>Apps Script</li><li>Google Sheets</li><li>Python evals</li></ul></section>
+      </div>
+      <nav class="pn" aria-label="More work">
+        <a href="/work/aws/" rel="prev"><span class="lbl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Previous</span><span class="t">AWS Infrastructure Lab</span></a>
+        <a href="/work/trading-lab/" rel="next"><span class="lbl">Next <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="t">trading-lab</span></a>
+      </nav>
+    </article>
+    <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
+  </main>
+  <script src="/js/env/shell.js?v=2026122008"></script>
+
+</body>
+</html>

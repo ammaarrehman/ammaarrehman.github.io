@@ -33,16 +33,17 @@ for (const [name, type] of [["chromium", chromium], ["webkit", webkit]]) {
     if (bad.length) fails.push(`${name} ${what}: reached ${bad.map((b) => b.layer + " '" + b.label + "'").slice(0, 3).join("; ")}`);
   };
 
-  await page.goto(`http://localhost:${PORT}/?debug=1&islandhour=11`);
+  await page.goto(`http://localhost:${PORT}/${process.env.ENTRY === "terminal" ? "terminal" : ""}?debug=1&islandhour=11`);
   await page.waitForTimeout(600);
-  await page.focus(".orb-btn, [data-orb], button.orb").catch(() => {});
+  await page.focus(".orb-btn, .rail [data-door=island]").catch(() => {});
   const orbSel = await page.evaluate(() => { const a = document.activeElement; return a && a !== document.body ? (a.className || a.tagName) : null; });
   await page.evaluate(() => { location.hash = "#island"; });
   await page.waitForFunction(() => window.__island && window.__island.getState().open, null, { timeout: 30000 });
   await page.waitForTimeout(1200);
   check("the island: Tab", await walk(page, 24, false));
   check("the island: Shift+Tab", await walk(page, 24, true));
-  const bgInert = await page.evaluate(() => ["main", "nav.nav", "header.hero", "footer"].every((s) => !document.querySelector(s) || document.querySelector(s).inert));
+  const bgInert = await page.evaluate(() => [...document.querySelectorAll("main, nav, header.hero, footer, #rail, .mbar, .skip")]
+    .filter(el => !el.closest("#world")).every(el => !!el.closest("[inert]")));
   console.log(`${bgInert ? "ok  " : "FAIL"} ${name.padEnd(8)} the portfolio behind is inert`);
   if (!bgInert) fails.push(`${name}: the portfolio behind is not inert while the island is open`);
 
@@ -69,8 +70,8 @@ for (const [name, type] of [["chromium", chromium], ["webkit", webkit]]) {
   await page.click(".w-exit");
   await page.waitForFunction(() => !window.__island.getState().open, null, { timeout: 15000 });
   await page.waitForTimeout(300);
-  const after = await page.evaluate(() => ({ inert: [...document.body.children].filter((e) => e.inert).map((e) => e.tagName), focus: document.activeElement && document.activeElement !== document.body ? (document.activeElement.className || document.activeElement.tagName) : "body" }));
-  const okExit = !after.inert.length && after.focus !== "body";
+  const after = await page.evaluate(() => ({ inert: [...document.body.children].filter((e) => e.inert && !e.hidden).map((e) => e.tagName), focus: document.activeElement && document.activeElement !== document.body ? (document.activeElement.className || document.activeElement.tagName) : "body" }));
+  const okExit = !after.inert.length && after.focus !== "body" && (!orbSel || after.focus === orbSel);
   console.log(`${okExit ? "ok  " : "FAIL"} ${name.padEnd(8)} leaving: inert left ${JSON.stringify(after.inert)}, focus on ${after.focus}${orbSel ? "" : " (the orb had no focus to begin with)"}`);
   if (!okExit) fails.push(`${name}: after leaving, inert ${JSON.stringify(after.inert)}, focus ${after.focus}`);
   if (errors.length) fails.push(`${name}: page errors: ${errors.join(" | ")}`);

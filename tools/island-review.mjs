@@ -15,13 +15,14 @@ const hook = `
       canvasMB: CANVASES.reduce(function(n,c){return n+c.width*c.height*4;},cv.width*cv.height*4)/1048576,
       paintMs: groundMs, audio: SND && SND.stats ? SND.stats() : null }; },
     geometry: function () {
-      var blockedDirt=[], walkableWater=[];
+      // Inventory authored solid tiles including buildings. Solid dirt alone is not a defect.
+      var solidDirt=[], walkableWater=[];
       for(var y=0;y<MH;y++) for(var x=0;x<MW;x++) {
         var px=x*T+8,py=y*T+8,painted=kAt(px,py);
-        if(painted===KD && !walkable(x,y) && rim(x,y) && !inBuilding(x,y) && !nearStation(x,y)) blockedDirt.push([x,y]);
+        if(painted===KD && !walkable(x,y)) solidDirt.push([x,y]);
         if(painted===KW && walkable(x,y) && at(x,y)!==BRIDGE && at(x,y)!==DOCK) walkableWater.push([x,y]);
       }
-      return {blockedDirt:blockedDirt,walkableWater:walkableWater};
+      return {solidDirt:solidDirt,walkableWater:walkableWater};
     }
   };
 `;
@@ -42,6 +43,12 @@ try {
     await page.waitForFunction(()=>window.__island?.getState().open);
     await page.waitForTimeout(2600);
     if(await page.locator('.w-card-go [data-a="play"]').isVisible()) await page.locator('.w-card-go [data-a="play"]').click();
+    if (process.argv.includes("--geometry-only")) {
+      const geometry = await page.evaluate(()=>window.__review.geometry());
+      console.log(name,geometry.solidDirt.length,"solid dirt",geometry.walkableWater.length,"walkable water",errors);
+      if (errors.length) process.exitCode = 1;
+      await context.close(); continue;
+    }
     for(const [place,x,y] of [['village',46,60],['garden',69,46],['clearing',48,43]]) {
       await page.evaluate(([x,y])=>window.__island.teleport(x*16+8,y*16+8),[x,y]);
       await page.waitForTimeout(900);

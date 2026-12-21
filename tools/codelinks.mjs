@@ -56,7 +56,7 @@ if (browser) {
     if (body) await context.route("**/js/head.js*", (r) => r.fulfill({ contentType: "application/javascript", body }));
     const page = await context.newPage(), errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`http://localhost:${PORT}/`);
+    await page.goto(`http://localhost:${PORT}/terminal`);
     await page.waitForTimeout(js ? 800 : 200);
     const s = await page.evaluate(look);
     check(`${name}: no page errors`, errors.length === 0, errors.join("; "));

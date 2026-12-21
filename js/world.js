@@ -6,9 +6,10 @@
    keyboard: wasd / arrows to walk, e / space / enter to look, esc to leave.
    pointer: tap anywhere to walk there, tap a landmark to walk up and look. */
 (function () {
+  if (document.currentScript && document.currentScript.dataset.cancelled === "true") return;
   var root = document.getElementById("world");
   var orbBtn = document.querySelector(".orb-btn");
-  if (!root || !orbBtn) return;
+  if (!root || (!orbBtn && !document.querySelector("[data-door=island]"))) return;
   var cv = root.querySelector(".w-cv"), ctx = cv.getContext("2d");
   var warp = document.querySelector("canvas.warp"), wctx = warp.getContext("2d");
   var dlg = root.querySelector(".w-dialog"), dName = dlg.querySelector(".w-name"), dText = dlg.querySelector(".w-text"), dLinks = dlg.querySelector(".w-links"), dSr = dlg.querySelector("#w-sr");
@@ -1266,9 +1267,9 @@
     { id: "desk", room: "bunker", x: 6, y: 3, name: "the desk", sec: "projects", found: true, wide: true, text: "Claude Intake Triage Assistant. The Claude API and Google Apps Script turn free-text requests into structured records for staff review. In one 15-case evaluation run, it assigned 15 correct primary categories and captured additional needs in 9 of 10 multi-need cases.", links: [["repo ↗", GH + "claude-intake-triage"], ["demo ↗", "https://www.loom.com/share/c43efcd9c3314bcd9cda3002282d31a5"], ["projects", "#projects"]] },
     { id: "uplink", name: "the uplink", sec: "projects", found: true, text: "AWS Infrastructure Lab. I provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and restricted S3 access using Origin Access Control and a distribution-scoped bucket policy. The lab was torn down after testing.", links: [["terraform repo ↗", GH + "homelab/tree/main/terraform-aws-static-site"], ["projects", "#projects"]] },
     { id: "tower", name: "the watchtower", sec: "projects", found: true, text: "Homelab v1, retired September 2026. monitoring-stack: Prometheus scraped host and container metrics, Grafana charted them. Docker Compose. uptime-monitoring: Uptime Kuma in Docker tracked availability and response health for the homelab's services. (from up here you can see the whole island, and the volcano is still warm.)", links: [["monitoring ↗", GH + "homelab/tree/main/monitoring-stack"], ["uptime ↗", GH + "homelab/tree/main/uptime-monitoring"], ["projects", "#projects"]] },
-    { id: "lighthouse", name: "the lighthouse", sec: "experience", found: true, text: "Incoming Undergraduate Researcher, University of Maryland VIP, Open-Source Optimization Algorithms team under Dr. John Silberholz, expected January 2027. Cyber Ready Clinic, Cybersecurity Analyst Intern, Sep–Nov 2026, completed. I contributed to mentor-led nonprofit readiness assessments using Discover5 and Ready5, with reference to NIST CSF and CIS Controls. I developed and presented the original Asset Security Dashboard, then expanded it into OathX. I supported AWS projects as a Cloud & AI Operations Intern at NextGen Consulting Inc. (May 2025–Sep 2026) after working there as an IT Operations Intern (Jun 2024–May 2025). I work as a Campus Associate at Slingshot (Aug 2024–present).", links: [["experience", "#experience"], ["OathX demo ↗", "https://ammaarrehman.github.io/asset-security-dashboard/demo/"]] },
+    { id: "lighthouse", name: "the lighthouse", sec: "experience", found: true, text: "Selected December 11, 2026 for the University of Maryland VIP Open-Source Optimization Algorithms team under Dr. John Silberholz. My Undergraduate Researcher appointment is scheduled for January 2027. Cyber Ready Clinic, Cybersecurity Analyst Intern, Sep–Nov 2026, completed. I contributed to mentor-led nonprofit readiness assessments using Discover5 and Ready5, with reference to NIST CSF and CIS Controls. I developed and presented the original Asset Security Dashboard, then expanded it into OathX. I supported AWS projects as a Cloud & AI Operations Intern at NextGen Consulting Inc. (May 2025–Sep 2026) after working there as an IT Operations Intern (Jun 2024–May 2025). I work as a Campus Associate at Slingshot (Aug 2024–present).", links: [["experience", "#experience"], ["OathX demo ↗", "https://ammaarrehman.github.io/asset-security-dashboard/demo/"]] },
     { id: "macbook", name: "a macbook on a blanket", sec: "projects", found: true, text: "ammaarrehman.com. This site. Plain HTML, CSS, JavaScript and a little Python, no frameworks. The orb, the island, and the boot screen are all canvas. (you're standing in it.)", links: [["site repo ↗", GH + "ammaarrehman.github.io"], ["projects", "#projects"]] },
-    { id: "tablet", name: "a stone tablet", sec: "education & certs", found: true, text: "Admitted for Spring 2027 to the University of Maryland, College Park, Robert H. Smith School of Business. B.S. in Information Systems, January 2027 through expected graduation in December 2028. Howard Community College A.A. in General Studies conferral and final GPA are pending verification. Phi Theta Kappa Honor Society, Alpha Alpha Sigma Chapter. AWS Certified Cloud Practitioner (June 2026), CompTIA Tech+ (August 2026), and Ready5 Verified Practitioner (Cyber Ready Clinic, November 23, 2026).", links: [["education", "#education"]] },
+    { id: "tablet", name: "a stone tablet", sec: "education & certs", found: true, text: "University of Maryland, College Park, Robert H. Smith School of Business: B.S. in Information Systems, planned start in Spring 2027, expected graduation in December 2028. Howard Community College A.A. in General Studies conferral and final GPA are pending verification. Phi Theta Kappa Honor Society, Alpha Alpha Sigma Chapter. AWS Certified Cloud Practitioner (June 2026), CompTIA Tech+ (August 2026), and Ready5 Verified Practitioner (Cyber Ready Clinic, November 23, 2026).", links: [["education", "#education"]] },
     { id: "mailbox", name: "the mailbox", sec: "contact", found: true, text: "ammaarrehmanf@gmail.com. Want to talk? Email is the fastest way to reach me.", links: [["email ↗", "mailto:ammaarrehmanf@gmail.com"], ["linkedin ↗", "https://www.linkedin.com/in/ammaarrehman/"], ["contact", "#contact"]] },
     { id: "drink", name: "a drink stand", text: "pi takes a sip. zoom mode for ten seconds." },
     { id: "shrine", name: "an old shrine", text: "" },
@@ -2739,6 +2740,15 @@
     if (hit) {
       var goal = hit.id === "rex" ? [Math.floor(rex.x / T), Math.floor(rex.y / T)] : hit.id === "core" ? [hit.x, hit.y] : hit.gx !== undefined ? [hit.gx, hit.gy] : hit.stand ? hit.stand.slice() : [hit.x, hit.y + 1];
       pi.path = piPath(goal, true); pi.want = hit;
+      // A loose route may already be at its destination. Use the tapped target only
+      // when it is actually in reach, including identity for individual creatures.
+      if (!pi.path || !pi.path.length) {
+        pi.path = pi.want = null;
+        var here = nearCandidates().find(function (c) {
+          return c.d < c.max && c.v.id === hit.id && (!hit.ref || c.v.ref === hit.ref);
+        });
+        if (here) interact(here.v);
+      }
     } else {
       pi.path = piPath([tx, ty], false); pi.want = null;
     }
@@ -4114,6 +4124,15 @@
     pi.x = spot[0] * T + 8; pi.y = spot[1] * T + 10; pi.path = null; camF.x = null;
     return true;
   }
+  // Keep named map destinations intact. The two boarding shortcuts need a safe
+  // spot beside the current vehicle, including after it has moved.
+  function approachVehicle(id, vehicle, reach) {
+    goto(id);
+    var spot = hopSpot(vehicle.x, vehicle.y, vehicle.a);
+    if (Math.hypot(spot.x - vehicle.x, spot.y - vehicle.y) < reach) {
+      pi.x = spot.x; pi.y = spot.y; pi.vx = pi.vy = 0; pi.path = pi.want = null;
+    }
+  }
   var CMDS = {
     help: function () {
       ["commands:", "  help              this list", "  ls [-a]           list files", "  cat <file>        print a file", "  whoami            who's logged in", "  neofetch          island info",
@@ -4169,8 +4188,8 @@
       if (!SYS.koi) { print("feed: the koi aren't on this island yet."); return; }              // the MAP-B content preview (B3d4b)
       feedKoi(); print("dinner bell rung. the koi are heading for the west bank of the pond.");
     },
-    fly: function () { goto("heli"); print("walking you to the helipad..."); setTimeout(closeTerm, 350); },
-    drive: function () { if (!car) { print("drive: the car isn't on this island yet."); return; } goto("car"); print("walking you to the car..."); setTimeout(closeTerm, 350); },   // no car in the content preview (B3d4b)
+    fly: function () { approachVehicle("heli", heli, 26); print("walking you to the helipad..."); setTimeout(closeTerm, 350); },
+    drive: function () { if (!car) { print("drive: the car isn't on this island yet."); return; } approachVehicle("car", car, 20); print("walking you to the car..."); setTimeout(closeTerm, 350); },   // no car in the content preview (B3d4b)
     history: function () { tHist.forEach(function (h, i) { print("  " + (i + 1) + "  " + h); }); },
     clear: function () { tOut.innerHTML = ""; },
     exit: function () { closeTerm(); },
@@ -5366,16 +5385,9 @@
   }
   function throwOut() {
     foundSecret("deity");
-    side = null; closeDialog(); freeSideArt();
     try { sessionStorage.setItem("deity-met", "1"); } catch (e) {}
-    stopSound();
-    open = false; stopLoop(); unbindSession();
-    root.classList.remove("show"); root.hidden = true;
-    document.documentElement.classList.remove("in-world");
-    if (window.orbs) window.orbs.forEach(function (o) { o.pause(false); o.calm(); });
-    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     pi.x = SPAWN.x; pi.y = SPAWN.y;
-    if (window.reboot) window.reboot();
+    exit(null, true); // the climb already played its own warp
   }
 
   /* ════════ simulation ════════ */
@@ -6637,15 +6649,25 @@
   function loop(now) {
     raf = 0;
     if (!open) return;
+    // rAF supplies a shared presentation timestamp. Earlier callbacks and scheduling
+    // delay are outside this game's work. Report both costs to the door regression.
+    var started = DEBUG ? performance.now() : 0;
     var ms = now - last; last = now; rdt = Math.min(0.1, Math.max(0.001, ms / 1000));
     if (!paused && !setOpen() && !creditsOpen() && !mapOpen()) {
       acc += Math.min(0.1, Math.max(0, ms / 1000));
-      for (var n = 0; acc >= STEP && n < 5; n++) { t += STEP; update(STEP); acc -= STEP; }
+      for (var n = 0; open && acc >= STEP && n < 5; n++) { t += STEP; update(STEP); acc -= STEP; }
       if (acc >= STEP) acc = 0;
     }
+    if (!open) return;
     render();
     qualityWatch(ms);
-    if (DEBUG) { drawDebug(ms); work.push(performance.now() - now); if (work.length > 600) work.shift(); }
+    if (DEBUG) {
+      drawDebug(ms);
+      work.push(performance.now() - started);
+      queueDelay.push(Math.max(0, started - now));
+      if (work.length > 600) work.shift();
+      if (queueDelay.length > 600) queueDelay.shift();
+    }
     raf = requestAnimationFrame(loop);
   }
   /* ?debug=1 only: the test API (handoff 2 C5). work[] is how long each recent frame's update and
@@ -6654,7 +6676,7 @@
      up, like the loop), then draws once; play() hands time back to the loop. With ?seed=n and
      ?step=1 (the loop never starts) two runs of the same steps end in the same state; setSeed(n)
      reseeds from wherever the island is. Door and warp animations still run on the wall clock */
-  var work = [];
+  var work = [], queueDelay = [];
   var EVENTS = {
     ptero: function () { ptero.on = false; ptero.next = 0; },                   // the flyover crosses the view from the next step
     roar: function () { roar(); },
@@ -6665,7 +6687,7 @@
     step: function (n) {
       manual = true; stopLoop();
       var ran = 0;
-      if (open && !paused && !setOpen() && !creditsOpen() && !mapOpen()) for (; ran < (n | 0); ran++) { t += STEP; update(STEP); }
+      if (open && !paused && !setOpen() && !creditsOpen() && !mapOpen()) for (; open && ran < (n | 0); ran++) { t += STEP; update(STEP); }
       if (open) { rdt = STEP; render(); }
       return ran;
     },
@@ -6686,6 +6708,7 @@
     creature: function (i, o) { var c = critters[i]; if (!c) return null; if (o) ["x", "y", "tx", "ty", "wait", "fast", "sleep"].forEach(function (k2) { if (o[k2] !== undefined) c[k2] = o[k2]; }); return { kind: c.kind, x: c.x, y: c.y, tx: c.tx, ty: c.ty, wait: c.wait, sleep: c.sleep, roar: c.roar, hop: c.hop, face: c.face, dist: c.dist }; },
     fireEvent: function (name) { if (!EVENTS[name]) throw new Error("fireEvent: one of " + Object.keys(EVENTS).join(", ")); EVENTS[name](); },
     getState: function () { return { open: open, t: t, manual: manual, room: room ? room.id : null, pi: { x: pi.x, y: pi.y, dir: pi.dir, kaiju: pi.kaiju, path: pi.path ? pi.path.length : 0, stalls: pi.stalls || 0 }, found: Object.keys(found), critters: critters.map(function (c) { return [c.kind, c.x, c.y]; }), events: { ptero: ptero.on, roar: trex ? trex.roar > 0 : false, quake: quake }, heli: { x: heli.x, y: heli.y, z: heli.z, a: heli.a, state: heli.state }, iris: !!iris, xfade: !!xfade, doors: BUILDINGS.filter(function (b) { return b.room; }).map(function (b) { return { id: b.id, room: b.room, x: doorX(b), y: (b.y0 + b.h) * T + 6, built: !!ROOMS[b.room]._bgDone }; }) }; },
+    frameDelay: function (clear) { var a = queueDelay.slice(); if (clear) queueDelay.length = 0; return a; },
     frames: function (clear) { var w = work.slice(); if (clear) work.length = 0; return w; },
     ground: function () { return { ms: Math.round(groundMs), png: ground.toDataURL() }; },      // the whole painted ground, for art reviews
     props: function () { return props.map(function (p) { return [p.kind, p.tx, p.ty]; }); },
@@ -7002,6 +7025,7 @@
   function enter() {
     if (open || entering) return;
     entering = true;
+    document.dispatchEvent(new Event("island:opening"));
     lastFocus = document.activeElement;
     if (window.orbs && window.orbs[0]) window.orbs[0].boost();
     startSound(); sfx("whoosh");
@@ -7039,7 +7063,19 @@
     });
   }
   var exiting = false;
-  function exit(then) {
+  function returnFocus(then) {
+    var el = then && document.querySelector(then);
+    if (el) {
+      if (!el.hasAttribute("tabindex")) el.tabIndex = -1;
+      el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+    } else {
+      el = [lastFocus, orbBtn, document.querySelector(".rail [data-door=island]"), document.querySelector(".menu-btn"), document.querySelector("main")].find(function (a) {
+        return a && a !== document.body && a.isConnected && !a.closest("[inert],[hidden]") && a.getClientRects().length && getComputedStyle(a).visibility === "visible";
+      });
+    }
+    if (el) el.focus({ preventScroll: !!then });
+  }
+  function exit(then, shrine) {
     if (!open || exiting) return;
     exiting = true;
     if (!room && !side && !riftBusy()) { save.lastPos = [Math.round(pi.x), Math.round(pi.y)]; writeSave(); }
@@ -7047,7 +7083,8 @@
     closeDialog(); if (termOpen) closeTerm();
     if (car && car.driving) toggleCar();
     if (aboard()) { heli.state = "parked"; heli.z = 0; heli.spin = 0; heli.x = HELI.x * T + 8; heli.y = HELI.y * T + 8; heli.a = 0; zoomTo = 1; }
-    sfx("whoosh", undefined, undefined, { out: true }); stopSound();
+    if (!shrine) sfx("whoosh", undefined, undefined, { out: true });
+    stopSound();
     var finish = function () {
       paused = false; if (pauseEl) pauseEl.hidden = true; tour = null; paintTour(); if (credEl) credEl.hidden = true; if (mapEl) mapEl.hidden = true; badgeShown(true);
       open = false; exiting = false; stopLoop(); unbindSession(); setBackground(false);
@@ -7056,15 +7093,18 @@
       if (window.orbs) window.orbs.forEach(function (o) { o.pause(false); o.calm(); });
       if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
       hideWarp();
-      if (then) { var el = document.querySelector(then); if (el) el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); }
-      else (lastFocus && lastFocus.focus && lastFocus !== document.body ? lastFocus : orbBtn).focus({ preventScroll: true });
+      document.dispatchEvent(new Event("island:closed"));
+      if (shrine && window.reboot) window.reboot();
+      if (document.documentElement.classList.contains("booting")) {
+        window.addEventListener("boot:done", function () { if (!open) returnFocus(then); }, { once: true });
+      } else returnFocus(then);
     };
-    if (REDUCED) { finish(); return; }
+    if (shrine || REDUCED) { finish(); return; }
     root.classList.remove("show");
     warpRun(-1, finish);
   }
 
-  orbBtn.addEventListener("click", enter);
+  if (orbBtn) orbBtn.addEventListener("click", enter);
   window.islandEnter = enter;
   root.querySelector(".w-exit").addEventListener("click", function () { exit(); });
 })();

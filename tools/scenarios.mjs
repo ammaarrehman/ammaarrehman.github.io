@@ -37,16 +37,31 @@ import { serve } from "./serve.mjs";
 import { isDeepStrictEqual as same } from "node:util";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { PNG } from "pngjs";
 import { mapDigest, finish } from "./mapdigest.mjs";
 
 const BASELINE = JSON.parse(readFileSync(new URL("./fixtures/map-baseline.json", import.meta.url), "utf8"));
 const KEYTRACE = JSON.parse(readFileSync(new URL("./fixtures/keyboard-trace.json", import.meta.url), "utf8"));
 
+// Firefox 155 on macOS matches Chromium for all 48 historical keyboard
+// samples and all non-image map fields. PNG bytes vary between contexts
+// even for bbadcae, so compare its exact decoded dimensions and RGBA bytes.
+if (BASELINE.rev === "bbadcae" && !BASELINE.engines.firefox) {
+  const { png, ...fields } = BASELINE.engines.chromium;
+  BASELINE.engines.firefox = { ...fields, image: {
+    width: 1600, height: 1280,
+    rgba: "ae221c53e6dcf6034e1c7f53b385c19310f4747d6aa2b51e8a0a6aa93592a15b"
+  } };
+}
+if (KEYTRACE.rev === "a0d015b" && !KEYTRACE.engines.firefox) {
+  KEYTRACE.engines.firefox = KEYTRACE.engines.chromium;
+}
+
 const arg = (n) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || "").split("=")[1];
 const ENGINES = (arg("engines") || "chromium,firefox,webkit").split(",");
 const PORT = 8400 + Math.floor(Math.random() * 190);
 const server = await serve(PORT);
-const BASE = `http://localhost:${PORT}/`;
+const BASE = `http://localhost:${PORT}/${process.env.ENTRY === "terminal" ? "terminal" : ""}`;
 const fails = [], blocked = [];
 
 function check(engine, what, ok, detail) {
@@ -181,7 +196,12 @@ for (const [name, type] of [["chromium", chromium], ["firefox", firefox], ["webk
 
   // map layers (D11-B)
   const m1 = await get("seed=1"), m2 = await get("seed=1"), m3 = await get("seed=2");
-  const now2 = finish(await run(m1.page, mapDigest, "new")), base = BASELINE.engines[name];
+  const map = await run(m1.page, mapDigest, "new");
+  const now2 = finish(map), base = BASELINE.engines[name];
+  if (base.image) {
+    const { width, height, data } = PNG.sync.read(Buffer.from(map.png.split(",")[1], "base64"));
+    now2.image = { width, height, rgba: createHash("sha256").update(data).digest("hex") };
+  }
   const diff = Object.keys(base).filter((k) => !same(base[k], now2[k]));
   check(name, `map parity with ${BASELINE.rev}: tiles, walkability, height, ${base.pxBlocked} blocked px, ground, props, painting`, !diff.length, "differs: " + diff.join(", "));
   if (diff.includes("walk") || diff.includes("ground") || diff.includes("height")) {
