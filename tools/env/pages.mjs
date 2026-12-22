@@ -242,7 +242,7 @@ ${rail({ home: true })}
   <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-label="Introduction">
       <h1 class="sr-only">ammaar rehman, cybersecurity and information systems</h1>
-      <p class="intro">I build and secure systems, then document how they work: device accountability for nonprofits, a self-hosted DNS stack, cloud infrastructure written as code.</p>
+      <p class="intro">I build and secure systems across cybersecurity, cloud infrastructure and automation. I begin studying Information Systems at the University of Maryland in January 2027.</p>
       <div class="doors"><a href="#projects" data-work>Work ${arrow}</a><a href="/#island" data-door="island">pi's island ${arrow}</a><a href="/terminal" data-door="terminal">The terminal ${arrow}</a></div>
     </section>
     <div id="sections">
