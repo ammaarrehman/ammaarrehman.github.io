@@ -183,14 +183,14 @@ const DEMOS = {
   homelab: { name: "homelab-ha-dns", label: "Explanatory animation, not a recording", what: "the DNS failover animation", aria: "An explanatory animation of homelab v1 high-availability DNS: devices query one floating IP, keepalived moves it to the backup Raspberry Pi when the node stops answering, and back when it returns." },
   aws: { name: "aws-lab", label: "Explanatory animation, not a recording", what: "the AWS lab animation", aria: "An explanatory animation of the AWS Infrastructure Lab: HTTPS requests from a visitor go through CloudFront and Origin Access Control to a private S3 bucket; the lab is torn down after testing, then Terraform provisions it again." },
   triage: { name: "triage-flow", label: "Explanatory animation, not a recording", what: "the triage animation", aria: "An explanatory animation of the Claude Intake Triage Assistant: a fictional request from the eval set goes from Google Forms through Google Sheets and Apps Script to the Claude API and becomes a structured record; then the tallies of one 15-case evaluation run, 15 of 15 and 9 of 10." },
-  trading: { name: "trading-method", label: "Explanatory animation, not a recording", what: "the trading-lab animation", aria: "An explanatory animation of trading-lab's method: each of the nine experiments has pass/fail rules committed to git before any data, a backtest built to catch its own bugs, and a single run; all nine end rejected before live trading." }
+  trading: { name: "trading-method", label: "Explanatory animation, not a recording", what: "the trading-lab animation", aria: "An explanatory animation of trading-lab's method: each of the nine experiments has pass/fail rules committed to git before any results, a backtest built to catch its own bugs, and a verdict from those rules; all nine end rejected before live trading." }
 };
 const LEDE = {
   oathx: "A React and TypeScript app that helps small nonprofits record who is responsible for each device, identify gaps in recorded security controls, and track remediation.",
   homelab: "I previously built and tested two-node DNS redundancy using keepalived, VRRP, and configuration sync.",
   aws: "Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control and a bucket policy.",
   triage: "Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags.",
-  trading: "Do popular trading strategies actually have an edge? Pass/fail rules committed to git before any data, backtests built to catch their own bugs, each judged on a single run. All nine were rejected before live trading."
+  trading: "Do popular trading strategies actually have an edge? Pass/fail rules committed to git before any results, backtests built to catch their own bugs, each judged by those rules. All nine were rejected before live trading."
 };
 const SHORT = { oathx: "OathX", homelab: "Homelab", aws: "AWS", triage: "Triage", trading: "trading-lab" };
 PROJECTS.forEach((p) => {
