@@ -33,6 +33,38 @@ export async function lifecycle(test, BASE) {
  await p.evaluate(()=>ENV_SET('scene','live'));await p.waitForSelector('.env.is-live')
  assert(await p.evaluate(()=>document.querySelectorAll('#env canvas').length===1&&__room.debug.R.getContext()!==glAudit))
  })
+ await test('hidden startup waits for visibility before importing the room',async(p,hidden)=>{
+   const rooms=[]
+   p.on('request',r=>{if(new URL(r.url()).pathname==='/js/env/room.js')rooms.push(r.url())})
+   await p.addInitScript(()=>Object.defineProperty(document,'hidden',{configurable:true,value:true}))
+   await p.goto(BASE+'/')
+   await p.waitForTimeout(2000)
+   assert.deepEqual(rooms,[])
+   await hidden(false)
+   await p.waitForSelector('.env.is-live')
+   assert.equal(rooms.length,1)
+ })
+ await test('3D retries a transient WebGL refusal without reloading',async p=>{
+   await p.addInitScript(()=>{
+     localStorage.setItem('env-scene','live')
+     const original=HTMLCanvasElement.prototype.getContext
+     HTMLCanvasElement.prototype.getContext=function(type,...args){
+       if(type==='webgl2'){
+         HTMLCanvasElement.prototype.getContext=original
+         return null
+       }
+       return original.call(this,type,...args)
+     }
+   })
+   await p.goto(BASE+'/')
+   await p.waitForSelector('html[data-scene=still]')
+   assert.deepEqual(await p.evaluate(()=>[localStorage['env-scene'],sessionStorage['env-scene-fallback']]),['live','1'])
+   await p.click('.set-btn')
+   await p.click('[data-set=scene][data-val=live]')
+   await p.waitForSelector('.env.is-live')
+   assert.equal(await p.locator('#env canvas').count(),1)
+   assert.equal(await p.evaluate(()=>sessionStorage.getItem('env-scene-fallback')),null)
+ })
  await test('WebGL context loss falls back and allows a fresh mount',async p=>{
    await p.goto(BASE+'/?scene=live')
    await p.waitForSelector('.env.is-live')

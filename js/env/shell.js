@@ -144,7 +144,8 @@
   var envEl = $("#env"), room = null, roomLoading = null;
   var supported;
   function webgl() {
-    if (supported !== undefined) return supported;
+    // A temporary context allocation failure must not disable the 3D retry button.
+    if (supported) return true;
     try {
       var gl = document.createElement("canvas").getContext("webgl2");
       supported = !!gl;
@@ -153,9 +154,12 @@
     } catch (e) { supported = false; }
     return supported;
   }
-  var roomAttempt = 0, pageGone = false, roomRetry = 0;
+  var roomAttempt = 0, pageGone = false, roomRetry = 0, roomDeferred = false;
   function startRoom() {
     if (!HOME || room || roomLoading || pageGone || islandOpening || S.scene !== "live") return;
+    // A background tab should not compete for a WebGL context before its first frame.
+    roomDeferred = document.hidden;
+    if (roomDeferred) return;
     if (!webgl()) { set("scene", "still", true); say("3D isn't available in this browser, so the room is a still picture."); return; }
     var attempt = ++roomAttempt;
     var valid = function () { return attempt === roomAttempt && S.scene === "live" && !pageGone; };
@@ -183,6 +187,12 @@
     if (roomLoading) { clearTimeout(roomLoading.timeout); roomLoading = null; roomRetry = roomAttempt; }
     if (room) { room.dispose(); room = null; }
   }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && roomLoading) {
+      stopRoom();
+      roomDeferred = true;
+    } else if (!document.hidden && roomDeferred) startRoom();
+  });
   addEventListener("pagehide", function () { pageGone = true; stopRoom(); });
   addEventListener("pageshow", function (e) { pageGone = false; if (e.persisted) startRoom(); });
   // the still picture is a way in too: pointer shortcuts over its monitor, MacBook and rack, where css/env.css (written by
