@@ -20,7 +20,7 @@
        may name ISLAND_MAPS_STAGED or ISLAND_MAPS_STAGED_CONTENT (B3b's content layer), switch on the preview flag
        or carry a staged map ("staged": true)
      node tools/deploy.mjs --guard-self-test   proves that guard stops a synthetic staged map, and passes the real one
-   The deploy itself needs `npx wrangler login` once (see docs/hosting.md). No token is stored. */
+   The deploy itself needs `npx wrangler login` once. No token is stored. */
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { execSync } from "node:child_process";

@@ -3,7 +3,7 @@
 
    It takes at most one option, and only one it knows. Anything else fails closed: on 2026-10-08
    `node tools/deploy.mjs --help`, an option the script didn't know, was read as "no option" and deployed
-   (Cloudflare e1d40cdd, rolled back to b5fe7d52; docs/hosting.md). */
+   (Cloudflare e1d40cdd, rolled back to b5fe7d52). */
 
 export const MODES = {
   "--dry-run": "dry-run",

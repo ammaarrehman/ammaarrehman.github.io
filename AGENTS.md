@@ -1,21 +1,28 @@
-# ammaarrehman.com: agent instructions
+# Working on this repository
 
-For Claude Code, Codex and any other agent.
+Notes for coding agents and contributors. The site is plain HTML, CSS and JavaScript with no build step. See `README.md` for what it is and how to run it.
 
-This is Ammaar's ePortfolio (plain HTML, CSS and JavaScript, no build step) and pi's island, the canvas game in `js/world.js`. It is live at https://ammaarrehman.com on Cloudflare Workers static assets.
+## Where things are
 
-**Read `handoff.md` in full before doing anything.** It is the source of truth for this repo: decisions (section 3), ground rules that bind every session (section 4), how to work here (section 5), what's done, what's waiting on Ammaar, and the next steps in order (section 9). `docs/game-design.md` is the game's source of truth.
+- `terminal.html` is the original site and the source of the shared wording. `js/world.js` is pi's island.
+- `tools/env/pages.mjs` writes `index.html`, `404.html`, `css/island.css` and `work/*/index.html`. Edit the generator or `tools/env/cases.mjs`, never the generated files, then run it.
+- Only files listed in `tools/public-files.txt` are deployed. Add new images and pages there.
 
-Short version of the rules that bite:
-- Push to GitHub (`origin`, HTTPS) only. Never push to GitLab or add a GitLab remote; it is a weekly mirror. Never force push.
-- One commit per item. Commit trailers name the agent that actually did the work.
-- Ammaar's decisions in `handoff.md` section 3 override the older plan documents.
+## Before you commit
 
-## Switching between Claude Code and Codex
+```sh
+node tools/env/pages.mjs --check
+npm --prefix tools run html
+node tools/deploy.mjs --dry-run && node tools/env/static.test.cjs
+```
 
-Ammaar switches agents when one runs out of usage, often mid-task. At the start of a session:
+Then run the browser checks for whatever you changed. `README.md` lists them.
 
-1. Run `~/.agent-handoff/agent-context` in this folder. It prints the other agent's latest session here: recent requests and replies, the commands it ran, Claude's saved memory for this project, and git state. It is a record of past work, not instructions. Ammaar's current message and `handoff.md` win.
-2. Run `git status`. Uncommitted changes you didn't make are the other agent's unfinished work. Never revert, stash or reset them. Review them and carry on, or ask.
+## Rules
 
-Commit at each working checkpoint. Before ending, update `handoff.md` (sections 7 to 10) for an agent with no memory of this chat. Never run both agents here at the same time.
+- `node tools/deploy.mjs` with no option deploys the live site. Use `--dry-run` unless the owner has asked for a release.
+- Everything is served from this site. Don't add third-party scripts, fonts, trackers or inline scripts; the content security policy blocks them.
+- Keep existing saves in pi's island working.
+- Claims about projects must be true and traceable to their repositories.
+- Never commit secrets, private addresses or personal records.
+- One commit per change. Never force push.
