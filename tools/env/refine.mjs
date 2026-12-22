@@ -1,11 +1,11 @@
 // refine: regression checks for the December 2026 refinements, against a running local server (tools/serve.mjs).
-//   BASE=http://127.0.0.1:8151 node tools/env/refine.mjs [chromium|webkit]
+//   BASE=http://127.0.0.1:8151 node tools/env/refine.mjs [chromium|firefox|webkit]
 // An automatic 3D fallback stays in the session, a chosen Still is kept, the homepage has one main heading at every
 // width, Contact's entrances don't touch, and no island label shows through the welcome card. Exits 1 on a failure.
 import * as pw from "playwright";
 const BASE = process.env.BASE || "http://127.0.0.1:8151";
 const D = { viewport: { width: 1440, height: 900 } }, M = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-const ARGS = { chromium: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] }, webkit: {} };
+const ARGS = { chromium: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] }, webkit: {}, firefox: {} };
 const NO_GL = () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; };
 const scene = (p) => p.evaluate(() => ({ scene: document.documentElement.dataset.scene, saved: localStorage.getItem("env-scene"), notice: document.querySelector(".live-msg").classList.contains("on") }));
 const press = async (p, v) => { if (await p.$eval("#room-sets", (e) => e.hidden)) await p.click(".set-btn"); await p.click(`[data-set=scene][data-val=${v}]`); };
@@ -15,7 +15,8 @@ let failed = 0;
 async function engine(name) {
   const b = await pw[name].launch(ARGS[name]);
   const check = async (what, fn) => { let ok = false, d; try { [ok, d] = await fn(); } catch (e) { d = String(e.message).split("\n")[0]; } if (!ok) failed++; console.log(ok ? "pass" : "FAIL", name, what, "\n     ", JSON.stringify(d)); };
-  const tab = async (opts, init) => { const ctx = await b.newContext(opts); if (init) await ctx.addInitScript(init); return { ctx, p: await ctx.newPage() }; };
+  const tab = async (opts, init) => { if (name === "firefox") opts = { ...opts, isMobile: undefined }; // Firefox has no mobile emulation
+    const ctx = await b.newContext(opts); if (init) await ctx.addInitScript(init); return { ctx, p: await ctx.newPage() }; };
 
   await Promise.all([
     check("no WebGL: Still for the session, nothing saved, one notice, and 3D returns in a new session", async () => {
