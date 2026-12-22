@@ -20,7 +20,7 @@
       var files = [];
       if (!window.Orb) files.push("/js/orb.js?v=2026122008");
       if (!window.Sound) files.push("/js/audio.js?v=2026122008");
-      files.push("/js/maps/home.js?v=20261129", "/js/world.js?v=2026122008");
+      files.push("/js/maps/home.js?v=20261129", "/js/world.js?v=2026122101");
       var pending, done = false, timer = setTimeout(function () { finish(false); }, 20000);
       function finish(ok) {
         if (done) return;
