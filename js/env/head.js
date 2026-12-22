@@ -4,7 +4,8 @@
             so a visitor who picked light there gets day here and back again. No choice yet: the system setting.
      rain   on or off (localStorage "env-rain").
      scene  "live" (the 3D room) or "still" (a picture of it, no 3D at all). Reduced motion or Save-Data start
-            on still; a visitor's own choice (localStorage "env-scene") always wins.
+            on still; a visitor's own choice (localStorage "env-scene") wins over that. If 3D failed earlier in this
+            tab's session (sessionStorage "env-scene-fallback"), still, until they choose 3D again.
      shape  which of the room's three framings this window gets. css/env.css asks the same two questions.
    ?time=, ?rain= and ?scene= in the URL preview a setting without saving it. */
 (function () {
@@ -18,7 +19,8 @@
   d.setAttribute("data-theme", day ? "light" : "dark");
   var rain = arg("rain") || get("env-rain"); d.setAttribute("data-rain", rain === "off" ? "off" : "on");
   var saveData = navigator.connection && navigator.connection.saveData;
-  var scene = arg("scene") || get("env-scene") || (mm("(prefers-reduced-motion: reduce)") || saveData ? "still" : "live");
+  var fell = false; try { fell = sessionStorage.getItem("env-scene-fallback") === "1"; } catch (e) {}
+  var scene = arg("scene") || (fell && "still") || get("env-scene") || (mm("(prefers-reduced-motion: reduce)") || saveData ? "still" : "live");
   d.setAttribute("data-scene", scene === "still" ? "still" : "live");
   // tall: phones and upright tablets. mid: windows with room for the rail or for the wide desk, but not both
   window.ENV_SHAPE = function () {

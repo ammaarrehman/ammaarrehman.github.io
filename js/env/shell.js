@@ -48,12 +48,18 @@
     $$(".set-now").forEach(function (e) { e.textContent = now; });
     $$(".set-btn").forEach(function (b) { b.setAttribute("aria-label", "Room settings: " + now.replace(/ · /g, ", ")); });
   }
-  function set(key, val) {
-    if (S[key] === val) return;
+  // auto: the room fell back by itself. That holds for this tab's session (js/env/head.js reads it) and is never
+  // saved as the visitor's choice. Pressing Still or 3D is a choice, even when it is what already shows
+  function keepScene(val, auto) {
+    if (!auto) store("env-scene", val);
+    try { if (auto) sessionStorage.setItem("env-scene-fallback", "1"); else sessionStorage.removeItem("env-scene-fallback"); } catch (e) {}
+  }
+  function set(key, val, auto) {
+    if (S[key] === val) { if (key === "scene" && !auto) keepScene(val); return; }
     S[key] = val;
     if (key === "time") { html.classList.toggle("light", val === "day"); html.setAttribute("data-theme", val === "day" ? "light" : "dark"); store("theme", val === "day" ? "light" : "dark"); paintMeta(); document.dispatchEvent(new CustomEvent("themechange")); }
     if (key === "rain") { html.setAttribute("data-rain", val); store("env-rain", val); document.dispatchEvent(new CustomEvent("raintoggle")); }
-    if (key === "scene") { html.setAttribute("data-scene", val); store("env-scene", val); if (val === "live") startRoom(); else stopRoom(); }
+    if (key === "scene") { html.setAttribute("data-scene", val); keepScene(val, auto); if (val === "live") startRoom(); else stopRoom(); }
     sync();
   }
   window.ENV_SET = set;
@@ -150,12 +156,12 @@
   var roomAttempt = 0, pageGone = false, roomRetry = 0;
   function startRoom() {
     if (!HOME || room || roomLoading || pageGone || islandOpening || S.scene !== "live") return;
-    if (!webgl()) { set("scene", "still"); say("3D isn't available in this browser, so the room is a still picture."); return; }
+    if (!webgl()) { set("scene", "still", true); say("3D isn't available in this browser, so the room is a still picture."); return; }
     var attempt = ++roomAttempt;
     var valid = function () { return attempt === roomAttempt && S.scene === "live" && !pageGone; };
     function fallback() {
       if (!valid()) return;
-      set("scene", "still");
+      set("scene", "still", true);
       say("The 3D room stopped. Still is available. Choose 3D to retry.");
     }
     var timeout = setTimeout(fallback, 20000);
