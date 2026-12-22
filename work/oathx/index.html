@@ -4,23 +4,26 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>OathX · ammaar rehman</title>
-  <meta name="description" content="A React and TypeScript app that helps small nonprofits record who is responsible for each device, identify gaps in recorded security controls, and track…" />
+  <title>OathX, device accountability for nonprofits · ammaar rehman</title>
+  <meta name="description" content="A React and PostgreSQL project that records who is responsible for each device and what needs fixing. Architecture, access controls, testing and limits." />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="canonical" href="https://ammaarrehman.com/work/oathx/" />
-  <meta property="og:type" content="profile" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://ammaarrehman.com/work/oathx/" />
-  <meta property="og:title" content="OathX · ammaar rehman" />
-  <meta property="og:description" content="A React and TypeScript app that helps small nonprofits record who is responsible for each device, identify gaps in recorded security controls, and track…" />
-  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:title" content="OathX, device accountability for nonprofits · ammaar rehman" />
+  <meta property="og:description" content="A React and PostgreSQL project that records who is responsible for each device and what needs fixing. Architecture, access controls, testing and limits." />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og-oathx.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta property="og:image:alt" content="OathX, device accountability for small nonprofits, above its device list with fictional data." />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/css/env.css?v=2026122101" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"OathX","description":"A React and PostgreSQL project that records who is responsible for each device and what needs fixing. Architecture, access controls, testing and limits.","url":"https://ammaarrehman.com/work/oathx/","image":"https://ammaarrehman.com/img/env/og-oathx.jpg","codeRepository":"https://github.com/ammaarrehman/asset-security-dashboard","author":{"@type":"Person","name":"Ammaar Rehman","url":"https://ammaarrehman.com/"}}
+  </script>
+  <link rel="stylesheet" href="/css/env.css?v=2026122102" />
   <script src="/js/head.js?v=20261129"></script>
-  <script src="/js/env/head.js?v=2026122101"></script>
+  <script src="/js/env/head.js?v=2026122102"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -72,10 +75,16 @@
       </header>
       <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/oathx.webp" width="1280" height="800" aria-label="OathX: a screen recording of the public demo, with fictional data. A device with two recorded gaps is edited, and the Home count of devices with gaps drops from 6 to 5."><source src="/assets/work/demos/oathx.webm" type="video/webm" /><source src="/assets/work/demos/oathx.mp4" type="video/mp4" /></video></div><figcaption><span>Recorded in the public demo, fictional data</span><button class="wplay" type="button" aria-label="Pause the OathX demo" hidden><span>Pause</span></button></figcaption></figure>
       <div class="case-body">
+        <section class="cs" aria-labelledby="cs-0"><h2 class="label" id="cs-0">The problem</h2><p>A small nonprofit has laptops, tablets and shared devices. When updates, backups and protection are tracked separately, it is hard to see what needs follow-up or who should do it. OathX keeps those answers in one record: what the device is, who is responsible for it, what is known about its security controls, and what to do next.</p></section>
         <section class="versions" aria-labelledby="v-h"><h2 class="label" id="v-h">Versions</h2><dl><div><dt>Public v2.0.0 demo</dt><dd>Browser-only inventory with fictional data and recorded security gaps.</dd></div><div><dt>Local authenticated workspace</dt><dd>Supabase Auth and PostgreSQL, with row-level security for organization isolation and Admin, Worker, and Viewer permissions. Tracks device custody, record keepers, and handoffs.</dd></div><div><dt>Unreleased v2.1 prototype</dt><dd>Imports snapshots of IPv4 neighbor observations in an isolated lab. An administrator reviews observations, links matches to existing records to prevent duplicates, or registers new devices.</dd></div></dl></section>
-        <p class="note">The broader local v2.1 application passed 146 unit tests, 160 database assertions, and focused browser checks.</p>
+        <section class="cs" aria-labelledby="cs-2"><h2 class="label" id="cs-2">Architecture</h2><p>The demo and the workspace are both React and TypeScript, built from the same rules with different storage behind them. The demo keeps fictional records in the visitor's browser and has no backend. The workspace uses Supabase Auth and PostgreSQL. GitHub Pages only ever serves the static demo.</p></section>
         <figure class="shot"><img src="/assets/work/oathx-home.webp" width="1440" height="810" decoding="async" loading="lazy" alt="OathX Home screen showing recorded device coverage and follow-up actions for fictional Avery Literacy" /><figcaption>Local authenticated workspace with fictional data. <span class="case-links"><a href="/assets/work/oathx-home.webp" target="_blank" rel="noopener noreferrer">enlarge overview <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="/assets/work/oathx-devices.webp" target="_blank" rel="noopener noreferrer">device inventory screenshot <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></span></figcaption></figure>
-
+        <section class="cs" aria-labelledby="cs-4"><h2 class="label" id="cs-4">Decisions</h2><ul><li><b>Rules, not scores.</b> The same record always produces the same findings, and each finding gives its reason and a next step.</li><li><b>Unknown is an answer.</b> A missing backup status is reported as unknown. A device counts as healthy only when nothing is missing, overdue or unknown.</li><li><b>The capstone stays put.</b> The original version still runs at its first address, so the capstone presentation's links and QR code keep working. A build check compares its files with recorded hashes.</li></ul></section>
+        <figure class="shot"><img src="/assets/work/oathx-findings.webp" width="1600" height="900" decoding="async" loading="lazy" alt="OathX Findings screen for fictional Avery Literacy: 44 findings, 23 recorded gaps and 21 to verify, with one expanded to show its recommended next step" /><figcaption>Findings in the local workspace, with fictional data. Each one says what was recorded and what to do next.</figcaption></figure>
+        <section class="cs" aria-labelledby="cs-6"><h2 class="label" id="cs-6">Security controls</h2><ul><li>Row-level security is enabled and forced on all 12 workspace tables, so one organization can't read another's records.</li><li>Signed-in users can't write to those tables directly. Changes go through database functions that check the caller's role, and check it again after waiting for a lock.</li><li>Workers can update only the devices and tasks assigned to them. Viewers get a reduced summary.</li><li>A CSV import is all or nothing. Exports neutralize cells that a spreadsheet would run as formulas.</li><li>The build pipeline has read-only access to the repository and pins its actions to exact commits.</li></ul></section>
+        <section class="cs" aria-labelledby="cs-7"><h2 class="label" id="cs-7">Testing</h2><p>The published code has 128 unit tests. Each push to the main branch also runs linting, a production build, a bundle check, the capstone hash check and browser tests. The local v2.1 build passed 146 unit tests and 160 database assertions, which cover role permissions, organization boundaries, malformed imports and repeated requests.</p><p>Testing before the v2 release found that a signed-in user could create work items without limit: 1,200 requests in a row were all accepted. I added limits inside the database. With small test limits, the same run allowed 4 and refused 1,196.</p></section>
+        <section class="cs" aria-labelledby="cs-8"><h2 class="label" id="cs-8">Limits</h2><p>OathX is an academic project that uses fictional data. It evaluates what people record. It does not scan devices or confirm that a control is working. The workspace runs locally and has not been security-reviewed for hosting real accounts.</p></section>
+        <section class="cs" aria-labelledby="cs-9"><h2 class="label" id="cs-9">Takeaway</h2><p>Access rules control who may act, not how often. All 1,200 requests came from a user who was allowed to make them, so the fix was a separate limit in the database, not a stricter role.</p></section>
         <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>React</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li></ul></section>
       </div>
       <nav class="pn" aria-label="More work">
@@ -85,7 +94,7 @@
     </article>
     <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
   </main>
-  <script src="/js/env/shell.js?v=2026122101"></script>
+  <script src="/js/env/shell.js?v=2026122102"></script>
 
 </body>
 </html>

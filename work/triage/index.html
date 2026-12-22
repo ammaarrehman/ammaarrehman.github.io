@@ -4,23 +4,26 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Claude Intake Triage Assistant · ammaar rehman</title>
-  <meta name="description" content="Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one…" />
+  <title>Claude Intake Triage Assistant, tested on 15 cases · ammaar rehman</title>
+  <meta name="description" content="Turns free-text requests for help into rows that staff can review. Two prompts compared on 15 cases, with results and limits." />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="canonical" href="https://ammaarrehman.com/work/triage/" />
-  <meta property="og:type" content="profile" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://ammaarrehman.com/work/triage/" />
-  <meta property="og:title" content="Claude Intake Triage Assistant · ammaar rehman" />
-  <meta property="og:description" content="Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one…" />
-  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:title" content="Claude Intake Triage Assistant, tested on 15 cases · ammaar rehman" />
+  <meta property="og:description" content="Turns free-text requests for help into rows that staff can review. Two prompts compared on 15 cases, with results and limits." />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og-triage.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta property="og:image:alt" content="Claude Intake Triage, above a table comparing two prompts on 15 test requests." />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/css/env.css?v=2026122101" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Claude Intake Triage Assistant","description":"Turns free-text requests for help into rows that staff can review. Two prompts compared on 15 cases, with results and limits.","url":"https://ammaarrehman.com/work/triage/","image":"https://ammaarrehman.com/img/env/og-triage.jpg","codeRepository":"https://github.com/ammaarrehman/claude-intake-triage","author":{"@type":"Person","name":"Ammaar Rehman","url":"https://ammaarrehman.com/"}}
+  </script>
+  <link rel="stylesheet" href="/css/env.css?v=2026122102" />
   <script src="/js/head.js?v=20261129"></script>
-  <script src="/js/env/head.js?v=2026122101"></script>
+  <script src="/js/env/head.js?v=2026122102"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -72,95 +75,14 @@
       </header>
       <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/triage-flow.webp" width="1280" height="800" aria-label="An explanatory animation of the Claude Intake Triage Assistant: a fictional request from the eval set goes from Google Forms through Google Sheets and Apps Script to the Claude API and becomes a structured record; then the tallies of one 15-case evaluation run, 15 of 15 and 9 of 10."><source src="/assets/work/demos/triage-flow.webm" type="video/webm" /><source src="/assets/work/demos/triage-flow.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the triage animation" hidden><span>Pause</span></button></figcaption></figure>
       <div class="case-body">
-
-
-        <figure class="shot"><img src="/assets/work/triage.webp" srcset="/assets/work/triage-600.webp 600w, /assets/work/triage.webp 1000w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1000" height="500" decoding="async" loading="lazy" alt="One 15-case evaluation run with 15 correct primary categories and 9 of 10 multi-need cases covered" /></figure>
-        <section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram"><svg class="dg dg-wide" viewBox="0 0 400 314" role="img" aria-labelledby="dg-cit-w-t" aria-describedby="dg-cit-w-d">
-                  <title id="dg-cit-w-t">Claude intake triage assistant: how a request becomes a record</title>
-                  <desc id="dg-cit-w-d">Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one 15-case evaluation run, it assigned the correct primary category in 15 of 15 cases and captured additional needs in 9 of 10 multi-need cases.</desc>
-                  <defs><marker id="dg-cit-w-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-                  <rect class="dg-box" x="0.5" y="24" width="70" height="40" rx="4" />
-                  <text x="35.5" y="40" text-anchor="middle">Google</text>
-                  <text x="35.5" y="55" text-anchor="middle">Forms</text>
-                  <text class="dg-sub" x="0" y="80">free-text</text>
-                  <text class="dg-sub" x="0" y="94">help request</text>
-                  <rect class="dg-box" x="110.5" y="24" width="70" height="40" rx="4" />
-                  <text x="145.5" y="40" text-anchor="middle">Google</text>
-                  <text x="145.5" y="55" text-anchor="middle">Sheets</text>
-                  <rect class="dg-box" x="219.5" y="24" width="70" height="40" rx="4" />
-                  <text x="254.5" y="40" text-anchor="middle">Apps</text>
-                  <text x="254.5" y="55" text-anchor="middle">Script</text>
-                  <rect class="dg-box" x="329.5" y="24" width="70" height="40" rx="4" />
-                  <text x="364.5" y="40" text-anchor="middle">Claude</text>
-                  <text x="364.5" y="55" text-anchor="middle">API</text>
-                  <path class="dg-line" d="M71,44 H108" marker-end="url(#dg-cit-w-a)" />
-                  <path class="dg-line" d="M181,44 H217" marker-end="url(#dg-cit-w-a)" />
-                  <path class="dg-line" d="M290,38 H327" marker-end="url(#dg-cit-w-a)" />
-                  <path class="dg-line" d="M329,50 H292" marker-end="url(#dg-cit-w-a)" />
-                  <path class="dg-line" d="M145.5,64 V104" />
-                  <path class="dg-line" d="M254.5,64 V102" marker-end="url(#dg-cit-w-a)" />
-                  <rect class="dg-box" x="110.5" y="104" width="230" height="88" rx="4" />
-                  <text x="122" y="124">structured, reviewable record</text>
-                  <path class="dg-rule" d="M111,133.5 H340" />
-                  <text class="dg-note" x="122" y="151">category</text>
-                  <text class="dg-note" x="122" y="166">urgency</text>
-                  <text class="dg-note" x="122" y="181">summary</text>
-                  <text class="dg-note" x="224" y="151">next step</text>
-                  <text class="dg-note" x="224" y="166">human-review flag</text>
-                  <text class="dg-note" x="110.5" y="210">every record carries a human-review flag</text>
-                  <path class="dg-rule" d="M0,226.5 H400" />
-                  <rect class="dg-box" x="0.5" y="255" width="100" height="40" rx="4" />
-                  <text x="50.5" y="279" text-anchor="middle">15 eval cases</text>
-                  <rect class="dg-box" x="128.5" y="255" width="96" height="40" rx="4" />
-                  <text x="176.5" y="279" text-anchor="middle">Python evals</text>
-                  <rect class="dg-box" x="250.5" y="240" width="149" height="70" rx="4" />
-                  <text class="dg-note" x="260" y="258">classification</text>
-                  <text class="dg-note" x="260" y="272">correct in 15 of 15</text>
-                  <text class="dg-note" x="260" y="290">multi-need coverage</text>
-                  <text class="dg-note" x="260" y="304">coverage in 9 of 10</text>
-                  <path class="dg-line" d="M101,275 H126" marker-end="url(#dg-cit-w-a)" />
-                  <path class="dg-line" d="M225,275 H248" marker-end="url(#dg-cit-w-a)" />
-                </svg>
-                <svg class="dg dg-narrow" viewBox="0 0 240 472" role="img" aria-labelledby="dg-cit-n-t" aria-describedby="dg-cit-n-d">
-                  <title id="dg-cit-n-t">Claude intake triage assistant: how a request becomes a record</title>
-                  <desc id="dg-cit-n-d">Used the Claude API and Google Apps Script to turn free-text requests into records with categories, urgency, next steps, and human-review flags. In one 15-case evaluation run, it assigned the correct primary category in 15 of 15 cases and captured additional needs in 9 of 10 multi-need cases.</desc>
-                  <defs><marker id="dg-cit-n-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-                  <rect class="dg-box" x="16.5" y="0.5" width="170" height="48" rx="4" />
-                  <text x="101.5" y="20" text-anchor="middle">Google Forms</text>
-                  <text class="dg-sub" x="101.5" y="38" text-anchor="middle">free-text help request</text>
-                  <rect class="dg-box" x="16.5" y="72" width="110" height="34" rx="4" />
-                  <text x="71.5" y="93" text-anchor="middle">Google Sheets</text>
-                  <rect class="dg-box" x="16.5" y="130" width="110" height="34" rx="4" />
-                  <text x="71.5" y="151" text-anchor="middle">Apps Script</text>
-                  <rect class="dg-box" x="158.5" y="130" width="81" height="34" rx="4" />
-                  <text x="199" y="151" text-anchor="middle">Claude API</text>
-                  <path class="dg-line" d="M71.5,49 V70" marker-end="url(#dg-cit-n-a)" />
-                  <path class="dg-line" d="M71.5,106 V128" marker-end="url(#dg-cit-n-a)" />
-                  <path class="dg-line" d="M127,141 H156" marker-end="url(#dg-cit-n-a)" />
-                  <path class="dg-line" d="M158,153 H129" marker-end="url(#dg-cit-n-a)" />
-                  <path class="dg-line" d="M16,89 H6.5 V190" />
-                  <path class="dg-line" d="M71.5,164 V188" marker-end="url(#dg-cit-n-a)" />
-                  <rect class="dg-box" x="0.5" y="190" width="239" height="114" rx="4" />
-                  <text x="10" y="210">structured, reviewable record</text>
-                  <path class="dg-rule" d="M1,219.5 H239" />
-                  <text class="dg-note" x="10" y="238">category</text>
-                  <text class="dg-note" x="10" y="253">urgency</text>
-                  <text class="dg-note" x="10" y="268">summary</text>
-                  <text class="dg-note" x="10" y="283">next step</text>
-                  <text class="dg-note" x="10" y="298">human-review flag</text>
-                  <text class="dg-note" x="0" y="324">every record carries a</text>
-                  <text class="dg-note" x="0" y="339">human-review flag</text>
-                  <path class="dg-rule" d="M0,352.5 H240" />
-                  <rect class="dg-box" x="0.5" y="368" width="110" height="34" rx="4" />
-                  <text x="55.5" y="389" text-anchor="middle">15 eval cases</text>
-                  <rect class="dg-box" x="129.5" y="368" width="110" height="34" rx="4" />
-                  <text x="184.5" y="389" text-anchor="middle">Python evals</text>
-                  <path class="dg-line" d="M111,385 H127" marker-end="url(#dg-cit-n-a)" />
-                  <path class="dg-line" d="M184.5,402 V424" marker-end="url(#dg-cit-n-a)" />
-                  <rect class="dg-box" x="0.5" y="426" width="239" height="44" rx="4" />
-                  <text class="dg-note" x="10" y="444">primary category: 15 of 15</text>
-                  <text class="dg-note" x="10" y="461">multi-need coverage coverage in 9 of 10</text>
-                </svg></div></section>
+        <section class="cs" aria-labelledby="cs-0"><h2 class="label" id="cs-0">The problem</h2><p>Small nonprofits and student-support offices receive requests for help as free text. One message can mention both food and a job. Sorting those by hand is slow, and urgent or mixed requests get missed. This tool gives staff a first pass, and it is designed for a person to read every request.</p></section>
+        <section class="cs" aria-labelledby="cs-1"><h2 class="label" id="cs-1">Architecture</h2><p class="flow">Google Form → Google Sheet → Apps Script → Claude API → the same row, for staff</p></section>
+        <section class="cs" aria-labelledby="cs-2"><h2 class="label" id="cs-2">Decisions</h2><ul><li><b>More than one need.</b> The first prompt returned a single category, so it had no way to record a second need. The revised prompt returns a primary category and any others.</li><li><b>A fixed list.</b> The model is told to choose from 11 named categories, which keeps the sheet easy to filter.</li><li><b>Suggestions only.</b> The prompt rules out eligibility decisions, promises of service, and medical, legal or financial advice. Nothing is sent to the person who asked.</li></ul></section>
+        <section class="cs" aria-labelledby="cs-3"><h2 class="label" id="cs-3">Controls</h2><ul><li>The script sends Claude only the request text. The form's name, email and ZIP code fields stay in the sheet.</li><li>The API key is stored in Apps Script's properties, not in the code.</li><li>If the API call fails, the row says ERROR and is marked for human review.</li></ul></section>
+        <section class="cs" aria-labelledby="cs-4"><h2 class="label" id="cs-4">Testing</h2><p>The project includes 15 sample requests with expected answers. Both prompts ran against all of them, using Claude Haiku 4.5.</p><table><thead><tr><th scope="col">Result</th><th scope="col">First prompt</th><th scope="col">Revised</th></tr></thead><tbody><tr><th scope="row">Correct primary category</th><td>14 of 15</td><td>15 of 15</td></tr><tr><th scope="row">All needs captured, in requests with several</th><td>0 of 10</td><td>9 of 10</td></tr><tr><th scope="row">Flagged for human review</th><td>15 of 15</td><td>6 of 15</td></tr></tbody></table><p>The miss was a request from someone who felt unsafe at home. It was categorized as housing and flagged for a person, but it did not list every need I expected. I left that result in place.</p></section>
+        <figure class="shot"><img src="/assets/work/triage.webp" srcset="/assets/work/triage-600.webp 600w, /assets/work/triage.webp 1000w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1000" height="500" decoding="async" loading="lazy" alt="One 15-case evaluation run with 15 correct primary categories and 9 of 10 multi-need cases covered" /><figcaption>Output from the revised prompt's run. In the review column, 1 means flagged for a person.</figcaption></figure>
+        <section class="cs" aria-labelledby="cs-6"><h2 class="label" id="cs-6">Limits</h2><p>Fifteen sample cases are a check, not a measure of real accuracy. The prompt was revised and scored on the same cases, so the second result is not an independent test. I have not tested what happens when a request tries to instruct the model.</p></section>
+        <section class="cs" aria-labelledby="cs-7"><h2 class="label" id="cs-7">Takeaway</h2><p>The first prompt chose the right main category in 14 of 15 cases, but its output had room for only one need, so it never captured a full request with several. Adding a field for the others raised that from 0 to 9 of 10.</p></section>
         <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>Claude API</li><li>Apps Script</li><li>Google Sheets</li><li>Python evals</li></ul></section>
       </div>
       <nav class="pn" aria-label="More work">
@@ -170,7 +92,7 @@
     </article>
     <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
   </main>
-  <script src="/js/env/shell.js?v=2026122101"></script>
+  <script src="/js/env/shell.js?v=2026122102"></script>
 
 </body>
 </html>

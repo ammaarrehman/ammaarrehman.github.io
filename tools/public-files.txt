@@ -29,9 +29,12 @@ assets/work/demos/triage-flow.webp
 assets/work/ha-dns-600.webp
 assets/work/ha-dns.webp
 assets/work/oathx-devices.webp
+assets/work/oathx-findings.webp
 assets/work/oathx-home.webp
+assets/work/rack-panel.webp
 assets/work/terraform-600.webp
 assets/work/terraform.webp
+assets/work/trading-drawdown.webp
 assets/work/trading-lab-600.webp
 assets/work/trading-lab.webp
 assets/work/triage-600.webp
@@ -85,6 +88,11 @@ img/env/night-rain-tall-2x.webp
 img/env/night-rain-tall.webp
 img/env/night-rain-wide-2x.webp
 img/env/night-rain-wide.webp
+img/env/og-aws.jpg
+img/env/og-homelab.jpg
+img/env/og-oathx.jpg
+img/env/og-trading-lab.jpg
+img/env/og-triage.jpg
 img/env/og.jpg
 img/env/portrait-2x.jpg
 img/env/portrait.jpg

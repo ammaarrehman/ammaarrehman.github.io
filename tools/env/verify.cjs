@@ -297,12 +297,13 @@ const CHECKS = [
     const errs = p.errs.filter((e) => !/^307 /.test(e)); await ctx.close();
     return [a.path === "/terminal" && a.canonical === "https://ammaarrehman.com/" && a.sections === 5 && a.css && b.sections === 5 && c === "/terminal" && d === "/terminal" && !errs.length, JSON.stringify({ first: a, refresh: b, slash: c, dotHtml: d }) + (errs.length ? " " + errs.join("; ") : "")];
   }],
-  ["sharing metadata: every page points at the new 1200x630 image, which answers 200", async () => {
+  ["sharing metadata: each project page points at its own 1200x630 image, the rest at the room; all answer 200", async () => {
     const { ctx, p } = await page(D, null, { errors: false }); const out = [];
     for (const u of ["/", "/terminal", ...["oathx", "homelab", "aws", "triage", "trading-lab"].map((x) => `/work/${x}/`)]) { await p.goto(BASE + u);
       out.push(await p.evaluate(() => document.querySelector('meta[property="og:image"]')?.content)); }
-    const img = await p.request.get(BASE + "/img/env/og.jpg"); await ctx.close();
-    return [out.every((x) => x === "https://ammaarrehman.com/img/env/og.jpg") && img.status() === 200, JSON.stringify({ og: [...new Set(out)], status: img.status() })];
+    const want = ["og", "og", "og-oathx", "og-homelab", "og-aws", "og-triage", "og-trading-lab"].map((x) => `/img/env/${x}.jpg`), status = [];
+    for (const x of want) status.push((await p.request.get(BASE + x)).status()); await ctx.close();
+    return [out.every((x, i) => x === "https://ammaarrehman.com" + want[i]) && status.every((x) => x === 200), JSON.stringify({ og: out.map((x) => x.split("/").pop()), status })];
   }],
   ["résumé: only the public PDF is linked; the private folder is not served", async () => {
     const { ctx, p } = await page(D, null, { errors: false });

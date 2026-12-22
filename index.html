@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>ammaar rehman</title>
-  <meta name="description" content="Ammaar Rehman: cybersecurity and information systems. OathX, cloud infrastructure, a Raspberry Pi homelab, and pi's island." />
+  <title>ammaar rehman · cybersecurity and information systems</title>
+  <meta name="description" content="Ammaar Rehman's portfolio: OathX, a Raspberry Pi homelab, a Terraform AWS lab and other security projects, with how each was built and tested." />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="canonical" href="https://ammaarrehman.com/" />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://ammaarrehman.com/" />
-  <meta property="og:title" content="ammaar rehman" />
-  <meta property="og:description" content="Ammaar Rehman: cybersecurity and information systems. OathX, cloud infrastructure, a Raspberry Pi homelab, and pi's island." />
+  <meta property="og:title" content="ammaar rehman · cybersecurity and information systems" />
+  <meta property="og:description" content="Ammaar Rehman's portfolio: OathX, a Raspberry Pi homelab, a Terraform AWS lab and other security projects, with how each was built and tested." />
   <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,16 +23,18 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Ammaar Rehman",
+    "alternateName": "ammaar rehman",
+    "knowsAbout": ["Cybersecurity", "Cloud infrastructure", "Information systems"],
     "url": "https://ammaarrehman.com/",
     "image": "https://ammaarrehman.com/assets/headshot.jpg",
     "address": { "@type": "PostalAddress", "addressLocality": "Ellicott City", "addressRegion": "MD", "addressCountry": "US" },
     "sameAs": ["https://github.com/ammaarrehman", "https://www.linkedin.com/in/ammaarrehman/"]
   }
   </script>
-  <link rel="stylesheet" href="/css/env.css?v=2026122101" />
-  <link rel="stylesheet" href="/css/island.css?v=2026122101" />
+  <link rel="stylesheet" href="/css/env.css?v=2026122102" />
+  <link rel="stylesheet" href="/css/island.css?v=2026122102" />
   <script src="/js/head.js?v=20261129"></script>
-  <script src="/js/env/head.js?v=2026122101"></script>
+  <script src="/js/env/head.js?v=2026122102"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -88,8 +90,8 @@
             <div class="wtext"><p class="wmeta"><span>01</span><span>Asset security</span><span>2026</span></p><h3 id="oathx-t"><a href="/work/oathx/">OathX</a></h3><p class="wlede">A React and TypeScript app that helps small nonprofits record who is responsible for each device, identify gaps in recorded security controls, and track remediation.</p><a class="wgo" href="/work/oathx/">Read the case study <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
           </article>
           <article class="work" id="homelab" aria-labelledby="homelab-t">
-            <figure class="wmedia"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/homelab-ha-dns.webp" width="1280" height="800" aria-label="An explanatory animation of homelab v1 high-availability DNS: devices query one floating IP, keepalived moves it to the backup Raspberry Pi when the node stops answering, and back when it returns."><source src="/assets/work/demos/homelab-ha-dns.webm" type="video/webm" /><source src="/assets/work/demos/homelab-ha-dns.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the DNS failover animation" hidden><span>Pause</span></button></figcaption></figure>
-            <div class="wtext"><p class="wmeta"><span>02</span><span>Infrastructure</span><span>2026</span></p><h3 id="homelab-t"><a href="/work/homelab/">Raspberry Pi Infrastructure Homelab</a></h3><p class="wlede">I previously built and tested two-node DNS redundancy using keepalived, VRRP, and configuration sync.</p><a class="wgo" href="/work/homelab/">Read the case study <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <figure class="wmedia"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/homelab-ha-dns.webp" width="1280" height="800" aria-label="An explanatory animation of homelab v1 high-availability DNS: devices query one floating IP, keepalived moves it to the backup Raspberry Pi when the node stops answering, and back when it returns."><source src="/assets/work/demos/homelab-ha-dns.webm" type="video/webm" /><source src="/assets/work/demos/homelab-ha-dns.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation of the earlier two-node version</span><button class="wplay" type="button" aria-label="Pause the DNS failover animation" hidden><span>Pause</span></button></figcaption></figure>
+            <div class="wtext"><p class="wmeta"><span>02</span><span>Infrastructure</span><span>2026</span></p><h3 id="homelab-t"><a href="/work/homelab/">Raspberry Pi Infrastructure Homelab</a></h3><p class="wlede">A Raspberry Pi 5 set up for filtered, recursive DNS with DNSSEC validation, and a status panel I built to check it. An earlier version ran on two nodes with tested failover.</p><a class="wgo" href="/work/homelab/">Read the case study <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
           </article>
           <article class="work" id="aws" aria-labelledby="aws-t">
             <figure class="wmedia"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/aws-lab.webp" width="1280" height="800" aria-label="An explanatory animation of the AWS Infrastructure Lab: HTTPS requests from a visitor go through CloudFront and Origin Access Control to a private S3 bucket; the lab is torn down after testing, then Terraform provisions it again."><source src="/assets/work/demos/aws-lab.webm" type="video/webm" /><source src="/assets/work/demos/aws-lab.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the AWS lab animation" hidden><span>Pause</span></button></figcaption></figure>
@@ -101,7 +103,7 @@
           </article>
           <article class="work" id="trading" aria-labelledby="trading-t">
             <figure class="wmedia"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/trading-method.webp" width="1280" height="800" aria-label="An explanatory animation of trading-lab's method: each of the nine experiments has pass/fail rules committed to git before any results, a backtest built to catch its own bugs, and a verdict from those rules; all nine end rejected before live trading."><source src="/assets/work/demos/trading-method.webm" type="video/webm" /><source src="/assets/work/demos/trading-method.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the trading-lab animation" hidden><span>Pause</span></button></figcaption></figure>
-            <div class="wtext"><p class="wmeta"><span>05</span><span>Research</span><span>2026</span></p><h3 id="trading-t"><a href="/work/trading-lab/">trading-lab</a></h3><p class="wlede">Do popular trading strategies actually have an edge? Pass/fail rules committed to git before any results, backtests built to catch their own bugs, each judged by those rules. All nine were rejected before live trading.</p><a class="wgo" href="/work/trading-lab/">Read the case study <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            <div class="wtext"><p class="wmeta"><span>05</span><span>Research</span><span>2026</span></p><h3 id="trading-t"><a href="/work/trading-lab/">trading-lab</a></h3><p class="wlede">Do popular trading strategies actually have an edge? Nine experiments, each with pass/fail rules committed to git before its results existed. All nine were rejected before live trading.</p><a class="wgo" href="/work/trading-lab/">Read the case study <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
           </article>
         </div>
         <div class="archive" id="archive">
@@ -234,7 +236,7 @@
   </div>
   <canvas class="warp" hidden aria-hidden="true"></canvas>
 
-  <script src="/js/env/shell.js?v=2026122101"></script>
-  <script src="/js/env/island.js?v=2026122101"></script>
+  <script src="/js/env/shell.js?v=2026122102"></script>
+  <script src="/js/env/island.js?v=2026122102"></script>
 </body>
 </html>

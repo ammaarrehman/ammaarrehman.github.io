@@ -4,23 +4,26 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>AWS Infrastructure Lab · ammaar rehman</title>
-  <meta name="description" content="Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control…" />
+  <title>AWS lab, a private S3 site with Terraform · ammaar rehman</title>
+  <meta name="description" content="A static site served over HTTPS from a private S3 bucket, using CloudFront, Origin Access Control and a policy limited to one distribution." />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="canonical" href="https://ammaarrehman.com/work/aws/" />
-  <meta property="og:type" content="profile" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://ammaarrehman.com/work/aws/" />
-  <meta property="og:title" content="AWS Infrastructure Lab · ammaar rehman" />
-  <meta property="og:description" content="Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control…" />
-  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:title" content="AWS lab, a private S3 site with Terraform · ammaar rehman" />
+  <meta property="og:description" content="A static site served over HTTPS from a private S3 bucket, using CloudFront, Origin Access Control and a policy limited to one distribution." />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og-aws.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta property="og:image:alt" content="AWS infrastructure lab, above the bucket policy from its Terraform configuration." />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/css/env.css?v=2026122101" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"AWS Infrastructure Lab","description":"A static site served over HTTPS from a private S3 bucket, using CloudFront, Origin Access Control and a policy limited to one distribution.","url":"https://ammaarrehman.com/work/aws/","image":"https://ammaarrehman.com/img/env/og-aws.jpg","codeRepository":"https://github.com/ammaarrehman/homelab/tree/main/terraform-aws-static-site","author":{"@type":"Person","name":"Ammaar Rehman","url":"https://ammaarrehman.com/"}}
+  </script>
+  <link rel="stylesheet" href="/css/env.css?v=2026122102" />
   <script src="/js/head.js?v=20261129"></script>
-  <script src="/js/env/head.js?v=2026122101"></script>
+  <script src="/js/env/head.js?v=2026122102"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -72,69 +75,23 @@
       </header>
       <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/aws-lab.webp" width="1280" height="800" aria-label="An explanatory animation of the AWS Infrastructure Lab: HTTPS requests from a visitor go through CloudFront and Origin Access Control to a private S3 bucket; the lab is torn down after testing, then Terraform provisions it again."><source src="/assets/work/demos/aws-lab.webm" type="video/webm" /><source src="/assets/work/demos/aws-lab.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the AWS lab animation" hidden><span>Pause</span></button></figcaption></figure>
       <div class="case-body">
-
-
-        <figure class="shot"><img src="/assets/work/terraform.webp" srcset="/assets/work/terraform-600.webp 600w, /assets/work/terraform.webp 1280w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1280" height="800" decoding="async" loading="lazy" alt="Historical deployed static site showing homelab projects and a footer noting it was served from a private S3 bucket through CloudFront and provisioned with Terraform. The repository link is redacted." /></figure>
-        <section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram"><svg class="dg dg-wide" viewBox="0 0 400 164" role="img" aria-labelledby="dg-tf-w-t" aria-describedby="dg-tf-w-d">
-                  <title id="dg-tf-w-t">AWS static site with Terraform: architecture</title>
-                  <desc id="dg-tf-w-d">Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control and a bucket policy. I tore down the lab after testing and documented how to recreate it.</desc>
-                  <defs><marker id="dg-tf-w-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-                  <rect class="dg-box" x="324.5" y="0.5" width="75" height="34" rx="4" />
-                  <text x="362" y="22" text-anchor="middle">Terraform</text>
-                  <text class="dg-note" x="316" y="22" text-anchor="end">provisioned with Terraform</text>
-                  <path class="dg-line dg-dash" d="M362,35 V54" />
-                  <path class="dg-line dg-dash" d="M145.5,54 H362" />
-                  <path class="dg-line dg-dash" d="M145.5,54 V74" marker-end="url(#dg-tf-w-a)" />
-                  <path class="dg-line dg-dash" d="M254.5,54 V77" marker-end="url(#dg-tf-w-a)" />
-                  <path class="dg-line dg-dash" d="M362,54 V74" marker-end="url(#dg-tf-w-a)" />
-                  <rect class="dg-box" x="0.5" y="76" width="60" height="40" rx="4" />
-                  <text x="30.5" y="100" text-anchor="middle">visitor</text>
-                  <rect class="dg-box" x="104.5" y="76" width="82" height="40" rx="4" />
-                  <text x="145.5" y="100" text-anchor="middle">CloudFront</text>
-                  <rect class="dg-box" x="206.5" y="79" width="96" height="34" rx="17" />
-                  <text class="dg-note" x="254.5" y="93" text-anchor="middle">Origin Access</text>
-                  <text class="dg-note" x="254.5" y="106" text-anchor="middle">Control (OAC)</text>
-                  <rect class="dg-box" x="324.5" y="76" width="75" height="40" rx="4" />
-                  <text x="362" y="92" text-anchor="middle">private</text>
-                  <text x="362" y="107" text-anchor="middle">S3 bucket</text>
-                  <path class="dg-line" d="M61,96 H102" marker-end="url(#dg-tf-w-a)" />
-                  <text class="dg-note" x="82.5" y="89" text-anchor="middle">HTTPS</text>
-                  <path class="dg-line" d="M187,96 H206" />
-                  <path class="dg-line" d="M303,96 H322" marker-end="url(#dg-tf-w-a)" />
-                  <text class="dg-note" x="254.5" y="129" text-anchor="middle">access via OAC</text>
-                  <path class="dg-rule" d="M0,142.5 H400" />
-                  <text class="dg-note" x="0" y="159">deploy and teardown scripted and documented</text>
-                </svg>
-                <svg class="dg dg-narrow" viewBox="0 0 240 316" role="img" aria-labelledby="dg-tf-n-t" aria-describedby="dg-tf-n-d">
-                  <title id="dg-tf-n-t">AWS static site with Terraform: architecture</title>
-                  <desc id="dg-tf-n-d">Provisioned a private S3 origin with Terraform, verified HTTPS through CloudFront, and scoped S3 access to the distribution using Origin Access Control and a bucket policy. I tore down the lab after testing and documented how to recreate it.</desc>
-                  <defs><marker id="dg-tf-n-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-                  <rect class="dg-box" x="143.5" y="0.5" width="96" height="34" rx="4" />
-                  <text x="191.5" y="22" text-anchor="middle">Terraform</text>
-                  <text class="dg-note" x="136" y="14" text-anchor="end">provisioned with</text>
-                  <text class="dg-note" x="136" y="29" text-anchor="end">Terraform</text>
-                  <path class="dg-line dg-dash" d="M228,35 V245" />
-                  <path class="dg-line dg-dash" d="M228,125 H153" marker-end="url(#dg-tf-n-a)" />
-                  <path class="dg-line dg-dash" d="M228,180 H143" marker-end="url(#dg-tf-n-a)" />
-                  <path class="dg-line dg-dash" d="M228,245 H153" marker-end="url(#dg-tf-n-a)" />
-                  <rect class="dg-box" x="0.5" y="50" width="150" height="30" rx="4" />
-                  <text x="75.5" y="70" text-anchor="middle">visitor</text>
-                  <path class="dg-line" d="M75.5,80 V108" marker-end="url(#dg-tf-n-a)" />
-                  <text class="dg-note" x="84" y="98">HTTPS</text>
-                  <rect class="dg-box" x="0.5" y="110" width="150" height="30" rx="4" />
-                  <text x="75.5" y="130" text-anchor="middle">CloudFront</text>
-                  <path class="dg-line" d="M75.5,140 V160" />
-                  <rect class="dg-box" x="10.5" y="160" width="130" height="40" rx="20" />
-                  <text class="dg-note" x="75.5" y="176" text-anchor="middle">Origin Access</text>
-                  <text class="dg-note" x="75.5" y="191" text-anchor="middle">Control (OAC)</text>
-                  <path class="dg-line" d="M75.5,200 V228" marker-end="url(#dg-tf-n-a)" />
-                  <text class="dg-note" x="84" y="218">access via OAC</text>
-                  <rect class="dg-box" x="0.5" y="230" width="150" height="30" rx="4" />
-                  <text x="75.5" y="250" text-anchor="middle">private S3 bucket</text>
-                  <path class="dg-rule" d="M0,276.5 H240" />
-                  <text class="dg-note" x="0" y="294">deploy and teardown</text>
-                  <text class="dg-note" x="0" y="309">scripted and documented</text>
-                </svg></div></section>
+        <section class="cs" aria-labelledby="cs-0"><h2 class="label" id="cs-0">The problem</h2><p>A static site in S3 is often published by making the bucket public. This lab does the opposite. The bucket blocks public access, the site still loads over HTTPS, and the whole setup can be deleted and rebuilt from code.</p></section>
+        <section class="cs" aria-labelledby="cs-1"><h2 class="label" id="cs-1">Architecture</h2><p class="flow">visitor → HTTPS → CloudFront → Origin Access Control → private S3 bucket</p><p>Terraform creates all of it: the bucket, the page, the distribution and the policy that connects them.</p></section>
+        <section class="cs" aria-labelledby="cs-2"><h2 class="label" id="cs-2">Decisions and controls</h2><ul><li><b>All four S3 public access blocks are on.</b> A later mistake in a policy or ACL can't expose the bucket by itself.</li><li><b>The policy names one distribution.</b> CloudFront may read objects only for this distribution. Without that condition, the policy would trust the CloudFront service as a whole.</li><li><b>Read only.</b> The policy grants <code>s3:GetObject</code> and nothing else. CloudFront accepts only GET and HEAD, and redirects HTTP to HTTPS.</li><li><b>A random suffix on the bucket name.</b> Bucket names are global, so this lets the lab be rebuilt without a clash.</li></ul></section>
+        <section class="cs" aria-labelledby="cs-3"><h2 class="label" id="cs-3">The bucket policy</h2><pre><code>Sid       = "AllowCloudFrontRead"
+Effect    = "Allow"
+Principal = { Service = "cloudfront.amazonaws.com" }
+Action    = "s3:GetObject"
+Resource  = "${aws_s3_bucket.site.arn}/*"
+Condition = {
+  StringEquals = {
+    "AWS:SourceArn" = aws_cloudfront_distribution.site.arn
+  }
+}</code></pre><p class="src">From <code>main.tf</code></p></section>
+        <section class="cs" aria-labelledby="cs-4"><h2 class="label" id="cs-4">Testing</h2><p>I reviewed the plan before applying it and checked the HTTPS response after deployment. The configuration still passes <code>terraform validate</code>. I tore the lab down after testing, so there is no live link.</p></section>
+        <figure class="shot"><img src="/assets/work/terraform.webp" srcset="/assets/work/terraform-600.webp 600w, /assets/work/terraform.webp 1280w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1280" height="800" decoding="async" loading="lazy" alt="Historical deployed static site showing homelab projects and a footer noting it was served from a private S3 bucket through CloudFront and provisioned with Terraform. The repository link is redacted." /><figcaption>The lab's page, served through CloudFront before I tore it down. The covered line was the repository link.</figcaption></figure>
+        <section class="cs" aria-labelledby="cs-6"><h2 class="label" id="cs-6">Limits</h2><p>This is a learning lab with one page. It uses CloudFront's default certificate, not a custom domain. It has no access logging, no web application firewall and no shared Terraform state. A production site would normally need all three.</p></section>
+        <section class="cs" aria-labelledby="cs-7"><h2 class="label" id="cs-7">Takeaway</h2><p>Keeping a bucket private takes several settings that do different jobs. The access blocks stop public exposure, Origin Access Control signs CloudFront's requests, and the policy decides which distribution is allowed.</p></section>
         <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>Terraform</li><li>S3</li><li>CloudFront</li><li>OAC</li></ul></section>
       </div>
       <nav class="pn" aria-label="More work">
@@ -144,7 +101,7 @@
     </article>
     <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
   </main>
-  <script src="/js/env/shell.js?v=2026122101"></script>
+  <script src="/js/env/shell.js?v=2026122102"></script>
 
 </body>
 </html>

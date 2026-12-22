@@ -10,6 +10,7 @@
    archive rows, education, the island's markup) and sets it in the new design. The only wording changes are in
    EDITS below, each one listed for Ammaar's approval in docs/env/COPY.md. The pages it writes are ordinary
    committed HTML: the site still has no build step, and nothing here ships (tools/ is never deployed). */
+import { CASES } from "./cases.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +18,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const CHECK = process.argv.includes("--check");
 const T = readFileSync(join(ROOT, "terminal.html"), "utf8");
-const V = "2026122101"; // cache version for the Environment's own files
+const V = "2026122102"; // cache version for the Environment's own files
 // Only approved photographs may have a public list. The test fixture stays in tools.
 const photoScript = existsSync(join(ROOT, "js/env/photos.js"))
   ? `  <script src="/js/env/photos.js?v=${V}"></script>\n` : "";
@@ -100,7 +101,8 @@ const DT = { DEGREE: "Degree", START: "Start", GRADUATION: "Graduation", CONFERR
 // ---------- shared page parts ----------
 const RESUME = "/assets/resume/Ammaar_Rehman_Resume.pdf";
 const CSP = must(/<meta http-equiv="Content-Security-Policy" content="[^"]*" \/>/, T, "csp")[0];
-function head({ title, desc, path, extra = "", noindex = false }) {
+const OG = { img: "og.jpg", alt: "A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." };
+function head({ title, desc, path, extra = "", noindex = false, og = OG, type = "profile" }) {
   // Discover the transition opt-in before a blocking script can delay the stylesheet.
   return `<!DOCTYPE html>
 <html lang="en">
@@ -113,14 +115,14 @@ function head({ title, desc, path, extra = "", noindex = false }) {
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0b0b0c" />
 ${noindex ? '  <meta name="robots" content="noindex" />\n' : `  <link rel="canonical" href="https://ammaarrehman.com${path}" />`}
-  <meta property="og:type" content="profile" />
+  <meta property="og:type" content="${type}" />
   <meta property="og:url" content="https://ammaarrehman.com${path}" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${desc}" />
-  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/${og.img}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta property="og:image:alt" content="${og.alt}" />
   <meta name="twitter:card" content="summary_large_image" />
 ${extra}  <link rel="stylesheet" href="/css/env.css?v=${V}" />
 ${path === "/" ? `  <link rel="stylesheet" href="/css/island.css?v=${V}" />\n` : ""}  <script src="/js/head.js?v=20261129"></script>
@@ -196,7 +198,10 @@ const SHORT = { oathx: "OathX", homelab: "Homelab", aws: "AWS", triage: "Triage"
 PROJECTS.forEach((p) => {
   const all = p.descs.map(strip).join(" ");
   LEDE[p.id].split(/(?<=[.?]) /).forEach((sentence) => { if (!all.includes(sentence)) throw new Error("lede is not the release's wording: " + p.id + ": " + sentence); });
-  p.lede = LEDE[p.id]; p.short = SHORT[p.id];
+  const c = p.c = CASES[p.slug];   // the case study's own words, where they replace the release's
+  p.lede = c.homeLede || LEDE[p.id]; p.short = SHORT[p.id];
+  if (c.path) p.path = c.path;
+  if (c.demoLabel) DEMOS[p.id].label = c.demoLabel;
 });
 // a project's demo as a figure: the video, its label (recorded or explanatory) and a Play/Pause button. Work and the case pages share it
 const demo = (d, cls = "") => `<figure class="wmedia${cls}"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/${d.name}.webp" width="1280" height="800" aria-label="${d.aria}"><source src="/assets/work/demos/${d.name}.webm" type="video/webm" /><source src="/assets/work/demos/${d.name}.mp4" type="video/mp4" /></video></div><figcaption><span>${d.label}</span><button class="wplay" type="button" aria-label="Pause ${d.what}" hidden><span>Pause</span></button></figcaption></figure>`;
@@ -212,14 +217,16 @@ const feature = (p) => {
 };
 const row = (p) => `<li id="${p.id}"><a href="/work/${p.slug}/" data-id="${p.id}"><span class="n">${p.n}</span><span class="t">${p.title}</span><span class="k">${p.kind}</span></a></li>`;
 const home = `${head({
-  title: "ammaar rehman",
-  desc: "Ammaar Rehman: cybersecurity and information systems. OathX, cloud infrastructure, a Raspberry Pi homelab, and pi's island.",
+  title: "ammaar rehman · cybersecurity and information systems",
+  desc: "Ammaar Rehman's portfolio: OathX, a Raspberry Pi homelab, a Terraform AWS lab and other security projects, with how each was built and tested.",
   path: "/",
   extra: `  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Ammaar Rehman",
+    "alternateName": "ammaar rehman",
+    "knowsAbout": ["Cybersecurity", "Cloud infrastructure", "Information systems"],
     "url": "https://ammaarrehman.com/",
     "image": "https://ammaarrehman.com/assets/headshot.jpg",
     "address": { "@type": "PostalAddress", "addressLocality": "Ellicott City", "addressRegion": "MD", "addressCountry": "US" },
@@ -311,12 +318,24 @@ function cap1(s) { return s[0].toUpperCase() + s.slice(1); }
 // ---------- a project page ----------
 function page(p, i) {
   const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
-  const lead = p.descs[0], more = p.descs.slice(1);
+  const c = p.c, lead = c.lede || p.descs[0];
   const [primaryLinks, shotLinks] = p.linkBlocks;
   const d = DEMOS[p.id]; // with a demo, the demo leads and the screenshot follows the notes (so it loads lazily)
   const img = `<img src="/${p.src}"${p.srcset ? ` srcset="${p.srcset.replace(/(^|,\s*)assets\//g, "$1/assets/")}" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))"` : ""} width="${p.w}" height="${p.h}" decoding="async" ${d ? 'loading="lazy"' : 'fetchpriority="high"'} alt="${p.alt}" />`;
-  const shot = `<figure class="shot">${img}${p.caption ? `<figcaption>${p.caption}${shotLinks ? ` <span class="case-links">${links(abs(shotLinks)).replace(/\n\s+/g, "")}</span>` : ""}</figcaption>` : ""}</figure>`;
-  return `${head({ title: `${p.title} · ammaar rehman`, desc: strip(lead).slice(0, 155).replace(/\s\S*$/, "") + "…", path: `/work/${p.slug}/` })}
+  const shot = `<figure class="shot">${img}${c.shotCap || p.caption ? `<figcaption>${c.shotCap || p.caption}${shotLinks ? ` <span class="case-links">${links(abs(shotLinks)).replace(/\n\s+/g, "")}</span>` : ""}</figcaption>` : ""}</figure>`;
+  const fig = (f, first) => `<figure class="shot"><img src="/${f.src}" width="${f.w}" height="${f.h}" decoding="async" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${f.alt}" /><figcaption>${f.cap}</figcaption></figure>`;
+  const pieces = {
+    versions: () => `<section class="versions" aria-labelledby="v-h"><h2 class="label" id="v-h">Versions</h2><dl>${p.versions.trim().replace(/\n\s+/g, "")}</dl></section>`,
+    demo: () => demo(d, " case-demo"), shot: () => shot,
+    diagram: () => `<section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram">${p.diagram.trim()}</div></section>`
+  };
+  const body = c.body.map((b, n) => typeof b === "string" ? pieces[b]() : b.fig ? fig(b.fig) : `<section class="cs" aria-labelledby="cs-${n}"><h2 class="label" id="cs-${n}">${b.h}</h2>${b.html}</section>`).join("\n        ");
+  const url = `https://ammaarrehman.com/work/${p.slug}/`, og = { img: `og-${p.slug}.jpg`, alt: c.ogAlt };
+  const ld = `  <script type="application/ld+json">
+  ${JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: p.title, description: c.desc, url, image: `https://ammaarrehman.com/img/env/${og.img}`, codeRepository: `https://github.com/ammaarrehman/${c.code}`, author: { "@type": "Person", name: "Ammaar Rehman", url: "https://ammaarrehman.com/" } })}
+  </script>
+`;
+  return `${head({ title: `${c.title} · ammaar rehman`, desc: c.desc, path: `/work/${p.slug}/`, og, type: "article", extra: ld })}
 <body class="case">
   <a class="skip" href="#main">Skip to content</a>
 ${room}
@@ -330,12 +349,9 @@ ${rail({ home: false })}
         <p class="lede">${lead}</p>
         ${primaryLinks ? `<p class="case-links">${links(primaryLinks).replace(/\n\s+/g, "")}</p>` : ""}
       </header>
-      ${d ? demo(d, " case-demo") : shot}
+      ${c.lead ? fig(c.lead.fig, true) : demo(d, " case-demo")}
       <div class="case-body">
-        ${p.versions ? `<section class="versions" aria-labelledby="v-h"><h2 class="label" id="v-h">Versions</h2><dl>${p.versions.trim().replace(/\n\s+/g, "")}</dl></section>` : ""}
-        ${more.map((n) => `<p class="note">${n}</p>`).join("")}
-        ${d ? shot : ""}
-        ${p.diagram ? `<section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram">${p.diagram.trim()}</div></section>` : ""}
+        ${body}
         <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul>${p.stack.map((s) => `<li>${s}</li>`).join("")}</ul></section>
       </div>
       <nav class="pn" aria-label="More work">

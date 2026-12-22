@@ -4,23 +4,26 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>trading-lab · ammaar rehman</title>
-  <meta name="description" content="Do popular trading strategies actually have an edge? Nine experiments: stock mean reversion, a crypto trend filter, Kalshi 15-minute markets, dual…" />
+  <title>trading-lab, nine strategies tested and rejected · ammaar rehman</title>
+  <meta name="description" content="Nine popular trading strategies tested against pass/fail rules written in advance. All nine were rejected before live trading." />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="canonical" href="https://ammaarrehman.com/work/trading-lab/" />
-  <meta property="og:type" content="profile" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://ammaarrehman.com/work/trading-lab/" />
-  <meta property="og:title" content="trading-lab · ammaar rehman" />
-  <meta property="og:description" content="Do popular trading strategies actually have an edge? Nine experiments: stock mean reversion, a crypto trend filter, Kalshi 15-minute markets, dual…" />
-  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:title" content="trading-lab, nine strategies tested and rejected · ammaar rehman" />
+  <meta property="og:description" content="Nine popular trading strategies tested against pass/fail rules written in advance. All nine were rejected before live trading." />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og-trading-lab.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta property="og:image:alt" content="trading-lab, nine strategies tested and nine rejected, above a chart of returns falling as trading costs rise." />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/css/env.css?v=2026122101" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"trading-lab","description":"Nine popular trading strategies tested against pass/fail rules written in advance. All nine were rejected before live trading.","url":"https://ammaarrehman.com/work/trading-lab/","image":"https://ammaarrehman.com/img/env/og-trading-lab.jpg","codeRepository":"https://github.com/ammaarrehman/trading-lab","author":{"@type":"Person","name":"Ammaar Rehman","url":"https://ammaarrehman.com/"}}
+  </script>
+  <link rel="stylesheet" href="/css/env.css?v=2026122102" />
   <script src="/js/head.js?v=20261129"></script>
-  <script src="/js/env/head.js?v=2026122101"></script>
+  <script src="/js/env/head.js?v=2026122102"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -67,56 +70,19 @@
       <header class="case-head">
         <p class="kicker wmeta"><span>05</span><span>Research · Done, research, python</span><span>2026</span></p>
         <h1 id="case-h">trading-lab</h1>
-        <p class="lede">Do popular trading strategies actually have an edge? Nine experiments: stock mean reversion, a crypto trend filter, Kalshi 15-minute markets, dual momentum, copying Congress, a holiday effect, a Kalshi model search, buying the close and selling the open, and a published trend-following allocation. Pass/fail rules committed to git before any results, backtests built to catch their own bugs, each judged by those rules. All nine were rejected before live trading.</p>
+        <p class="lede">Do popular trading strategies actually have an edge? Nine experiments, from stock mean reversion to copying Congress, each with pass/fail rules committed to git before its results existed. All nine were rejected before live trading.</p>
         <p class="case-links"><a data-gh="hide" data-repo="trading-lab">repo <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></p>
       </header>
       <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/trading-method.webp" width="1280" height="800" aria-label="An explanatory animation of trading-lab's method: each of the nine experiments has pass/fail rules committed to git before any results, a backtest built to catch its own bugs, and a verdict from those rules; all nine end rejected before live trading."><source src="/assets/work/demos/trading-method.webm" type="video/webm" /><source src="/assets/work/demos/trading-method.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the trading-lab animation" hidden><span>Pause</span></button></figcaption></figure>
       <div class="case-body">
-
-
-        <figure class="shot"><img src="/assets/work/trading-lab.webp" srcset="/assets/work/trading-lab-600.webp 600w, /assets/work/trading-lab.webp 1280w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1280" height="800" decoding="async" loading="lazy" alt="trading-lab's saved result for experiment 9, a trend-following allocation: four pre-registered checks pass, the 50 bp cost check fails, verdict REJECT" /></figure>
-        <section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram"><svg class="dg dg-wide" viewBox="0 0 400 162" role="img" aria-labelledby="dg-tl-w-t" aria-describedby="dg-tl-w-d">
-                  <title id="dg-tl-w-t">trading-lab: how each experiment was tested</title>
-                  <desc id="dg-tl-w-d">Nine experiments. Pass/fail rules committed to git before any results, backtests built to catch their own bugs, each judged by those rules. All nine were rejected before live trading.</desc>
-                  <defs><marker id="dg-tl-w-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-                  <text class="dg-note" x="0" y="11">nine experiments</text>
-                  <rect class="dg-box" x="0.5" y="24" width="117" height="72" rx="4" />
-                  <text x="59" y="42" text-anchor="middle">pass/fail rules</text>
-                  <text x="59" y="57" text-anchor="middle">committed to</text>
-                  <text x="59" y="72" text-anchor="middle">git before</text>
-                  <text x="59" y="87" text-anchor="middle">any results</text>
-                  <rect class="dg-box" x="141.5" y="24" width="117" height="72" rx="4" />
-                  <text x="200" y="50" text-anchor="middle">backtests built</text>
-                  <text x="200" y="65" text-anchor="middle">to catch their</text>
-                  <text x="200" y="80" text-anchor="middle">own bugs</text>
-                  <rect class="dg-box" x="282.5" y="24" width="117" height="72" rx="4" />
-                  <text x="341" y="57" text-anchor="middle">each judged by</text>
-                  <text x="341" y="72" text-anchor="middle">those rules</text>
-                  <path class="dg-line" d="M118,60 H139" marker-end="url(#dg-tl-w-a)" />
-                  <path class="dg-line" d="M259,60 H280" marker-end="url(#dg-tl-w-a)" />
-                  <path class="dg-line" d="M341,96 V124" marker-end="url(#dg-tl-w-a)" />
-                  <rect class="dg-box" x="0.5" y="126" width="399" height="34" rx="4" />
-                  <text x="200" y="147" text-anchor="middle">all nine rejected · $0 lost</text>
-                </svg>
-                <svg class="dg dg-narrow" viewBox="0 0 240 254" role="img" aria-labelledby="dg-tl-n-t" aria-describedby="dg-tl-n-d">
-                  <title id="dg-tl-n-t">trading-lab: how each experiment was tested</title>
-                  <desc id="dg-tl-n-d">Nine experiments. Pass/fail rules committed to git before any results, backtests built to catch their own bugs, each judged by those rules. All nine were rejected before live trading.</desc>
-                  <defs><marker id="dg-tl-n-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-                  <text class="dg-note" x="0" y="12">nine experiments</text>
-                  <rect class="dg-box" x="0.5" y="24" width="239" height="44" rx="4" />
-                  <text x="120" y="42" text-anchor="middle">pass/fail rules committed</text>
-                  <text x="120" y="58" text-anchor="middle">to git before any results</text>
-                  <rect class="dg-box" x="0.5" y="92" width="239" height="44" rx="4" />
-                  <text x="120" y="110" text-anchor="middle">backtests built to catch</text>
-                  <text x="120" y="126" text-anchor="middle">their own bugs</text>
-                  <rect class="dg-box" x="0.5" y="160" width="239" height="34" rx="4" />
-                  <text x="120" y="181" text-anchor="middle">each judged by those rules</text>
-                  <path class="dg-line" d="M120,68 V90" marker-end="url(#dg-tl-n-a)" />
-                  <path class="dg-line" d="M120,136 V158" marker-end="url(#dg-tl-n-a)" />
-                  <path class="dg-line" d="M120,194 V216" marker-end="url(#dg-tl-n-a)" />
-                  <rect class="dg-box" x="0.5" y="218" width="239" height="34" rx="4" />
-                  <text x="120" y="239" text-anchor="middle">all nine rejected · $0 lost</text>
-                </svg></div></section>
+        <section class="cs" aria-labelledby="cs-0"><h2 class="label" id="cs-0">The problem</h2><p>Plenty of trading strategies look profitable in a backtest. This project asks whether any popular ones still have an edge after costs, and whether one would be worth automating on an AI-agent brokerage account.</p></section>
+        <section class="cs" aria-labelledby="cs-1"><h2 class="label" id="cs-1">Method</h2><ol><li>Write the pass and fail rules.</li><li>Commit them to git.</li><li>Build the test and check it against itself.</li><li>Run it, and accept whatever the rules say.</li></ol><p>For all nine experiments, the rules were in git before the results existed. The commit history shows the order.</p></section>
+        <section class="cs" aria-labelledby="cs-2"><h2 class="label" id="cs-2">Decisions and controls</h2><ul><li><b>A test that tries to catch cheating.</b> The stock engine multiplies every price after a cutoff date by one million, then checks that no earlier decision changed. If future data had leaked in, it would.</li><li><b>No tuning after the fact.</b> A different moving average happened to beat holding Bitcoin. Switching to it afterwards would have defeated the point, so it stayed a footnote.</li><li><b>Real costs.</b> Each trading test charges for its trades, and several ideas that looked fine before costs failed after them.</li><li><b>No order access.</b> The project has no live trading code, and the AI tools I used never placed an order.</li></ul></section>
+        <section class="cs" aria-labelledby="cs-3"><h2 class="label" id="cs-3">Results</h2><p>All nine were rejected, and no money was traded.</p><ul><li>Buying short-term dips returned 54% when each buy and each sell cost 0.05%, and lost 41% when each cost 0.25%.</li><li>One prediction-market strategy won 92% of its trades and still lost money after fees.</li><li>The closest was a published trend rule. It cut the worst drop from 47% to 15% and passed four of five checks, but failed at higher costs.</li></ul></section>
+        <figure class="shot"><img src="/assets/work/trading-drawdown.webp" width="1440" height="608" decoding="async" loading="lazy" alt="Chart of drops from the previous peak, 2008 to 2026. The trend rule's worst drop was 15 percent, against 47 percent for the same five funds held" /><figcaption>Experiment 9, the closest to passing. It lost less in bad years, earned less than half of SPY's yearly return, and was still rejected.</figcaption></figure>
+        <figure class="shot"><img src="/assets/work/trading-lab.webp" srcset="/assets/work/trading-lab-600.webp 600w, /assets/work/trading-lab.webp 1280w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="1280" height="800" decoding="async" loading="lazy" alt="trading-lab's saved result for experiment 9, a trend-following allocation: four pre-registered checks pass, the 50 bp cost check fails, verdict REJECT" /><figcaption>The recorded result for experiment 9. One failed check is enough to reject it.</figcaption></figure>
+        <section class="cs" aria-labelledby="cs-6"><h2 class="label" id="cs-6">Limits</h2><p>These are historical tests using free data. The first test's stock list was today's large companies, which flatters the result, and it failed anyway. One early run was invalid because of a parsing error. I deleted its output unread, fixed the parser and ran it again. This is research, not investment advice.</p></section>
+        <section class="cs" aria-labelledby="cs-7"><h2 class="label" id="cs-7">Takeaway</h2><p>Writing the pass and fail rules first is what makes a result believable. Guardrails need testing too. A later audit found that the list meant to block the brokerage's trading tools didn't match their real names. No order was ever placed through them, and I disconnected the connector.</p></section>
         <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>Python</li><li>pre-registration</li><li>backtesting</li><li>self-tests</li></ul></section>
       </div>
       <nav class="pn" aria-label="More work">
@@ -126,7 +92,7 @@
     </article>
     <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
   </main>
-  <script src="/js/env/shell.js?v=2026122101"></script>
+  <script src="/js/env/shell.js?v=2026122102"></script>
 
 </body>
 </html>

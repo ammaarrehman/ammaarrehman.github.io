@@ -4,23 +4,26 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://lab.ammaarrehman.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Raspberry Pi Infrastructure Homelab · ammaar rehman</title>
-  <meta name="description" content="Configured AdGuard Home, recursive Unbound with DNSSEC validation, and Tailscale for remote administration. I previously built and tested two-node DNS…" />
+  <title>Raspberry Pi homelab, DNS with AdGuard and Unbound · ammaar rehman</title>
+  <meta name="description" content="A Raspberry Pi 5 set up for filtered, recursive DNS with DNSSEC validation, and Rack Panel, the status display built to check it." />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="canonical" href="https://ammaarrehman.com/work/homelab/" />
-  <meta property="og:type" content="profile" />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://ammaarrehman.com/work/homelab/" />
-  <meta property="og:title" content="Raspberry Pi Infrastructure Homelab · ammaar rehman" />
-  <meta property="og:description" content="Configured AdGuard Home, recursive Unbound with DNSSEC validation, and Tailscale for remote administration. I previously built and tested two-node DNS…" />
-  <meta property="og:image" content="https://ammaarrehman.com/img/env/og.jpg" />
+  <meta property="og:title" content="Raspberry Pi homelab, DNS with AdGuard and Unbound · ammaar rehman" />
+  <meta property="og:description" content="A Raspberry Pi 5 set up for filtered, recursive DNS with DNSSEC validation, and Rack Panel, the status display built to check it." />
+  <meta property="og:image" content="https://ammaarrehman.com/img/env/og-homelab.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A desk at night beside a rainy window: a homelab rack, a monitor showing pi's island, a laptop at a terminal, and the name ammaar rehman." />
+  <meta property="og:image:alt" content="Raspberry Pi homelab, above the Rack Panel status display showing the DNS path and system readings." />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/css/env.css?v=2026122101" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Raspberry Pi Infrastructure Homelab","description":"A Raspberry Pi 5 set up for filtered, recursive DNS with DNSSEC validation, and Rack Panel, the status display built to check it.","url":"https://ammaarrehman.com/work/homelab/","image":"https://ammaarrehman.com/img/env/og-homelab.jpg","codeRepository":"https://github.com/ammaarrehman/homelab","author":{"@type":"Person","name":"Ammaar Rehman","url":"https://ammaarrehman.com/"}}
+  </script>
+  <link rel="stylesheet" href="/css/env.css?v=2026122102" />
   <script src="/js/head.js?v=20261129"></script>
-  <script src="/js/env/head.js?v=2026122101"></script>
+  <script src="/js/env/head.js?v=2026122102"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -63,79 +66,25 @@
   </aside>
   <main id="main" tabindex="-1">
     <article class="panel case-page" aria-labelledby="case-h">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/#projects"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Work</a><span class="path">homelab/ha-dns</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/#projects"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Work</a><span class="path">homelab</span></nav>
       <header class="case-head">
         <p class="kicker wmeta"><span>02</span><span>Infrastructure</span><span>2026</span></p>
         <h1 id="case-h">Raspberry Pi Infrastructure Homelab</h1>
-        <p class="lede">Configured AdGuard Home, recursive Unbound with DNSSEC validation, and Tailscale for remote administration. I previously built and tested two-node DNS redundancy using keepalived, VRRP, and configuration sync. The secondary Pi is offline for repurposing. I built Rack Panel, a loopback-only Python dashboard with NVMe SMART reporting and DNS probes. The earlier setup used Prometheus and Grafana for host and container metrics.</p>
+        <p class="lede">A single Raspberry Pi 5 set up for filtered, recursive DNS with DNSSEC validation, and Rack Panel, the display I built to show whether it is working. An earlier version ran DNS on two nodes with tested failover.</p>
         <p class="case-links"><a data-gh="hide" data-repo="homelab">homelab repo <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a data-gh="hide" data-repo="homelab/tree/main/ha-dns">DNS failover notes <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a data-gh="hide" data-repo="homelab/tree/main/dashboard">Rack Panel <svg class="ic ic-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></p>
       </header>
-      <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/homelab-ha-dns.webp" width="1280" height="800" aria-label="An explanatory animation of homelab v1 high-availability DNS: devices query one floating IP, keepalived moves it to the backup Raspberry Pi when the node stops answering, and back when it returns."><source src="/assets/work/demos/homelab-ha-dns.webm" type="video/webm" /><source src="/assets/work/demos/homelab-ha-dns.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation, not a recording</span><button class="wplay" type="button" aria-label="Pause the DNS failover animation" hidden><span>Pause</span></button></figcaption></figure>
+      <figure class="shot"><img src="/assets/work/rack-panel.webp" width="1280" height="400" decoding="async" fetchpriority="high" alt="Rack Panel on a 1280 by 400 display: all checks passing, processor, temperature, memory and network readings, and the DNS path from clients through AdGuard and Unbound to the root servers" /><figcaption>Rack Panel on the Pi, 29 November 2026. The query count leaves out the panel's own test queries.</figcaption></figure>
       <div class="case-body">
-
-
-        <figure class="shot"><img src="/assets/work/ha-dns.webp" srcset="/assets/work/ha-dns-600.webp 600w, /assets/work/ha-dns.webp 982w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="982" height="614" decoding="async" loading="lazy" alt="A dig query to the homelab DNS returning six answers for google.com, with the server address redacted" /></figure>
-        <section class="diagram" aria-labelledby="dg-h"><h2 class="label" id="dg-h">How it fits together</h2><div class="work-diagram"><svg class="dg dg-wide" viewBox="0 0 400 250" role="img" aria-labelledby="dg-dns-w-t" aria-describedby="dg-dns-w-d">
-                  <title id="dg-dns-w-t">High-availability DNS, homelab v1, retired September 2026</title>
-                  <desc id="dg-dns-w-d">Two Raspberry Pi 5 nodes previously ran AdGuard Home behind a keepalived VRRP floating IP. I tested failover and failback with configuration sync. The secondary Pi is offline for repurposing.</desc>
-                  <defs><marker id="dg-dns-w-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-                  <text class="dg-note" x="0" y="11">Homelab v1 · retired September 2026</text>
-                  <rect class="dg-box" x="0.5" y="88" width="84" height="36" rx="4" />
-                  <text x="42.5" y="110" text-anchor="middle">my devices</text>
-                  <rect class="dg-box" x="110.5" y="82" width="112" height="48" rx="4" />
-                  <text x="166.5" y="102" text-anchor="middle">floating IP</text>
-                  <text class="dg-sub" x="166.5" y="119" text-anchor="middle">keepalived VRRP</text>
-                  <rect class="dg-box" x="250.5" y="24" width="149" height="58" rx="4" />
-                  <text x="325" y="43" text-anchor="middle">Raspberry Pi 5 /</text>
-                  <text x="325" y="58" text-anchor="middle">AdGuard Home</text>
-                  <text class="dg-sub" x="325" y="74" text-anchor="middle">node</text>
-                  <rect class="dg-box" x="250.5" y="140" width="149" height="58" rx="4" />
-                  <text x="325" y="159" text-anchor="middle">Raspberry Pi 5 /</text>
-                  <text x="325" y="174" text-anchor="middle">AdGuard Home</text>
-                  <text class="dg-sub" x="325" y="190" text-anchor="middle">backup node</text>
-                  <path class="dg-line" d="M85,106 H108" marker-end="url(#dg-dns-w-a)" />
-                  <path class="dg-line" d="M223,106 H236 V53 H248" marker-end="url(#dg-dns-w-a)" />
-                  <path class="dg-line dg-dash" d="M166.5,130 V169 H248" marker-end="url(#dg-dns-w-a)" />
-                  <text class="dg-note" x="159" y="153" text-anchor="end">IP moves on failure</text>
-                  <path class="dg-line" d="M325,82 V140" />
-                  <rect class="dg-mask" x="282" y="94" width="86" height="34" />
-                  <text class="dg-note" x="325" y="108" text-anchor="middle">config sync</text>
-                  <text class="dg-note" x="325" y="122" text-anchor="middle">every 10 min</text>
-                  <text class="dg-note" x="399" y="216" text-anchor="end">failover and failback tested both ways</text>
-                  <path class="dg-rule" d="M0,226.5 H400" />
-                  <text class="dg-note" x="0" y="243">The secondary Pi is offline for repurposing.</text>
-                </svg>
-                <svg class="dg dg-narrow" viewBox="0 0 240 326" role="img" aria-labelledby="dg-dns-n-t" aria-describedby="dg-dns-n-d">
-                  <title id="dg-dns-n-t">High-availability DNS, homelab v1, retired September 2026</title>
-                  <desc id="dg-dns-n-d">Two Raspberry Pi 5 nodes previously ran AdGuard Home behind a keepalived VRRP floating IP. I tested failover and failback with configuration sync. The secondary Pi is offline for repurposing.</desc>
-                  <defs><marker id="dg-dns-n-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dg-tip" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-                  <text class="dg-note" x="0" y="12">Homelab v1 ·</text>
-                  <text class="dg-note" x="0" y="27">retired September 2026</text>
-                  <rect class="dg-box" x="0.5" y="44" width="82" height="40" rx="4" />
-                  <text x="41.5" y="68" text-anchor="middle">my devices</text>
-                  <rect class="dg-box" x="121.5" y="40" width="118" height="48" rx="4" />
-                  <text x="180.5" y="60" text-anchor="middle">floating IP</text>
-                  <text class="dg-sub" x="180.5" y="77" text-anchor="middle">keepalived VRRP</text>
-                  <rect class="dg-box" x="0.5" y="148" width="114" height="58" rx="4" />
-                  <text x="57.5" y="166" text-anchor="middle">Raspberry Pi 5</text>
-                  <text x="57.5" y="181" text-anchor="middle">/ AdGuard Home</text>
-                  <text class="dg-sub" x="57.5" y="198" text-anchor="middle">node</text>
-                  <rect class="dg-box" x="125.5" y="148" width="114" height="58" rx="4" />
-                  <text x="182.5" y="166" text-anchor="middle">Raspberry Pi 5</text>
-                  <text x="182.5" y="181" text-anchor="middle">/ AdGuard Home</text>
-                  <text class="dg-sub" x="182.5" y="198" text-anchor="middle">backup node</text>
-                  <path class="dg-line" d="M83,64 H119" marker-end="url(#dg-dns-n-a)" />
-                  <path class="dg-line" d="M150,88 V106 H57.5 V146" marker-end="url(#dg-dns-n-a)" />
-                  <path class="dg-line dg-dash" d="M222,88 V146" marker-end="url(#dg-dns-n-a)" />
-                  <text class="dg-note" x="216" y="129" text-anchor="end">IP moves on failure</text>
-                  <path class="dg-line" d="M57.5,206 V218 H182.5 V206" />
-                  <text class="dg-note" x="120" y="236" text-anchor="middle">config sync every 10 min</text>
-                  <text class="dg-note" x="120" y="258" text-anchor="middle">failover and failback</text>
-                  <text class="dg-note" x="120" y="273" text-anchor="middle">tested both ways</text>
-                  <path class="dg-rule" d="M0,286.5 H240" />
-                  <text class="dg-note" x="0" y="303">The secondary Pi is offline</text>
-                  <text class="dg-note" x="0" y="318">for repurposing.</text>
-                </svg></div></section>
+        <section class="cs" aria-labelledby="cs-0"><h2 class="label" id="cs-0">The problem</h2><p>Most home networks send every DNS lookup to an outside resolver. This project runs that service locally instead. It filters requests, resolves names from the root servers down, rejects answers that fail DNSSEC checks, and includes a way to test each step.</p></section>
+        <section class="cs" aria-labelledby="cs-1"><h2 class="label" id="cs-1">Architecture</h2><p class="flow">my device → AdGuard Home → Unbound → root, TLD and authoritative servers</p><p>AdGuard Home filters requests and listens on the local network. Unbound does the recursive lookups and checks DNSSEC signatures. It listens only on the Pi itself, so the network reaches it only through the filter. I administer the Pi over SSH, and Tailscale reaches it from elsewhere with no router ports opened.</p></section>
+        <section class="cs" aria-labelledby="cs-2"><h2 class="label" id="cs-2">Decisions</h2><ul><li><b>From two nodes to one.</b> The rebuild is a single Pi on NVMe storage. There is no failover or configuration sync to maintain, and no redundancy either.</li><li><b>Finishing the resolver path.</b> The two-node version had Unbound installed, but its last documented setup still forwarded to a public resolver. The rebuild sends every upstream query to Unbound.</li><li><b>A small panel, not a stack.</b> The earlier version ran Prometheus, Grafana and Uptime Kuma. Rack Panel is one Python program and a few static files, fitted to a 1280 by 400 touchscreen.</li></ul></section>
+        <section class="cs" aria-labelledby="cs-3"><h2 class="label" id="cs-3">Security controls</h2><ul><li>Rack Panel listens only on the Pi's loopback address, checks the Host header and sends a strict content security policy.</li><li>It runs as its own unprivileged user and can't read the DNS log or AdGuard's configuration. A separate short-lived job reads those and passes on totals only.</li><li>Both run in a systemd sandbox with a read-only file system and capped memory.</li></ul></section>
+        <section class="cs" aria-labelledby="cs-4"><h2 class="label" id="cs-4">Testing</h2><ul><li>A fresh query sent through AdGuard raised Unbound's own query counter, which shows the forwarding is real.</li><li>A correctly signed domain came back marked as authenticated. A deliberately broken one was refused.</li><li>Rack Panel repeats those two DNSSEC checks every 15 seconds and shows a fault if either one changes. Its 11 automated tests cover history gaps, file handling and request checks.</li></ul></section>
+        <section class="cs" aria-labelledby="cs-5"><h2 class="label" id="cs-5">Limits</h2><p>DNS is set per device, so this covers only devices that are pointed at it. With one Pi, those devices lose DNS when it is offline. As of 29 November 2026, automated backup was not set up, and the panel says so.</p></section>
+        <section class="cs" aria-labelledby="cs-6"><h2 class="label" id="cs-6">Takeaway</h2><p>A healthy service is not proof that anything uses it. The June 2026 notes record Unbound healthy on both nodes while AdGuard still sent queries to a public resolver. The rebuild was checked end to end, with a fresh query that had to reach Unbound.</p></section>
+        <section class="cs" aria-labelledby="cs-7"><h2 class="label" id="cs-7">The earlier version, retired September 2026</h2><p>Two Pis shared a floating address. keepalived checked DNS every two seconds and moved the address when DNS stopped answering, not only when a node died. I tested failover and failback by stopping the service on the primary.</p></section>
+        <figure class="wmedia case-demo"><div class="wframe"><video muted loop playsinline controls preload="none" poster="/assets/work/demos/homelab-ha-dns.webp" width="1280" height="800" aria-label="An explanatory animation of homelab v1 high-availability DNS: devices query one floating IP, keepalived moves it to the backup Raspberry Pi when the node stops answering, and back when it returns."><source src="/assets/work/demos/homelab-ha-dns.webm" type="video/webm" /><source src="/assets/work/demos/homelab-ha-dns.mp4" type="video/mp4" /></video></div><figcaption><span>Explanatory animation of the earlier two-node version</span><button class="wplay" type="button" aria-label="Pause the DNS failover animation" hidden><span>Pause</span></button></figcaption></figure>
+        <figure class="shot"><img src="/assets/work/ha-dns.webp" srcset="/assets/work/ha-dns-600.webp 600w, /assets/work/ha-dns.webp 982w" sizes="(max-width: 900px) calc(100vw - 40px), min(1100px, calc(100vw - 380px))" width="982" height="614" decoding="async" loading="lazy" alt="A dig query to the homelab DNS returning six answers for google.com, with the server address redacted" /><figcaption>A lookup answered by the homelab's DNS on 29 June 2026, during the two-node version. The server address is covered.</figcaption></figure>
         <section class="stack" aria-labelledby="st-h"><h2 class="label" id="st-h">Stack</h2><ul><li>Linux</li><li>Unbound</li><li>AdGuard Home</li><li>VRRP</li><li>Python</li></ul></section>
       </div>
       <nav class="pn" aria-label="More work">
@@ -145,7 +94,7 @@
     </article>
     <footer class="foot"><span>ammaar rehman / <span data-year>2026</span></span><a href="/terminal">The original terminal</a><a href="/#projects">All work</a></footer>
   </main>
-  <script src="/js/env/shell.js?v=2026122101"></script>
+  <script src="/js/env/shell.js?v=2026122102"></script>
 
 </body>
 </html>

@@ -3,6 +3,8 @@ const files=read('tools/public-files.txt').trim().split(/\s+/),html=files.filter
 assert.equal(html.length,8)
 for(let n of files){assert.equal(hash(n),hash('.deploy/'+n),n);assert(!/^(?:docs|tools|collection|concepts|exploration|art|resume)\/|\.md$|\.env$/.test(n))}
 console.log(files.length,'package files match source')
+// trading-lab: the provable claim is rules before results, and two experiments ran more than once
+for(const n of files.filter(x=>/\.(html|js)$/.test(x)))assert(!/git before any data|on a single run|CI self-tests/.test(read(n)),n+' has the old trading-lab wording')
 const home=read('index.html'),term=read('terminal.html'),s=read('js/env/shell.js')
 let site='https://ammaarrehman.com/',pages=[]
 for(const n of html){
@@ -11,7 +13,8 @@ if(n!=='terminal.html'){
   const style=body.indexOf('href="/css/env.css?')
   assert(style>=0 && style<body.indexOf('<script src='),n+' must load the transition stylesheet before blocking scripts')
 }
-assert(body.includes('property="og:image" content="'+site+'img/env/og.jpg"'))
+const og=n.startsWith('work/')?'img/env/og-'+n.split('/')[1]+'.jpg':'img/env/og.jpg'
+assert(body.includes('property="og:image" content="'+site+og+'"') && files.includes(og),n+' sharing image')
 if(n==='404.html')assert(body.includes('name="robots" content="noindex"'))
 else{assert(body.includes('rel="canonical" href="'+site+path+'"'));assert(body.includes('property="og:url" content="'+site+path+'"'));if(n!=='terminal.html')pages.push(site+path)}
 for(let x of body.matchAll(/target="_blank"[^>]*>/g))if(!x[0].includes('noopener'))console.log('review target',n,x[0])
