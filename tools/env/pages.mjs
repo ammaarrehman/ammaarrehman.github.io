@@ -137,8 +137,8 @@ ${path === "/" ? `  <link rel="stylesheet" href="/css/island.css?v=${V}" />\n` :
 // the rail on wide screens, the menu sheet on phones: one nav, so the two can never disagree
 function rail({ home }) {
   const h = home ? "" : "/";
-  const name = home ? `<h1 class="id"><a href="#top" class="nm">ammaar rehman</a><span class="rl">Cybersecurity and information systems.</span></h1>`
-    : `<p class="id"><a href="/" class="nm">ammaar rehman</a><span class="rl">Cybersecurity and information systems.</span></p>`;
+  // not the h1: on phones the rail is the closed menu, so a heading here would be missing for screen readers
+  const name = `<p class="id"><a href="${home ? "#top" : "/"}" class="nm">ammaar rehman</a><span class="rl">Cybersecurity and information systems.</span></p>`;
   return `  <header class="mbar">
     <a href="${home ? "#top" : "/"}" class="nm">ammaar rehman</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="rail">Menu</button>
@@ -234,6 +234,7 @@ ${room}
 ${rail({ home: true })}
   <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-label="Introduction">
+      <h1 class="sr-only">ammaar rehman, cybersecurity and information systems</h1>
       <p class="intro">I build and secure systems, then document how they work: device accountability for nonprofits, a self-hosted DNS stack, cloud infrastructure written as code.</p>
       <div class="doors"><a href="#projects" data-work>Work ${arrow}</a><a href="/#island" data-door="island">pi's island ${arrow}</a><a href="/terminal" data-door="terminal">The terminal ${arrow}</a></div>
     </section>
