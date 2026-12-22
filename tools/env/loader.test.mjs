@@ -25,7 +25,7 @@ for (const scene of ["live","still","terminal"]) {
     const c = { document:{body,activeElement:door,documentElement:html,getElementById:()=>({}),
       querySelector:q=>q===".orb-hint"?hint:scene==="terminal"?door:null, querySelectorAll:()=>[door],
       createElement:()=>({dataset:{},remove(){this.removed=true;}}) },
-      body, html, focus:el=>{focus=el;}, room:scene==="live"?{enter(){},reset(){}}:null,
+      body, html, refreshMedia(){}, focus:el=>{focus=el;}, room:scene==="live"?{enter(){},reset(){}}:null,
       REDUCED:false,scrollY:0,innerHeight:900,veil:{classList:{add(){}}},location:{hash:""},
       performance:{now:()=>0},addEventListener(){},setTimeout(f,ms){timers.add(f);return f;},
       clearTimeout:f=>timers.delete(f), ENV_SAY:x=>messages.push(x) };

@@ -45,6 +45,70 @@ async function audit(name){
  await p.keyboard.press('Escape')
  await p.waitForFunction(()=>!document.querySelector('#oathx video').paused)
  })
+ await test('only one eligible Work demo loads and advances',async p=>{
+   const requests=[]
+   p.on('request',r=>{if(/\.(webm|mp4)(\?|$)/.test(r.url()))requests.push(r.url())})
+   await p.goto(BASE+'/?scene=still')
+   const center=id=>p.locator('#'+id+' video').evaluate(v=>v.scrollIntoView({block:'center',behavior:'instant'}))
+   const playing=id=>p.waitForFunction(id=>{
+     const active=Array.from(document.querySelectorAll('video')).filter(v=>!v.paused)
+     return active.length===1 && active[0].closest('article').id===id && active[0].currentTime>0
+   },id)
+   // WebKit can report queued frames in totalVideoFrames seconds after pause.
+   // Count frames handed to the compositor and check the media clock separately.
+   await p.locator('video').evaluateAll(list=>list.forEach(v=>{
+     v.presented=0
+     v.requestVideoFrameCallback?.(function count(){v.presented++;v.requestVideoFrameCallback(count)})
+   }))
+   const snapshot=()=>p.locator('video').evaluateAll(list=>list.map(v=>[v.paused,v.currentTime,v.presented,v.webkitDecodedFrameCount]))
+   await center('homelab')
+   await playing('homelab')
+   assert(requests.length && requests.every(url=>url.includes('/homelab-ha-dns.')),requests.join(', '))
+   // OathX's button is visible above the centered row. Explicit Play takes over.
+   await p.locator('#oathx .wplay').press('Enter')
+   await playing('oathx')
+   await p.waitForTimeout(400)
+   const first=await snapshot()
+   await p.waitForTimeout(800)
+   const next=await snapshot()
+   assert(next[0][1]>first[0][1])
+   assert.deepEqual(first.slice(1),next.slice(1))
+   await p.click('.set-btn')
+   await p.waitForTimeout(400)
+   const paused=await snapshot()
+   assert(paused.every(v=>v[0]))
+   await p.waitForTimeout(600)
+   assert.deepEqual(await snapshot(),paused)
+   await p.keyboard.press('Escape')
+   await playing('oathx')
+   await center('trading')
+   await playing('trading')
+   await center('homelab')
+   await playing('homelab')
+ })
+ await test('skipping Work does not start downloads',async p=>{
+   const requests=[]
+   p.on('request',r=>{if(/\.(webm|mp4)(\?|$)/.test(r.url()))requests.push(r.url())})
+   await p.goto(BASE+'/?scene=still')
+   await p.evaluate(()=>document.querySelector('#contact').scrollIntoView({behavior:'smooth'}))
+   await p.waitForFunction(()=>document.querySelector('#contact').getBoundingClientRect().top<innerHeight)
+   await p.waitForTimeout(500)
+   assert.deepEqual(requests,[])
+ })
+ await test('demos suspend during island loading and recover on failure',async p=>{
+   let release
+   const hold=new Promise(resolve=>{release=resolve})
+   await p.route('**/js/world.js*',async r=>{await hold;await r.abort()})
+   await p.goto(BASE+'/?scene=still#oathx')
+   const playing=()=>p.waitForFunction(()=>!document.querySelector('#oathx video').paused && document.querySelector('#oathx video').currentTime>0)
+   await playing()
+   try{
+     await p.locator('.rail [data-door=island]').press('Enter')
+     await p.waitForSelector('.rail [data-door=island][aria-busy=true]')
+     assert(await p.locator('video').evaluateAll(list=>list.every(v=>v.paused)))
+   }finally{release()}
+   await playing()
+ })
  for(const kind of ['island','menu'])await test('suspension under '+kind,async p=>{
  await p.goto(BASE+'/?scene=still#oathx')
  await p.waitForFunction(()=>document.querySelector('#oathx video').currentTime>0)

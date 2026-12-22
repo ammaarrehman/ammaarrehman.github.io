@@ -20,14 +20,14 @@ function player(reduced = false) {
     play() { this.plays++; this.paused = false; this.fire("play"); return Promise.resolve(); },
     pause() { this.paused = true; this.fire("pause"); } };
   const flags = new Set(), document = events(), motion = events(), page = events(), setPop = { hidden: true };
-  const context = { ...page, html: { classList: { contains: key => flags.has(key) } }, main: {}, setPop, document,
+  const context = { ...page, going: false, html: { classList: { contains: key => flags.has(key) } }, main: {}, setPop, document,
     motion, REDUCED: reduced, window: { IntersectionObserver: true }, $$: s => s === "source" ? sources : [video],
     say: msg => { button.message = msg; },
     MutationObserver: class { constructor(fn) { mutation = fn; } observe() {} },
     IntersectionObserver: class { constructor(fn) { intersection = fn; } observe() {} } };
   vm.runInNewContext(code, context);
   return { video, button, document, setPop, sources, flags, page, motion, mutation,
-    see: (...ratios) => intersection(ratios.map(q => ({ isIntersecting: q > 0, intersectionRatio: q }))) };
+    see: (...ratios) => intersection(ratios.map(q => ({ target: video, isIntersecting: q > 0, intersectionRatio: q }))) };
 }
 const { video, button, document, setPop, sources, flags, page, motion, mutation, see } = player();
 see(.01); see(.349); assert.equal(video.plays, 0);
@@ -42,6 +42,9 @@ setPop.hidden = false; mutation(); assert(video.paused);
 setPop.hidden = true; mutation(); assert(!video.paused);
 document.fire("island:opening"); assert(video.paused);
 document.fire("island:closed"); assert(!video.paused);
+page.fire("pageswap"); assert(video.paused);
+flags.add("revealing"); page.fire("pageshow"); assert(video.paused);
+flags.delete("revealing"); mutation(); assert(!video.paused);
 video.networkState = 2; video.currentTime = 2.25;
 document.hidden = true; document.fire("visibilitychange");
 assert(video.paused && video.loads === 1 && sources.every(s => s.removed));

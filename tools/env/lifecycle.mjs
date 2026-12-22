@@ -33,6 +33,22 @@ export async function lifecycle(test, BASE) {
  await p.evaluate(()=>ENV_SET('scene','live'));await p.waitForSelector('.env.is-live')
  assert(await p.evaluate(()=>document.querySelectorAll('#env canvas').length===1&&__room.debug.R.getContext()!==glAudit))
  })
+ await test('Work limits background rendering while keeping the room live',async p=>{
+   await p.goto(BASE+'/?scene=live')
+   await p.waitForSelector('.env.is-live')
+   await p.click('.rail [data-work]')
+   await p.waitForFunction(()=>document.querySelector('#oathx video').currentTime>.5)
+   const rate=await p.evaluate(async()=>{
+     const r=__room.debug.R,render=r.render
+     let frames=0
+     r.render=function(...args){if(!r.getRenderTarget())frames++;return render.apply(this,args)}
+     const start=performance.now()
+     await new Promise(resolve=>setTimeout(resolve,1500))
+     r.render=render
+     return frames*1000/(performance.now()-start)
+   })
+   assert(rate>0 && rate<=11,'Work background frames per second: '+rate)
+ })
  await test('hidden startup waits for visibility before importing the room',async(p,hidden)=>{
    const rooms=[]
    p.on('request',r=>{if(new URL(r.url()).pathname==='/js/env/room.js')rooms.push(r.url())})

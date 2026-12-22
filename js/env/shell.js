@@ -7,7 +7,7 @@
   var html = document.documentElement, body = document.body, HOME = body.classList.contains("home");
   var motion = matchMedia("(prefers-reduced-motion: reduce)"), REDUCED = motion.matches;
   motion.addEventListener("change", function () { REDUCED = motion.matches; });
-  var V = "2026122008";
+  var V = "2026122202";
   var ARROW = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   var PREV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>', NEXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
   var store = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -234,17 +234,45 @@
   // Keep native controls and sources for no-script readers. With JS, arbitrate all
   // media through the same visibility rules, including overlays that don't scroll.
   var players = [], away = false, islandOpening = false;
+  var selected = null, preferred = null, settling = 0;
   function refreshMedia() {
-    var covered = away || document.hidden || islandOpening || main.inert ||
+    var covered = away || going || document.hidden || islandOpening || main.inert ||
       html.classList.contains("menu-open") || html.classList.contains("in-world") ||
-      html.classList.contains("entering") || (setPop && !setPop.hidden);
-    players.forEach(function (update) { update(covered); });
+      html.classList.contains("entering") || html.classList.contains("revealing") || (setPop && !setPop.hidden);
+    // Several rows can clear 35% together. Keep explicit Play until that row
+    // leaves view, otherwise choose the most visible preview (first on ties).
+    var next = null;
+    if (!covered) {
+      if (preferred && preferred.ratio >= .35) next = preferred;
+      else if (settling) next = selected && selected.ratio >= .35 ? selected : null;
+      else players.forEach(function (player) {
+        if (player.ratio >= .35 && (!next || player.ratio > next.ratio)) next = player;
+      });
+    }
+    // Stop the previous stream before requesting another, in either scroll direction.
+    selected = next;
+    players.forEach(function (player) { if (player !== next) player.update(true); });
+    if (next) next.update(false);
   }
+  // Don't fetch every row crossed during a jump to a later project. Intersection
+  // changes still pause playback immediately while scrolling.
+  function settleMedia() {
+    clearTimeout(settling);
+    settling = setTimeout(function () { settling = 0; refreshMedia(); }, 120);
+  }
+  var observer = "IntersectionObserver" in window && new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var player = players.find(function (item) { return item.video === entry.target; });
+      player.ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+      if (player === preferred && player.ratio < .35) preferred = null;
+    });
+    refreshMedia();
+  }, { threshold: [0, .35, .4, .5, .6, .7, .8, .9, 1] });
   $$(".wmedia video").forEach(function (v) {
-    if (!("IntersectionObserver" in window)) return;
+    if (!observer) return;
     var b = v.closest("figure").querySelector(".wplay");
     var what = b.getAttribute("aria-label").replace(/^Pause /, "");
-    var held = REDUCED, seen = false, failed = false, wanted = false, ticket = 0;
+    var held = REDUCED, failed = false, wanted = false, ticket = 0;
     var sourceErrors = new Set();
     var sources = $$("source", v), detached = false, resumeAt = 0;
     v.removeAttribute("controls"); b.hidden = false;
@@ -270,12 +298,12 @@
     }
     function update(covered) {
       if (failed) return;
-      if (covered || !seen || held) {
+      if (covered || held) {
         if (wanted) { ticket++; wanted = false; }
         if (!v.paused) v.pause();
         // pause() alone can leave a download running. Cancel incomplete hidden
         // streams. Keep fully buffered loops and deliberate pauses at their frame.
-        if ((covered || !seen) && !detached && v.networkState === v.NETWORK_LOADING) {
+        if (covered && !detached && v.networkState === v.NETWORK_LOADING) {
           resumeAt = v.currentTime || resumeAt;
           detached = true;
           sources.forEach(function (src) { src.remove(); });
@@ -298,7 +326,8 @@
         if (p) p.catch(function (err) { rejected(err, id); });
       } catch (err) { rejected(err, id); }
     }
-    players.push(update);
+    var player = { video: v, ratio: 0, update: update };
+    players.push(player);
     v.addEventListener("loadedmetadata", function () {
       if (resumeAt && !detached) { v.currentTime = resumeAt; resumeAt = 0; }
     });
@@ -319,19 +348,18 @@
       held = !v.paused;
       if (!held) {
         wanted = false;
-        if (!seen) v.scrollIntoView({ block: "center", behavior: "instant" });
+        preferred = player;
+        if (player.ratio < .35) v.scrollIntoView({ block: "center", behavior: "instant" });
       }
       refreshMedia();
     });
     motion.addEventListener("change", function () {
       if (motion.matches) { held = true; refreshMedia(); }
     });
-    new IntersectionObserver(function (entries) {
-      var last = entries[entries.length - 1];
-      seen = last.isIntersecting && last.intersectionRatio >= .35;
-      refreshMedia();
-    }, { threshold: [0, .35] }).observe(v);
+    observer.observe(v);
   });
+  if (players.length > 1) addEventListener("scroll", settleMedia, { passive: true });
+  addEventListener("pageswap", function () { away = true; refreshMedia(); });
   new MutationObserver(refreshMedia).observe(html, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", refreshMedia);
   document.addEventListener("island:opening", function () { islandOpening = true; refreshMedia(); });
@@ -418,8 +446,9 @@
   function enter(kind) {
     if (going) return;
     var flying = !REDUCED && room && scrollY < innerHeight * .6;
+    // The loader can spend seconds fetching the game before island:opening.
+    going = true; refreshMedia();
     if (kind === "terminal") {
-      going = true;
       if (!flying) { location.href = "/terminal"; return; }
       veil.className = "veil terminal"; veil.innerHTML = "<p>ammaar@rehman ~ %</p>";
       room.enter("terminal"); html.classList.add("entering");
@@ -428,7 +457,6 @@
       return;
     }
     // the island lives in this page (js/world.js, the original game): load it during the flight, then hand over
-    going = true;
     var opener = document.activeElement;
     function failed() {
       reset();
@@ -450,7 +478,7 @@
       }, wait);
     });
   }
-  function reset() { going = false; veil.className = "veil"; html.classList.remove("entering"); if (room && room.reset) room.reset(); }
+  function reset() { going = false; veil.className = "veil"; html.classList.remove("entering"); if (room && room.reset) room.reset(); refreshMedia(); }
   window.enterDoor = enter;
   // the island takes over the page: once it is open, lift the veil and put the camera back behind it
   new MutationObserver(function () { if (html.classList.contains("in-world") && going) setTimeout(reset, 700); })

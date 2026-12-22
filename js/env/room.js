@@ -664,6 +664,8 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
 
   // ---------------- loop ----------------
   let raf = 0, running = false, last = performance.now(), acc = 0, n = 0, slow = 0, blinkT = 0, frameNo = 0, carT = 9, car = null, time = STILL ? 7.6 : 0, ready = false;
+  const demos = Array.from(document.querySelectorAll(".wmedia video"));
+  let lastDraw = 0;
   // nothing to draw while the tab is hidden or pi's island covers the page
   const vis = () => !document.hidden && !signal.aborted && !html.classList.contains("in-world") && !html.classList.contains("menu-open");
   function wake() { if (!running && vis()) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
@@ -672,11 +674,17 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
   }
   function loop(now) {
     if (!vis()) { running = false; return; }
-    const dt = Math.min(.05, (now - last) / 1000); last = now; frameNo++;
-    if (!CALM) time += dt;
-    // Fewer frames are enough behind the sections.
-    const covered = !fly && scrollY > H * 1.25;
-    if (covered && frameNo % 3) { raf = requestAnimationFrame(frame); return; }
+    const interval = Math.min(.05, (now - last) / 1000); last = now; frameNo++;
+    if (!CALM) time += interval;
+    // Behind the Work panel a single decoder can double the browser's
+    // callback rate. Budget the blurred room by time while a demo plays.
+    const preview = !CALM && !fly && scrollY > H * .9 && demos.some(v => !v.paused);
+    // Allow 1 ms for timestamp rounding at the 10 fps boundary.
+    const skip = preview ? now - lastDraw < 100 - 1 : !fly && scrollY > H * 1.25 && frameNo % 3;
+    if (skip) { raf = requestAnimationFrame(frame); return; }
+    // Animate by elapsed time. Intentional skips are not slow frames for the governor.
+    const dt = preview && lastDraw ? Math.min(.15, (now - lastDraw) / 1000) : interval;
+    lastDraw = now;
     const ek = 1 - Math.exp(-dt * 1.6);
     st.day += (tgt.day - st.day) * ek; st.rain = CALM ? tgt.rain : st.rain + (tgt.rain - st.rain) * ek; st.lamp += (tgt.lamp - st.lamp) * (1 - Math.exp(-dt * 9));
     hoverK.island += (((door === "island" || (fly && fly.kind === "island")) ? 1.22 + (fly ? fly.glow * .35 : 0) : 1) - hoverK.island) * (1 - Math.exp(-dt * 8));
@@ -694,12 +702,12 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
     carLight.shadow.autoUpdate = !!car;
     // traffic on the switch: only the link lights flicker
     blinkT += dt; if (blinkT > .11 && !STILL) { blinkT = 0; LEDS.forEach((l, i) => l[3] && Math.random() < .3 && leds.setColorAt(i, ledCol(l[2], Math.random() > .3))); leds.instanceColor.needsUpdate = true; }
-    if (frameNo % 3 === 0 || STILL) drawLaptop(time);
+    if (preview || frameNo % 3 === 0 || STILL) drawLaptop(time);
     if (fly) comp.uniforms.fade.value = Math.max(0, (performance.now() - fly.t0 - 650) / 450);
     draw(sceneRT, sceneRT.texture);
     if (!ready) { ready = true; window.__envReady = true; window.__envReadyAt = performance.now(); el.classList.add("is-live"); html.classList.add("room-live"); }
     // governor: if frames run long for a while, render fewer pixels
-    acc += dt; n++; if (acc > 1) { if (acc / n > .022 && dprCap > .8) { if (++slow > 1) { dprCap = Math.max(.75, dprCap - .25); size(); slow = 0; } } else slow = 0; acc = 0; n = 0; }
+    acc += interval; n++; if (acc > 1) { if (acc / n > .022 && dprCap > .8) { if (++slow > 1) { dprCap = Math.max(.75, dprCap - .25); size(); slow = 0; } } else slow = 0; acc = 0; n = 0; }
     if (CALM && !fly && Math.abs(tgt.day - st.day) < .002 && Math.abs(tgt.lamp - st.lamp) < .002 && Math.abs(tprog - prog) < .002) { running = false; return; }
     raf = requestAnimationFrame(frame);
   }

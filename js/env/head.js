@@ -10,6 +10,14 @@
    ?time=, ?rain= and ?scene= in the URL preview a setting without saving it. */
 (function () {
   var d = document.documentElement, q = location.search;
+  // A navigation can start its crossfade before the footer script loads.
+  // The same class observer that suspends media for overlays handles both edges.
+  addEventListener("pagereveal", function (e) {
+    if (!e.viewTransition) return;
+    d.classList.add("revealing");
+    function done() { d.classList.remove("revealing"); }
+    e.viewTransition.finished.then(done, done);
+  });
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   var arg = function (k) { var m = new RegExp("[?&]" + k + "=([a-z]+)").exec(q); return m && m[1]; };
   var mm = function (s) { return !!(window.matchMedia && matchMedia(s).matches); };
