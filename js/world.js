@@ -6352,6 +6352,7 @@
     nearId = id; if (id) { nearT = performance.now(); announce(nb.name + ", " + nb.sec + ". Press E to read."); }
   }
   function tag(text, sx, sy, key) {
+    if (cardEl && !cardEl.hidden && cardEl.classList.contains("w-card-stay")) return;   // the welcome card is see-through: no labels behind it
     ctx.font = (key ? "700 12px " : "400 12px ") + "'Cascadia Mono', monospace";
     var w = ctx.measureText(text).width + (key ? 12 : 16), h = key ? 20 : 24;
     if (key) promptRect = [sx - w / 2 - 6, sy - h - 6, w + 12, h + 12];
