@@ -38,6 +38,8 @@ export async function lifecycle(test, BASE) {
    await p.waitForSelector('.env.is-live')
    await p.click('.rail [data-work]')
    await p.waitForFunction(()=>document.querySelector('#oathx video').currentTime>.5)
+   // Allow both the camera and the gradual return to idle to finish.
+   await p.waitForTimeout(3500)
    const rate=await p.evaluate(async()=>{
      const r=__room.debug.R,render=r.render
      let frames=0
@@ -48,6 +50,26 @@ export async function lifecycle(test, BASE) {
      return frames*1000/(performance.now()-start)
    })
    assert(rate>0 && rate<=11,'Work background frames per second: '+rate)
+   // Even a single move must restore every available animation frame while
+   // the camera catches up. Count final passes separately from page callbacks.
+   await p.mouse.move(920,410)
+   const active=await p.evaluate(async()=>{
+     const {R,cam}=__room.debug,render=R.render,initial=cam.position.x
+     let frames=0,ticks=0
+     R.render=function(...args){if(!R.getRenderTarget())frames++;return render.apply(this,args)}
+     try{
+       const start=performance.now()
+       await new Promise(resolve=>requestAnimationFrame(function tick(t){
+         ticks++
+         if(t-start<650)requestAnimationFrame(tick);else resolve()
+       }))
+       return {frames,ticks,change:Math.abs(cam.position.x-initial),
+         playing:[...document.querySelectorAll('video')].filter(v=>!v.paused).length}
+     }finally{R.render=render}
+   })
+   assert(active.ticks>2 && active.frames>=active.ticks-1,JSON.stringify(active))
+   assert(active.change>.005,JSON.stringify(active))
+   assert.equal(active.playing,1)
  })
  await test('hidden startup waits for visibility before importing the room',async(p,hidden)=>{
    const rooms=[]

@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const CHECK = process.argv.includes("--check");
 const T = readFileSync(join(ROOT, "terminal.html"), "utf8");
-const V = "2026122203"; // cache version for the Environment's own files
+const V = "2026122204"; // cache version for the Environment's own files
 // Only approved photographs may have a public list. The test fixture stays in tools.
 const photoScript = existsSync(join(ROOT, "js/env/photos.js"))
   ? `  <script src="/js/env/photos.js?v=${V}"></script>\n` : "";

@@ -638,8 +638,12 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
     if (d && x !== undefined) { tip.style.left = x + "px"; tip.style.top = y + 24 + "px"; }
   }
   const blocked = (e) => e.target !== cv || html.classList.contains("menu-open") || fly || scrollY > H * .5;
+  function aim(e) {
+    tx = (e.clientX / W - .5) * 2; ty = (e.clientY / H - .5) * 2;
+    lastInput = performance.now(); wake();
+  }
   function onMove(e) {
-    tx = (e.clientX / W - .5) * 2; ty = (e.clientY / H - .5) * 2; wake();
+    aim(e);
     if (e.pointerType === "touch") return;
     if (blocked(e)) { setDoor(null); return; }
     setDoor(pick(e.clientX, e.clientY), e.clientX, e.clientY);
@@ -659,21 +663,36 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
   }
   addEventListener("pointermove", onMove, { passive: true, signal }); cv.addEventListener("click", onClick);
   el.style.pointerEvents = "auto"; // the canvas takes clicks only while the room is live
-  cv.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") { tx = (e.clientX / W - .5) * 2; ty = (e.clientY / H - .5) * 2; } });
+  cv.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") aim(e); }, { passive: true, signal });
 
 
   // ---------------- loop ----------------
   let raf = 0, running = false, last = performance.now(), acc = 0, n = 0, slow = 0, blinkT = 0, frameNo = 0, carT = 9, car = null, time = STILL ? 7.6 : 0, ready = false;
   const demos = Array.from(document.querySelectorAll(".wmedia video"));
-  const demoInterval = 100;
-  let lastDraw = 0, scrollingUntil = 0;
-  // On a 120 Hz display, drawing the full room on every scroll frame can
-  // starve the compositor. Keep the camera moving independently of playback.
+  const demoInterval = 100; // milliseconds between draws for an idle video backdrop
+  let lastDraw = 0, lastScroll = -Infinity, lastInput = -Infinity, lastMotion = -Infinity;
   function roomInterval(now) {
     if (CALM || fly) return 0;
-    if (now < scrollingUntil) return 1000 / (scrollY > H * 1.25 ? 30 : 60);
-    // Only use the quiet 10 fps backdrop once scrolling has settled.
-    return scrollY > H * .9 && demos.some(v => !v.paused) ? demoInterval : 0;
+    // Bridge short gaps between input events, then follow the actual easing.
+    // A single pointer event can move the camera for several seconds.
+    const interacting = now - lastInput < 160 || Math.abs(tx - px) > .002 || Math.abs(ty - py) > .002 ||
+      Math.abs(tgt.day - st.day) > .002 || Math.abs(tgt.rain - st.rain) > .002 || Math.abs(tgt.lamp - st.lamp) > .002;
+    const moving = interacting || Math.abs(tprog - prog) > .002;
+    if (moving) lastMotion = now;
+
+    // Leave headroom for compositing while scrolling. A new pointer gesture
+    // interrupts the momentum guard after a 40 ms gap in wheel/scroll events.
+    const sinceScroll = now - lastScroll;
+    if (sinceScroll < 340 && (sinceScroll < 40 || lastInput <= lastScroll)) {
+      return 1000 / (interacting || scrollY <= H * 1.25 ? 60 : 30);
+    }
+    if (moving) return 0;
+    if (scrollY > H * .9 && demos.some(v => !v.paused)) {
+      // Ease into the idle interval over 750 ms. Input bypasses it immediately.
+      return demoInterval * Math.min(1, (now - lastMotion) / 750);
+    }
+    // Preserve the original one-in-three idle cadence below the room.
+    return scrollY > H * 1.25 ? null : 0;
   }
   // nothing to draw while the tab is hidden or pi's island covers the page
   const vis = () => !document.hidden && !signal.aborted && !html.classList.contains("in-world") && !html.classList.contains("menu-open");
@@ -686,9 +705,9 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
     const interval = Math.min(.05, (now - last) / 1000); last = now; frameNo++;
     if (!CALM) time += interval;
     const budget = roomInterval(now);
-    // Allow 1 ms for timestamp rounding. Keep the existing deep-page
-    // idle cadence when neither scrolling nor playing a demo.
-    const skip = budget ? now - lastDraw < budget - 1 : !fly && scrollY > H * 1.25 && frameNo % 3;
+    // Allow 1 ms for timestamp rounding. Only idle, non-video sections
+    // use the frame counter instead of a time budget.
+    const skip = budget === null ? frameNo % 3 : now - lastDraw < budget - 1;
     if (skip) { raf = requestAnimationFrame(frame); return; }
     // Animate by elapsed time. Intentional skips are not slow frames for the governor.
     const dt = budget && lastDraw ? Math.min(.15, (now - lastDraw) / 1000) : interval;
@@ -758,13 +777,13 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
   function spots() { cam.updateMatrixWorld(); const r4 = (x) => +x.toFixed(4), rect = (o, w, h, cx = 0, cy = 0, cz = 0) => { const p = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new THREE.Vector3(cx + a * w / 2, cy + b * h / 2, cz).applyMatrix4(o.matrixWorld).project(cam)).map((q) => [q.x * .5 + .5, .5 - q.y * .5]); const x = p.map((q) => q[0]), y = p.map((q) => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)].map(r4); };
     return { island: rect(monScreen, .598, .3364), terminal: rect(lapScreen, .3022, .1962), homelab: rect(rack, RW, RH + .07, 0, RH / 2 + .035, ZR) }; }
   const STILLS = { on: false };
-  const onTheme = () => { themeTargets(); wake(); };
+  const onTheme = () => { lastInput = performance.now(); themeTargets(); wake(); };
   motion.addEventListener("change", () => { CALM = STILL || motion.matches; wake(); }, { signal });
   document.addEventListener("themechange", onTheme, { signal }); document.addEventListener("raintoggle", onTheme, { signal });
   document.addEventListener("visibilitychange", wake, { signal });
   // Trackpad momentum can continue at the page boundary without a scroll
   // event. Keep the room paced until that input stops, without moving the page.
-  const paceScroll = () => { scrollingUntil = performance.now() + 340; };
+  const paceScroll = () => { lastScroll = performance.now(); };
   addEventListener("wheel", paceScroll, { passive: true, signal });
   const onScroll = (event) => {
     if (event) paceScroll();

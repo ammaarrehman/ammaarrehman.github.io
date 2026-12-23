@@ -32,27 +32,50 @@ await assert.rejects(context.mount(host),/construction failure/);
 assert.equal(removed,2); assert.equal(disposed,1); assert.equal(losses,1);
 console.log("PASS calm rain, suspension predicate, stale mount and failed renderer cleanup (simulated)");
 
-// The room still follows wheel momentum when scrollY is pinned at the top.
-const pacing = { CALM:false, fly:null, H:800, scrollY:0, demos:[{paused:true}], performance:{now:()=>1000} };
+// An idle demo must not hold the room at 10 fps during input or its easing tail.
+const pacing = {
+  CALM:false, fly:null, H:800, scrollY:0, demos:[{paused:true}], performance:{now:()=>1000},
+  px:0, py:0, tx:0, ty:0, prog:0, tprog:0,
+  st:{day:0, rain:1, lamp:1}, tgt:{day:0, rain:1, lamp:1}
+};
 vm.runInNewContext(slice("const demoInterval =", "// nothing to draw") +
   slice("const paceScroll =", 'addEventListener("wheel", paceScroll') +
-  "this.interval=roomInterval; this.wheel=paceScroll;", pacing);
+  "this.interval=roomInterval; this.wheel=paceScroll; this.point=t=>{lastInput=t};", pacing);
 const intervalAt = pacing.interval;
-assert.equal(intervalAt(1000), 0); // ordinary hero
+assert.equal(intervalAt(1000), 0);
 pacing.wheel();
-assert.equal(intervalAt(1000), 1000 / 60);
-pacing.scrollY = 760;
-pacing.demos[0].paused = false;
-assert.equal(intervalAt(1100), 1000 / 60);
+assert.equal(intervalAt(1000), 1000 / 60); // wheel momentum at the page boundary
 pacing.scrollY = 1100;
-assert.equal(intervalAt(1200), 1000 / 30);
+pacing.demos[0].paused = false;
+assert.equal(intervalAt(1100), 1000 / 30);
 assert.equal(intervalAt(1340), 100);
-pacing.fly = {};
+pacing.point(1341);
 assert.equal(intervalAt(1341), 0);
+pacing.tx = .2;
+assert.equal(intervalAt(1950), 0); // easing after the last pointer event
+pacing.px = pacing.tx;
+assert.equal(intervalAt(2325), 50);
+assert.equal(intervalAt(2700), 100);
+pacing.performance.now = ()=>3000;
+pacing.wheel();
+pacing.point(3001);
+assert.equal(intervalAt(3010), 1000 / 60); // active scroll with parallax
+assert.equal(intervalAt(3050), 0); // pointer interrupts the scroll tail
+pacing.tprog = .5;
+assert.equal(intervalAt(4000), 0);
+pacing.prog = .5;
+pacing.tgt.rain = 0;
+assert.equal(intervalAt(5000), 0);
+pacing.st.rain = 0;
+assert.equal(intervalAt(6000), 100);
+pacing.fly = {};
+assert.equal(intervalAt(6001), 0);
 pacing.fly = null;
 pacing.CALM = true;
-assert.equal(intervalAt(1200), 0);
+assert.equal(intervalAt(6002), 0);
 pacing.CALM = false;
 pacing.demos[0].paused = true;
-assert.equal(intervalAt(1341), 0);
-console.log("PASS scrolling camera, settled video, normal hero and flight pacing");
+assert.equal(intervalAt(6003), null);
+pacing.ty = -.25;
+assert.equal(intervalAt(6004), 0); // no every-third-frame skip during input
+console.log("PASS live input, easing, scroll overlap, idle, motion settings and flights");
