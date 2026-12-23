@@ -31,3 +31,28 @@ assert.equal(removed,0);
 await assert.rejects(context.mount(host),/construction failure/);
 assert.equal(removed,2); assert.equal(disposed,1); assert.equal(losses,1);
 console.log("PASS calm rain, suspension predicate, stale mount and failed renderer cleanup (simulated)");
+
+// The room still follows wheel momentum when scrollY is pinned at the top.
+const pacing = { CALM:false, fly:null, H:800, scrollY:0, demos:[{paused:true}], performance:{now:()=>1000} };
+vm.runInNewContext(slice("const demoInterval =", "// nothing to draw") +
+  slice("const paceScroll =", 'addEventListener("wheel", paceScroll') +
+  "this.interval=roomInterval; this.wheel=paceScroll;", pacing);
+const intervalAt = pacing.interval;
+assert.equal(intervalAt(1000), 0); // ordinary hero
+pacing.wheel();
+assert.equal(intervalAt(1000), 1000 / 60);
+pacing.scrollY = 760;
+pacing.demos[0].paused = false;
+assert.equal(intervalAt(1100), 1000 / 60);
+pacing.scrollY = 1100;
+assert.equal(intervalAt(1200), 1000 / 30);
+assert.equal(intervalAt(1340), 100);
+pacing.fly = {};
+assert.equal(intervalAt(1341), 0);
+pacing.fly = null;
+pacing.CALM = true;
+assert.equal(intervalAt(1200), 0);
+pacing.CALM = false;
+pacing.demos[0].paused = true;
+assert.equal(intervalAt(1341), 0);
+console.log("PASS scrolling camera, settled video, normal hero and flight pacing");

@@ -7,7 +7,7 @@
   var html = document.documentElement, body = document.body, HOME = body.classList.contains("home");
   var motion = matchMedia("(prefers-reduced-motion: reduce)"), REDUCED = motion.matches;
   motion.addEventListener("change", function () { REDUCED = motion.matches; });
-  var V = "2026122202";
+  var V = "2026122203";
   var ARROW = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   var PREV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>', NEXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
   var store = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };

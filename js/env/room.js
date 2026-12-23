@@ -665,7 +665,16 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
   // ---------------- loop ----------------
   let raf = 0, running = false, last = performance.now(), acc = 0, n = 0, slow = 0, blinkT = 0, frameNo = 0, carT = 9, car = null, time = STILL ? 7.6 : 0, ready = false;
   const demos = Array.from(document.querySelectorAll(".wmedia video"));
-  let lastDraw = 0;
+  const demoInterval = 100;
+  let lastDraw = 0, scrollingUntil = 0;
+  // On a 120 Hz display, drawing the full room on every scroll frame can
+  // starve the compositor. Keep the camera moving independently of playback.
+  function roomInterval(now) {
+    if (CALM || fly) return 0;
+    if (now < scrollingUntil) return 1000 / (scrollY > H * 1.25 ? 30 : 60);
+    // Only use the quiet 10 fps backdrop once scrolling has settled.
+    return scrollY > H * .9 && demos.some(v => !v.paused) ? demoInterval : 0;
+  }
   // nothing to draw while the tab is hidden or pi's island covers the page
   const vis = () => !document.hidden && !signal.aborted && !html.classList.contains("in-world") && !html.classList.contains("menu-open");
   function wake() { if (!running && vis()) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
@@ -676,14 +685,13 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
     if (!vis()) { running = false; return; }
     const interval = Math.min(.05, (now - last) / 1000); last = now; frameNo++;
     if (!CALM) time += interval;
-    // Behind the Work panel a single decoder can double the browser's
-    // callback rate. Budget the blurred room by time while a demo plays.
-    const preview = !CALM && !fly && scrollY > H * .9 && demos.some(v => !v.paused);
-    // Allow 1 ms for timestamp rounding at the 10 fps boundary.
-    const skip = preview ? now - lastDraw < 100 - 1 : !fly && scrollY > H * 1.25 && frameNo % 3;
+    const budget = roomInterval(now);
+    // Allow 1 ms for timestamp rounding. Keep the existing deep-page
+    // idle cadence when neither scrolling nor playing a demo.
+    const skip = budget ? now - lastDraw < budget - 1 : !fly && scrollY > H * 1.25 && frameNo % 3;
     if (skip) { raf = requestAnimationFrame(frame); return; }
     // Animate by elapsed time. Intentional skips are not slow frames for the governor.
-    const dt = preview && lastDraw ? Math.min(.15, (now - lastDraw) / 1000) : interval;
+    const dt = budget && lastDraw ? Math.min(.15, (now - lastDraw) / 1000) : interval;
     lastDraw = now;
     const ek = 1 - Math.exp(-dt * 1.6);
     st.day += (tgt.day - st.day) * ek; st.rain = CALM ? tgt.rain : st.rain + (tgt.rain - st.rain) * ek; st.lamp += (tgt.lamp - st.lamp) * (1 - Math.exp(-dt * 9));
@@ -702,7 +710,7 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
     carLight.shadow.autoUpdate = !!car;
     // traffic on the switch: only the link lights flicker
     blinkT += dt; if (blinkT > .11 && !STILL) { blinkT = 0; LEDS.forEach((l, i) => l[3] && Math.random() < .3 && leds.setColorAt(i, ledCol(l[2], Math.random() > .3))); leds.instanceColor.needsUpdate = true; }
-    if (preview || frameNo % 3 === 0 || STILL) drawLaptop(time);
+    if (budget === demoInterval || frameNo % 3 === 0 || STILL) drawLaptop(time);
     if (fly) comp.uniforms.fade.value = Math.max(0, (performance.now() - fly.t0 - 650) / 450);
     draw(sceneRT, sceneRT.texture);
     if (!ready) { ready = true; window.__envReady = true; window.__envReadyAt = performance.now(); el.classList.add("is-live"); html.classList.add("room-live"); }
@@ -754,7 +762,14 @@ function buildRoom(el, cv, tip, R, signal, release, failed) {
   motion.addEventListener("change", () => { CALM = STILL || motion.matches; wake(); }, { signal });
   document.addEventListener("themechange", onTheme, { signal }); document.addEventListener("raintoggle", onTheme, { signal });
   document.addEventListener("visibilitychange", wake, { signal });
-  const onScroll = () => { tprog = Math.min(1, scrollY / (innerHeight * 1.2)); wake(); };
+  // Trackpad momentum can continue at the page boundary without a scroll
+  // event. Keep the room paced until that input stops, without moving the page.
+  const paceScroll = () => { scrollingUntil = performance.now() + 340; };
+  addEventListener("wheel", paceScroll, { passive: true, signal });
+  const onScroll = (event) => {
+    if (event) paceScroll();
+    tprog = Math.min(1, scrollY / (innerHeight * 1.2)); wake();
+  };
   addEventListener("scroll", onScroll, { passive: true, signal }); addEventListener("resize", size, { signal });
   const mo = new MutationObserver(wake); mo.observe(html, { attributes: true, attributeFilter: ["class"] });
   signal.addEventListener("abort", () => { mo.disconnect(); cancelAnimationFrame(raf); }, { once: true });
